@@ -1,0 +1,19 @@
+---
+import Accordion from "../lumos/Accordion.astro";
+import { toHTML } from "@portabletext/to-html";
+
+interface Props {
+  block: {
+    items?: Array<{ title?: string; content?: unknown[] }>;
+    allowMultiple?: boolean;
+  };
+}
+const { block } = Astro.props;
+
+const items = (block.items ?? []).map((it) => ({
+  title: it.title ?? "",
+  content: it.content ? toHTML(it.content as never) : "",
+}));
+---
+
+<Accordion items={items} allowMultiple={block.allowMultiple ?? false} />

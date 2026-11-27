@@ -1,0 +1,146 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import Accordion from "../components/lumos/Accordion.astro";
+import Tabs from "../components/lumos/Tabs.astro";
+import Slider from "../components/lumos/Slider.astro";
+import Form from "../components/lumos/Form.astro";
+import type { Section as TSection } from "../sanity/lib/types";
+
+// Static page (no Sanity) to preview the Lumos base system. `npm run dev`
+// → /styleguide shows Lumos rendering through the real components.
+export const prerender = true;
+
+const hero: TSection = {
+  _key: "hero",
+  _type: "section",
+  theme: "dark",
+  container: "main",
+  paddingTop: "pageTop",
+  paddingBottom: "large",
+  contentAlign: "center",
+  gap: "lg",
+  fullHeight: true,
+  content: [
+    { _key: "e", _type: "eyebrow", text: "Lumos V2 · Astro · Sanity" },
+    {
+      _key: "h",
+      _type: "heading",
+      level: "h1",
+      size: "display",
+      text: "Design system Lumos, contenido en Sanity",
+    },
+    {
+      _key: "p",
+      _type: "paragraph",
+      text: "Página estática de referencia — renderiza los bloques a través de los mismos componentes que usa el page-builder, sin depender de Sanity.",
+    },
+    {
+      _key: "bg",
+      _type: "buttonGroup",
+      buttons: [
+        { _key: "b1", _type: "button", label: "Botón primario", variant: "primary", link: { href: "#" } },
+        { _key: "b2", _type: "button", label: "Botón secundario", variant: "secondary", link: { href: "#" } },
+      ],
+    },
+  ],
+};
+
+const scale: TSection = {
+  _key: "scale",
+  _type: "section",
+  theme: "light",
+  container: "main",
+  paddingTop: "large",
+  paddingBottom: "large",
+  contentAlign: "start",
+  gap: "sm",
+  content: [
+    { _key: "se", _type: "eyebrow", text: "Escala tipográfica (u-text-style)" },
+    { _key: "d", _type: "heading", level: "h2", size: "display", text: "Display" },
+    { _key: "h1", _type: "heading", level: "h2", size: "h1", text: "Heading H1" },
+    { _key: "h2", _type: "heading", level: "h2", size: "h2", text: "Heading H2" },
+    { _key: "h3", _type: "heading", level: "h3", size: "h3", text: "Heading H3" },
+    { _key: "h4", _type: "heading", level: "h4", size: "h4", text: "Heading H4" },
+    { _key: "pl", _type: "paragraph", text: "Texto principal (u-text-style-main): párrafo de ejemplo con la tipografía fluida de Lumos." },
+  ],
+};
+
+const features: TSection = {
+  _key: "features",
+  _type: "section",
+  theme: "light",
+  container: "main",
+  paddingTop: "large",
+  paddingBottom: "large",
+  contentAlign: "center",
+  gap: "xl",
+  content: [
+    { _key: "fe", _type: "eyebrow", text: "Grid + cards" },
+    { _key: "fh", _type: "heading", level: "h2", size: "h2", text: "Componentes con clases Lumos" },
+    {
+      _key: "g",
+      _type: "grid",
+      columns: 3,
+      items: [
+        { _key: "c1", _type: "card", content: [ { _key: "c1h", _type: "heading", level: "h3", size: "h4", text: "u-container" }, { _key: "c1p", _type: "paragraph", text: "Section › container › contenido, con temas por u-theme-*." } ] },
+        { _key: "c2", _type: "card", content: [ { _key: "c2h", _type: "heading", level: "h3", size: "h4", text: "Fluid clamp" }, { _key: "c2p", _type: "paragraph", text: "Spacing y tipografía escalan entre 20 y 90rem." } ] },
+        { _key: "c3", _type: "card", content: [ { _key: "c3h", _type: "heading", level: "h3", size: "h4", text: "Brand remap" }, { _key: "c3p", _type: "paragraph", text: "Cambia --swatch--brand-500 en brand.css y todo se reconfigura." } ] },
+      ],
+    },
+  ],
+};
+
+const cta: TSection = {
+  _key: "cta",
+  _type: "section",
+  theme: "brand",
+  container: "small",
+  paddingTop: "large",
+  paddingBottom: "large",
+  contentAlign: "center",
+  gap: "md",
+  content: [
+    { _key: "ctah", _type: "heading", level: "h2", size: "h2", text: "Tema brand" },
+    { _key: "ctap", _type: "paragraph", text: "Los tres temas (light / dark / brand) cascadean a todo lo de dentro." },
+    { _key: "ctab", _type: "buttonGroup", buttons: [ { _key: "ctab1", _type: "button", label: "Acción", variant: "primary", link: { href: "#" } } ] },
+  ],
+};
+
+const sections = [hero, scale, features, cta];
+---
+
+<BaseLayout title="Styleguide — base Lumos">
+  <main id="main">
+  {sections.map((s) => <Section section={s} />)}
+
+  <!-- Componentes interactivos (importados directamente, no via Sanity) -->
+  <section class="u-section u-theme-light u-padding-top-large u-padding-bottom-large">
+    <div class="u-container">
+      <div class="u-eyebrow">Accordion</div>
+      <Accordion />
+    </div>
+  </section>
+
+  <section class="u-section u-theme-dark u-padding-top-large u-padding-bottom-large">
+    <div class="u-container">
+      <div class="u-eyebrow">Tabs</div>
+      <Tabs />
+    </div>
+  </section>
+
+  <section class="u-section u-theme-light u-padding-top-large u-padding-bottom-large">
+    <div class="u-container-full">
+      <div class="u-eyebrow">Slider</div>
+      <Slider />
+    </div>
+  </section>
+
+  <section class="u-section u-theme-light u-padding-top-large u-padding-bottom-large">
+    <div class="u-container-small">
+      <div class="u-eyebrow">Form</div>
+      <Form />
+    </div>
+  </section>
+  </main>
+</BaseLayout>

@@ -1,0 +1,97 @@
+---
+/**
+ * Lumos V2 — button_arrow
+ *
+ * Faithful port of the Webflow `button_arrow` icon button. Lumos CSS is loaded
+ * globally; only the exact classes / variant attributes are emitted here.
+ *
+ * Variant (data-wf--button-arrow--variant + matching w-variant hash on element):
+ *   - primary-medium   → base style (no w-variant hash)
+ *   - secondary-medium → w-variant-bb0688d1-65b6-14b6-81e5-21e2cd39bbda
+ *
+ * Direction (data-wf--icon-arrow-full--variant + hash on the u-svg wrapper):
+ *   - right → base (no hash)  — the raw SVG points right
+ *   - left  → w-variant-1c3f028b-116e-d4eb-db7f-8484491bbf2e (CSS flips it)
+ *
+ * The inline SVG icon markup is kept exactly as in the source.
+ */
+type Variant = "primary-medium" | "secondary-medium";
+type Direction = "left" | "right";
+
+interface Props {
+  label?: string;
+  href?: string;
+  direction?: Direction;
+  variant?: Variant;
+  newTab?: boolean;
+}
+
+const {
+  label,
+  href,
+  direction = "right",
+  variant = "primary-medium",
+  newTab = false,
+} = Astro.props;
+
+const ARROW_ELEMENT_HASH = "w-variant-bb0688d1-65b6-14b6-81e5-21e2cd39bbda";
+const ICON_LEFT_HASH = "w-variant-1c3f028b-116e-d4eb-db7f-8484491bbf2e";
+
+const elementClass = [
+  "button_arrow_element",
+  variant === "secondary-medium" ? ARROW_ELEMENT_HASH : null,
+]
+  .filter(Boolean)
+  .join(" ");
+
+const svgClass = ["u-svg", direction === "left" ? ICON_LEFT_HASH : null]
+  .filter(Boolean)
+  .join(" ");
+
+const ariaLabel = label ?? (direction === "left" ? "Previous" : "Next");
+const target = newTab ? "_blank" : undefined;
+const rel = newTab ? "noopener noreferrer" : undefined;
+---
+
+<div
+  data-wf--button-arrow--variant={variant}
+  data-trigger="hover focus"
+  class="button_arrow_wrap"
+>
+  <div data-button="" class={elementClass}>
+    <div aria-hidden="true" class="button_arrow_icon">
+      <div data-wf--icon-arrow-full--variant={direction} class={svgClass}>
+        <div aria-hidden="true" data-wf--icon--variant="full" class="u-icon w-embed">
+          <svg
+            width="240"
+            height="188"
+            viewBox="0 0 240 188"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path d="M135 184.805L234 93.8053L135 2.80469" stroke="black" stroke-width="7.61538"></path>
+            <path d="M234 93.8047H0" stroke="black" stroke-width="7.66941"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div
+    data-wf--clickable--variant="focus-ring-outside"
+    class="clickable_wrap u-cover-absolute"
+  >
+    {
+      href ? (
+        <a
+          href={href}
+          aria-label={ariaLabel}
+          class="clickable_link w-inline-block"
+          target={target}
+          rel={rel}
+        />
+      ) : (
+        <button type="button" aria-label={ariaLabel} class="clickable_btn" />
+      )
+    }
+  </div>
+</div>

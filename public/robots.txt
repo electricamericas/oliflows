@@ -1,0 +1,9 @@
+# Allow everything except the Sanity Studio and internal endpoints.
+User-agent: *
+Allow: /
+Disallow: /studio
+Disallow: /api/
+
+# Point crawlers at the sitemap. Replace the domain per client — it's emitted
+# by @astrojs/sitemap once PUBLIC_SITE_URL is set in the environment.
+# Sitemap: https://cliente.com/sitemap-index.xml

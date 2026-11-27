@@ -1,0 +1,14 @@
+---
+import Section from "./Section.astro";
+import type { Page } from "../sanity/lib/types";
+
+interface Props {
+  page: Page;
+}
+const { page } = Astro.props;
+const sections = page.sections ?? [];
+---
+
+<main id="main">
+  {sections.map((section) => <Section section={section} docId={page._id} />)}
+</main>

@@ -1,0 +1,41 @@
+name: CI
+
+# Runs on every PR and on pushes to main. Combined with a branch protection rule
+# ("Require status checks to pass"), this is what stops a broken change — from
+# you, from the client, or from the client's AI — reaching production.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Types & build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      # The build only needs a syntactically valid project id to render; real
+      # content comes from the host's env vars at runtime. Set repository
+      # secrets/variables if you want the build to fetch real content.
+      PUBLIC_SANITY_PROJECT_ID: ${{ vars.PUBLIC_SANITY_PROJECT_ID || 'placeholder' }}
+      PUBLIC_SANITY_DATASET: ${{ vars.PUBLIC_SANITY_DATASET || 'production' }}
+      PUBLIC_SANITY_API_VERSION: ${{ vars.PUBLIC_SANITY_API_VERSION || '2024-10-01' }}
+      DEPLOY_TARGET: node
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Type check
+        run: npm run check
+
+      - name: Build
+        run: npm run build

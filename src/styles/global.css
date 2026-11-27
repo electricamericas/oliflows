@@ -1,0 +1,57 @@
+/* ============================================================================
+ * ESTILOS GLOBALES — sistema Lumos V2
+ * ----------------------------------------------------------------------------
+ * Orden de carga = igual que el export de Webflow (normalize → webflow base →
+ * Lumos), y al final brand.css con los overrides por cliente (gana por ir
+ * después). No edites lumos.css: personaliza en brand.css.
+ * ========================================================================== */
+@import "./lumos/normalize.css";
+@import "./lumos/webflow-base.css";
+@import "./lumos/lumos.css";
+@import "./lumos/lumos-embed.css";
+@import "./brand.css";
+
+/* Evita el scroll horizontal del body que provocan elementos full-bleed (el
+   slider "crop-left" sangra 100vw a la derecha por diseño). `overflow-x: clip`
+   recorta al borde del viewport SIN crear scroll-container, así que el
+   `position: sticky` del nav sigue funcionando (a diferencia de overflow-x:hidden). */
+html {
+  overflow-x: clip;
+}
+
+/* Pequeño glue de la app (no de Lumos): la imagen del background-slot cubre. */
+.u-background-slot .u-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Apila los campos del formulario en móvil: revierte el fieldset (grid 2-col) a
+   la disposición base de Lumos (flex column). */
+@media (max-width: 600px) {
+  .form_fieldset_list.form_fieldset_list {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  /* Barra de tabs scrollable en móvil (evita que se corte un tab si no caben). */
+  .tab_button_list {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tab_button_list::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* El track de botones de los tabs es un flex que no encoge, así que sin
+   `min-width: 0` estira a sus ancestros y desborda el viewport en pantallas
+   estrechas. Con esto la barra scrollea dentro de su caja en vez de empujar. */
+.tab_wrap,
+.tab_left,
+.tab_right,
+.tab_content_wrap,
+.tab_content_list {
+  min-width: 0;
+  max-width: 100%;
+}

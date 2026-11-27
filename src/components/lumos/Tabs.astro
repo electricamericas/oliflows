@@ -1,0 +1,557 @@
+---
+/**
+ * Lumos V2 — tab_wrap (base variant)
+ *
+ * Faithful port of the Webflow `tab_wrap` tabs component. Lumos CSS is loaded
+ * globally; only the exact classes / `data-wf--*--variant` attributes are
+ * emitted here. Webflow's own `w-tabs` JS and all IX2 / webflow.js hooks
+ * (`data-w-id`, `data-animation`, …) are removed — tab switching, keyboard
+ * navigation and the GSAP panel transition are re-implemented in the
+ * <script> below with vanilla JS + GSAP.
+ *
+ * Structure:
+ *   tab_wrap
+ *     tab_left  > tab_button_list[role=tablist] > tab_button_item[role=tab]…
+ *     tab_right > tab_content_wrap > tab_content_list > (panel)[role=tabpanel]…
+ *               > tab_control_wrap
+ *                   tab_arrow_wrap    (prev / next — data-tab="previous|next")
+ *                   button_toggle_wrap (autoplay play/pause — optional)
+ *
+ * Active state: Lumos has no `.is-active` rule; the active look is produced by
+ * the `--_state---true` / `--_state---false` custom properties. `.tab_button_item`
+ * defaults to the INACTIVE values (true:1 / false:0 → dimmed text, hidden line);
+ * the active tab flips them (true:0 / false:1 → full-opacity bold text, visible
+ * `tab_button_line`). We set those inline vars (plus the `is-active` class, kept
+ * for faithfulness) in the script — this mirrors the existing Nav.astro glue.
+ *
+ * The inline SVGs (arrows, play, pause) are kept exactly as in the source.
+ */
+export interface TabItem {
+  /** Button label (plain text). */
+  label: string;
+  /** Panel content as an HTML string. A `panel-{i}` slot overrides it. */
+  content?: string;
+}
+
+interface Props {
+  /** Tabs to render. Defaults to three placeholder tabs so it renders standalone. */
+  tabs?: TabItem[];
+  /** Which tab is active on load. */
+  defaultIndex?: number;
+  /** Render the prev / next arrow controls. */
+  arrows?: boolean;
+  /** Auto-rotate tabs (adds the play/pause toggle + underline progress). */
+  autoplay?: boolean;
+  /** Seconds between auto-rotations. */
+  autoplayDelay?: number;
+  /** Panel transition style. */
+  transition?: "fade" | "slide";
+  /** Extra class(es) merged onto `tab_wrap`. */
+  class?: string;
+}
+
+const DEFAULT_TABS: TabItem[] = [
+  {
+    label: "Tab Link 1",
+    content:
+      '<h3 class="u-text-style-h4">Tab Content 1</h3><p class="u-text-style-main">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>',
+  },
+  {
+    label: "Tab Link 2",
+    content:
+      '<h3 class="u-text-style-h4">Tab Content 2</h3><p class="u-text-style-main">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.</p>',
+  },
+  {
+    label: "Tab Link 3",
+    content:
+      '<h3 class="u-text-style-h4">Tab Content 3</h3><p class="u-text-style-main">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis.</p>',
+  },
+];
+
+const {
+  tabs = DEFAULT_TABS,
+  defaultIndex = 0,
+  arrows = true,
+  autoplay = false,
+  autoplayDelay = 6,
+  transition = "fade",
+  class: className,
+} = Astro.props;
+
+// secondary-medium button_arrow / play-toggle variant hashes (from source markup)
+const ARROW_ELEMENT_HASH = "w-variant-bb0688d1-65b6-14b6-81e5-21e2cd39bbda";
+const ICON_LEFT_HASH = "w-variant-1c3f028b-116e-d4eb-db7f-8484491bbf2e";
+const TOGGLE_ELEMENT_HASH = "w-variant-ab355ea0-b722-2f23-3507-f0290f710e57";
+
+// Unique per instance so ids stay unique when several tab sets share a page.
+const uid = "tabs-" + Math.random().toString(36).slice(2, 8);
+const activeIndex = Math.min(Math.max(defaultIndex, 0), Math.max(tabs.length - 1, 0));
+
+const wrapClass = ["tab_wrap", className].filter(Boolean).join(" ");
+const showControls = arrows || autoplay;
+---
+
+<div
+  data-wf--tab--variant="base"
+  class={wrapClass}
+  data-lumos-tabs
+  data-transition={transition}
+  data-autoplay={autoplay ? "true" : "false"}
+  data-autoplay-delay={String(autoplayDelay)}
+  data-default-index={String(activeIndex)}
+>
+  <div class="tab_left">
+    <div role="tablist" class="tab_button_list">
+      {
+        tabs.map((tab, i) => (
+          <button
+            type="button"
+            data-wf--tab-link--variant="link"
+            class:list={["tab_button_item", { "is-active": i === activeIndex }]}
+            role="tab"
+            id={`${uid}-tab-${i}`}
+            aria-controls={`${uid}-panel-${i}`}
+            aria-selected={i === activeIndex ? "true" : "false"}
+            tabindex={i === activeIndex ? "0" : "-1"}
+            style={
+              i === activeIndex
+                ? "--_state---true:0;--_state---false:1"
+                : undefined
+            }
+          >
+            <span class="tab_button_text u-text-style-main">{tab.label}</span>
+            <span class="tab_button_line" />
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="tab_right">
+    <div class="tab_content_wrap">
+      <div class="tab_content_list">
+        {
+          tabs.map((tab, i) => (
+            <div
+              class:list={[{ "is-active": i === activeIndex }]}
+              role="tabpanel"
+              id={`${uid}-panel-${i}`}
+              aria-labelledby={`${uid}-tab-${i}`}
+              tabindex="0"
+              style={i === activeIndex ? undefined : "display:none"}
+            >
+              <div class="u-rich-text">
+                <slot name={`panel-${i}`}>
+                  <Fragment set:html={tab.content ?? ""} />
+                </slot>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    {
+      showControls && (
+        <div class="tab_control_wrap">
+          {arrows && (
+            <div class="tab_arrow_wrap">
+              <div
+                data-wf--button-arrow--variant="secondary-medium"
+                data-trigger="hover focus"
+                class="button_arrow_wrap"
+              >
+                <div data-button="" class={`button_arrow_element ${ARROW_ELEMENT_HASH}`}>
+                  <div aria-hidden="true" class="button_arrow_icon">
+                    <div
+                      data-wf--icon-arrow-full--variant="left"
+                      class={`u-svg ${ICON_LEFT_HASH}`}
+                    >
+                      <div
+                        aria-hidden="true"
+                        data-wf--icon--variant="full"
+                        class="u-icon w-embed"
+                      >
+                        <svg
+                          width="240"
+                          height="188"
+                          viewBox="0 0 240 188"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M135 184.805L234 93.8053L135 2.80469"
+                            stroke="black"
+                            stroke-width="7.61538"
+                          />
+                          <path d="M234 93.8047H0" stroke="black" stroke-width="7.66941" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  data-wf--clickable--variant="focus-ring-outside"
+                  class="clickable_wrap u-cover-absolute"
+                >
+                  <button
+                    type="button"
+                    aria-label="Previous"
+                    data-tab="previous"
+                    class="clickable_btn"
+                  />
+                </div>
+              </div>
+
+              <div
+                data-wf--button-arrow--variant="secondary-medium"
+                data-trigger="hover focus"
+                class="button_arrow_wrap"
+              >
+                <div data-button="" class={`button_arrow_element ${ARROW_ELEMENT_HASH}`}>
+                  <div aria-hidden="true" class="button_arrow_icon">
+                    <div data-wf--icon-arrow-full--variant="right" class="u-svg">
+                      <div
+                        aria-hidden="true"
+                        data-wf--icon--variant="full"
+                        class="u-icon w-embed"
+                      >
+                        <svg
+                          width="240"
+                          height="188"
+                          viewBox="0 0 240 188"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M135 184.805L234 93.8053L135 2.80469"
+                            stroke="black"
+                            stroke-width="7.61538"
+                          />
+                          <path d="M234 93.8047H0" stroke="black" stroke-width="7.66941" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  data-wf--clickable--variant="focus-ring-outside"
+                  class="clickable_wrap u-cover-absolute"
+                >
+                  <button
+                    type="button"
+                    aria-label="Next"
+                    data-tab="next"
+                    class="clickable_btn"
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+
+          {autoplay && (
+            <div
+              data-wf--button-play--variant="secondary-medium"
+              data-trigger="hover focus"
+              data-state="pressed"
+              class="button_toggle_wrap"
+            >
+              <div data-button="" class={`button_toggle_element ${TOGGLE_ELEMENT_HASH}`}>
+                <div aria-hidden="true" class="button_toggle_icon">
+                  <div aria-hidden="true" class="button_toggle_play u-icon w-embed">
+                    <svg
+                      width="1393"
+                      height="1394"
+                      viewBox="0 0 1393 1394"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path d="M1271 696.5L280 1393V0L1271 696.5Z" fill="black" />
+                    </svg>
+                  </div>
+                  <div aria-hidden="true" class="button_toggle_pause u-icon w-embed">
+                    <svg
+                      width="1277"
+                      height="1277"
+                      viewBox="0 0 1277 1277"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path d="M1087 0H766V1277H1087V0Z" fill="black" />
+                      <path d="M510 0H189V1277H510V0Z" fill="black" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <div
+                data-wf--clickable--variant="focus-ring-outside"
+                class="clickable_wrap u-cover-absolute"
+              >
+                <button
+                  type="button"
+                  aria-label="Start automatic tab rotation"
+                  aria-pressed="true"
+                  data-tab-button="toggle"
+                  class="clickable_btn"
+                />
+              </div>
+            </div>
+          )}
+        </div>
+      )
+    }
+  </div>
+</div>
+
+<style>
+  /* Carried over from the source component's `u-embed-css`: collapse the gap
+     between link-style tab buttons so they share a continuous baseline. This
+     rule lives only in the component embed, not in the global lumos.css. */
+  .tab_button_list:has([data-wf--tab-link--variant="link"]) {
+    gap: 0rem;
+  }
+</style>
+
+<script>
+  import gsap from "gsap";
+
+  const reduceMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const prefersReduced = () => reduceMedia.matches;
+
+  function initTabs(root: HTMLElement) {
+    if (root.dataset.tabsReady) return;
+    root.dataset.tabsReady = "true";
+
+    const buttonList = root.querySelector<HTMLElement>(".tab_button_list");
+    const panelList = root.querySelector<HTMLElement>(".tab_content_list");
+    if (!buttonList || !panelList) return;
+
+    const buttons = Array.from(
+      buttonList.querySelectorAll<HTMLElement>(":scope > .tab_button_item")
+    );
+    const panels = Array.from(panelList.children) as HTMLElement[];
+    if (!buttons.length || !panels.length) return;
+
+    const prevBtn = root.querySelector<HTMLButtonElement>("[data-tab='previous']");
+    const nextBtn = root.querySelector<HTMLButtonElement>("[data-tab='next']");
+    const toggleBtn = root.querySelector<HTMLButtonElement>("[data-tab-button='toggle']");
+
+    const count = buttons.length;
+    const useSlide = root.dataset.transition === "slide";
+    const duration = 0.6;
+    const autoplayOn = root.dataset.autoplay === "true";
+    const autoplayDelay = Math.max(
+      1,
+      parseFloat(root.dataset.autoplayDelay || "6") || 6
+    );
+
+    const clampIndex = (i: number) => Math.min(Math.max(i, 0), count - 1);
+    let activeIndex = clampIndex(parseInt(root.dataset.defaultIndex || "0", 10) || 0);
+    let animating = false;
+
+    // Re-armed by the autoplay block; a no-op when autoplay is disabled.
+    let arm: () => void = () => {};
+
+    const setButtonState = (btn: HTMLElement, active: boolean) => {
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+      btn.setAttribute("tabindex", active ? "0" : "-1");
+      // Lumos active look is driven by these state vars (see component header).
+      btn.style.setProperty("--_state---true", active ? "0" : "1");
+      btn.style.setProperty("--_state---false", active ? "1" : "0");
+    };
+
+    const showInstant = (idx: number) => {
+      panels.forEach((p, i) => {
+        gsap.set(p, {
+          display: i === idx ? "block" : "none",
+          clearProps: "opacity,transform,position,top,left,width",
+        });
+      });
+    };
+
+    const makeActive = (index: number, focus = false, animate = true) => {
+      if (animating) return;
+      index = ((index % count) + count) % count;
+      const from = activeIndex;
+
+      buttons.forEach((b, i) => setButtonState(b, i === index));
+      panels.forEach((p, i) => p.classList.toggle("is-active", i === index));
+      if (focus) buttons[index]?.focus();
+
+      if (index === from) {
+        activeIndex = index;
+        arm();
+        return;
+      }
+
+      const prevPanel = panels[from];
+      const curPanel = panels[index];
+      const direction = index > from ? 1 : -1;
+      activeIndex = index;
+
+      if (animate && !prefersReduced()) {
+        animating = true;
+        const tl = gsap.timeline({
+          defaults: { duration, ease: "power1.out" },
+          onComplete: () => {
+            animating = false;
+          },
+        });
+        if (useSlide) {
+          tl.set(curPanel, {
+            display: "block",
+            position: "relative",
+            xPercent: 120 * direction,
+          });
+          tl.set(prevPanel, { position: "absolute", top: 0, left: 0, width: "100%" });
+          tl.to(prevPanel, { xPercent: -120 * direction }, 0);
+          tl.to(curPanel, { xPercent: 0 }, 0);
+          tl.set(prevPanel, {
+            display: "none",
+            clearProps: "position,top,left,width,transform",
+          });
+          tl.set(curPanel, { clearProps: "transform,position" });
+        } else {
+          tl.to(prevPanel, { opacity: 0 });
+          tl.set(prevPanel, { display: "none" });
+          tl.set(curPanel, { display: "block", opacity: 0 });
+          tl.to(curPanel, { opacity: 1 });
+          tl.set(curPanel, { clearProps: "opacity" });
+        }
+      } else {
+        showInstant(index);
+      }
+
+      // Keep the active button in view within the horizontally-scrollable list.
+      buttonList.scrollTo({
+        left: buttons[index].offsetLeft,
+        behavior: prefersReduced() ? "auto" : "smooth",
+      });
+
+      arm();
+    };
+
+    const updateIndex = (delta: number, focus = false) =>
+      makeActive(activeIndex + delta, focus, true);
+
+    // ---------- Events ----------
+    buttons.forEach((btn, i) => {
+      btn.addEventListener("click", () => makeActive(i));
+      btn.addEventListener("keydown", (e: KeyboardEvent) => {
+        switch (e.key) {
+          case "ArrowRight":
+          case "ArrowDown":
+            e.preventDefault();
+            updateIndex(1, true);
+            break;
+          case "ArrowLeft":
+          case "ArrowUp":
+            e.preventDefault();
+            updateIndex(-1, true);
+            break;
+          case "Home":
+            e.preventDefault();
+            makeActive(0, true);
+            break;
+          case "End":
+            e.preventDefault();
+            makeActive(count - 1, true);
+            break;
+        }
+      });
+    });
+    nextBtn?.addEventListener("click", () => updateIndex(1));
+    prevBtn?.addEventListener("click", () => updateIndex(-1));
+
+    // ---------- Autoplay (optional) ----------
+    if (autoplayOn) {
+      let userPaused = false;
+      let hovered = false;
+      let inView = true;
+      let autoTl: gsap.core.Timeline | undefined;
+
+      const canRun = () => !userPaused && !hovered && inView && !prefersReduced();
+
+      arm = () => {
+        autoTl?.kill();
+        autoTl = undefined;
+        // `--progress` drives the tab_button_line fill; full when idle.
+        gsap.set(root, { "--progress": 1 });
+        if (!canRun()) return;
+        gsap.set(root, { "--progress": 0 });
+        autoTl = gsap.timeline().to(root, {
+          "--progress": 1,
+          duration: autoplayDelay,
+          ease: "none",
+          onComplete: () => makeActive(activeIndex + 1),
+        });
+      };
+
+      const syncToggle = () =>
+        toggleBtn?.setAttribute(
+          "aria-pressed",
+          !userPaused && !prefersReduced() ? "true" : "false"
+        );
+
+      toggleBtn?.addEventListener("click", () => {
+        userPaused = !userPaused;
+        syncToggle();
+        arm();
+      });
+
+      root.addEventListener("mouseenter", () => {
+        hovered = true;
+        arm();
+      });
+      root.addEventListener("mouseleave", () => {
+        hovered = false;
+        arm();
+      });
+      root.addEventListener("focusin", () => {
+        hovered = true;
+        arm();
+      });
+      root.addEventListener("focusout", (e) => {
+        if (!root.contains(e.relatedTarget as Node)) {
+          hovered = false;
+          arm();
+        }
+      });
+
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(
+          (entries) => {
+            inView = entries[0].isIntersecting;
+            arm();
+          },
+          { threshold: 0 }
+        ).observe(root);
+      }
+
+      reduceMedia.addEventListener("change", () => {
+        syncToggle();
+        arm();
+      });
+
+      syncToggle();
+    }
+
+    // ---------- Initial sync (no animation) ----------
+    buttons.forEach((b, i) => setButtonState(b, i === activeIndex));
+    panels.forEach((p, i) => p.classList.toggle("is-active", i === activeIndex));
+    showInstant(activeIndex);
+    arm();
+  }
+
+  const run = () =>
+    document
+      .querySelectorAll<HTMLElement>("[data-lumos-tabs]")
+      .forEach((el) => initTabs(el));
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", run);
+  } else {
+    run();
+  }
+</script>

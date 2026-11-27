@@ -1,0 +1,133 @@
+---
+/**
+ * Lumos V2 — card_primary
+ *
+ * Faithful port of the Webflow `card_primary` card. Lumos CSS is loaded
+ * globally; only the exact classes / variant attributes are emitted here.
+ *
+ * Structure:
+ *   card_primary_wrap > card_primary_group > card_primary_element >
+ *     (card_primary_visual > img, card_primary_content > card_primary_header > (title, text))
+ *
+ * card-type variants (data-wf--card-primary--card-type + matching w-variant hash,
+ * applied to the exact sub-elements Webflow tags for each type):
+ *   - default → base style (no hashes)
+ *   - stacked → w-variant-da648fa9-bbba-c8cb-e549-1d22cb8af97b
+ *                 (group, element, visual, content, title)
+ *   - cover   → w-variant-51efa20c-c7be-48fe-973a-11367f19d622
+ *                 (element, visual, image, text)
+ *
+ * When `href` is set the whole card becomes clickable via the Clickable pattern:
+ * a `clickable_wrap` overlay is added as a sibling of `card_primary_element`
+ * inside the (position: relative) `card_primary_group`.
+ */
+type CardType = "default" | "stacked" | "cover";
+
+interface Props {
+  image?: { src: string; alt?: string };
+  title?: string;
+  text?: string;
+  href?: string;
+  variant?: CardType;
+  newTab?: boolean;
+}
+
+const {
+  image = {
+    src: "https://d3e54v103j8qbb.cloudfront.net/plugins/Basic/assets/placeholder.60f9b1840c.svg",
+    alt: "",
+  },
+  title = "Heading",
+  text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.",
+  href,
+  variant = "default",
+  newTab = false,
+} = Astro.props;
+
+const STACKED_HASH = "w-variant-da648fa9-bbba-c8cb-e549-1d22cb8af97b";
+const COVER_HASH = "w-variant-51efa20c-c7be-48fe-973a-11367f19d622";
+
+// Per card-type: which sub-elements receive the variant hash (matches source markup).
+const hashes: Record<CardType, Record<string, string | null>> = {
+  default: {
+    group: null,
+    element: null,
+    visual: null,
+    image: null,
+    content: null,
+    title: null,
+    text: null,
+  },
+  stacked: {
+    group: STACKED_HASH,
+    element: STACKED_HASH,
+    visual: STACKED_HASH,
+    image: null,
+    content: STACKED_HASH,
+    title: STACKED_HASH,
+    text: null,
+  },
+  cover: {
+    group: null,
+    element: COVER_HASH,
+    visual: COVER_HASH,
+    image: COVER_HASH,
+    content: null,
+    title: null,
+    text: COVER_HASH,
+  },
+};
+
+const cx = (...parts: (string | null | undefined | false)[]) =>
+  parts.filter(Boolean).join(" ");
+
+const h = hashes[variant];
+
+const groupClass = cx("card_primary_group", h.group);
+const elementClass = cx("card_primary_element", h.element);
+const visualClass = cx("card_primary_visual", h.visual);
+const imageClass = cx("card_primary_image", h.image);
+const contentClass = cx("card_primary_content", h.content);
+const titleClass = cx("card_primary_title u-text-style-h4", h.title);
+// `w-richtext` stays last to mirror the source class order.
+const textClass = cx("card_primary_text", h.text, "w-richtext");
+
+const ariaLabel = title;
+const target = newTab ? "_blank" : undefined;
+const rel = newTab ? "noopener noreferrer" : undefined;
+---
+
+<div data-wf--card-primary--card-type={variant} class="card_primary_wrap">
+  <div data-trigger="hover-if-clickable focus" class={groupClass}>
+    <div class={elementClass}>
+      <div class={visualClass}>
+        <img src={image.src} loading="lazy" alt={image.alt ?? ""} class={imageClass} />
+      </div>
+      <div class={contentClass}>
+        <div class="card_primary_header">
+          <h3 class={titleClass}>{title}</h3>
+          <div class={textClass}>
+            <p>{text}</p>
+          </div>
+        </div>
+        <slot />
+      </div>
+    </div>
+    {
+      href && (
+        <div
+          data-wf--clickable--variant="focus-ring-outside"
+          class="clickable_wrap u-cover-absolute"
+        >
+          <a
+            href={href}
+            aria-label={ariaLabel}
+            class="clickable_link w-inline-block"
+            target={target}
+            rel={rel}
+          />
+        </div>
+      )
+    }
+  </div>
+</div>

@@ -1,0 +1,105 @@
+---
+import Form from "../lumos/Form.astro";
+
+/** Field types offered by the `formBlock` schema. */
+type SanityFieldType =
+  | "text"
+  | "email"
+  | "tel"
+  | "textarea"
+  | "select"
+  | "checkbox";
+
+/** The subset of Lumos `FormField` this block produces. */
+type LumosFieldType = "text" | "email" | "textarea" | "select" | "checkbox";
+
+interface LumosField {
+  type: LumosFieldType;
+  name: string;
+  label: string;
+  required?: boolean;
+  placeholder?: string;
+  options?: string[];
+  autocomplete?: string;
+}
+
+interface Props {
+  block: {
+    legend?: string;
+    submitLabel?: string;
+    successMessage?: string;
+    errorMessage?: string;
+    fields?: Array<{
+      type?: SanityFieldType;
+      label?: string;
+      name?: string;
+      required?: boolean;
+      placeholder?: string;
+      options?: Array<string | null>;
+    }>;
+  };
+}
+const { block } = Astro.props;
+
+// Lumos' Form has no dedicated `tel` input, so a phone field renders as text
+// with the right autofill hint (the browser still offers saved phone numbers).
+const TO_LUMOS: Record<SanityFieldType, LumosFieldType> = {
+  text: "text",
+  email: "email",
+  tel: "text",
+  textarea: "textarea",
+  select: "select",
+  checkbox: "checkbox",
+};
+
+const AUTOCOMPLETE: Partial<Record<SanityFieldType, string>> = {
+  email: "email",
+  tel: "tel",
+};
+
+const OPTION_TYPES: LumosFieldType[] = ["select", "checkbox"];
+
+const fields: LumosField[] = (block.fields ?? [])
+  .flatMap((f) => {
+    const label = f?.label?.trim();
+    const name = f?.name?.trim();
+    const sanityType = f?.type ?? "text";
+    const type = TO_LUMOS[sanityType];
+    // Drop half-filled rows instead of rendering a nameless input.
+    if (!label || !name || !type) return [];
+
+    const wantsOptions = OPTION_TYPES.includes(type);
+    const options = (f?.options ?? [])
+      .map((o) => (o ?? "").trim())
+      .filter(Boolean);
+    // A dropdown / checkbox group with no choices is not renderable.
+    if (wantsOptions && options.length === 0) return [];
+
+    const placeholder = f?.placeholder?.trim();
+    const autocomplete = AUTOCOMPLETE[sanityType];
+
+    return [
+      {
+        type,
+        name,
+        label,
+        required: f?.required ?? false,
+        ...(wantsOptions ? { options } : {}),
+        ...(!wantsOptions && placeholder ? { placeholder } : {}),
+        ...(autocomplete ? { autocomplete } : {}),
+      } satisfies LumosField,
+    ];
+  });
+
+// The legend is the one label that may legitimately be empty (a form with no
+// title), so it is passed through as-is — the schema's initialValue supplies the
+// default text. The rest fall back to the component's own defaults when blank.
+---
+
+<Form
+  legend={block.legend ?? ""}
+  submitLabel={block.submitLabel?.trim() || undefined}
+  successMessage={block.successMessage?.trim() || undefined}
+  errorMessage={block.errorMessage?.trim() || undefined}
+  fields={fields.length > 0 ? fields : undefined}
+/>

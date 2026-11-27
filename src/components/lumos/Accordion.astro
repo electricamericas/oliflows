@@ -1,0 +1,251 @@
+---
+// Lumos V2 — ACCORDION component ported to Astro.
+//
+// The full Lumos CSS is loaded globally, so this file emits the exact Lumos /
+// Webflow classes (accordion_*, u-*, w-*, w-variant-<hash>) and the Webflow
+// variant attributes verbatim. All Webflow-JS / IX2 hooks are dropped — the
+// original component embed <script> is re-implemented below with vanilla JS +
+// GSAP so it never depends on webflow.js.
+//
+// Faithful structure (one collapsible item):
+//   accordion_item > accordion_component
+//     ├─ accordion_toggle_heading > accordion_toggle_button
+//     │     ├─ accordion_toggle_text
+//     │     └─ accordion_toggle_icon (inline arrow SVG, rotates via --_state)
+//     └─ accordion_content_wrap > accordion_content_padding > accordion_content_text
+
+export interface AccordionItem {
+  /** Heading label shown on the toggle (plain text). */
+  title: string;
+  /** Panel body — string or HTML; rendered as rich text. */
+  content: string;
+}
+
+export interface Props {
+  /** Items to render. Ignored when default slot content is provided. */
+  items?: AccordionItem[];
+  /** Allow several panels open at once. Default: single-open. */
+  allowMultiple?: boolean;
+  /** Index of the panel open on load, or null/undefined for none. */
+  defaultOpen?: number | null;
+}
+
+const DEFAULT_ITEMS: AccordionItem[] = [
+  {
+    title: "What is included in the Lumos framework?",
+    content:
+      "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>",
+  },
+  {
+    title: "How do I customise the design tokens?",
+    content:
+      "<p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>",
+  },
+  {
+    title: "Is the component keyboard accessible?",
+    content:
+      "<p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>",
+  },
+  {
+    title: "Can I open more than one panel at a time?",
+    content:
+      "<p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>",
+  },
+];
+
+const {
+  items = DEFAULT_ITEMS,
+  allowMultiple = false,
+  defaultOpen = null,
+} = Astro.props;
+
+// Prefer author-supplied slot markup; otherwise render `items`.
+const hasSlot = Astro.slots.has("default");
+const renderItems: AccordionItem[] = hasSlot ? [] : items;
+
+// Arrow icon shipped inside the Lumos accordion (points ">"; the `direction:bottom`
+// variant rotates it to point down, and .accordion_toggle_icon flips it on open).
+const ARROW_SVG = `<svg width="66" height="70" viewBox="0 0 66 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M17 2L50 34.9999L17 68" stroke="white" stroke-width="2"></path>
+</svg>`;
+
+const defaultOpenAttr =
+  defaultOpen === null || defaultOpen === undefined ? "" : String(defaultOpen);
+---
+
+<div
+  class="accordion_wrap"
+  data-lumos-accordion
+  data-allow-multiple={allowMultiple ? "true" : "false"}
+  data-default-open={defaultOpenAttr}
+>
+  <div data-slot="" role="list" class="accordion_list">
+    {
+      renderItems.map((item) => (
+        <div role="listitem" data-state=" " class="accordion_item">
+          <div class="accordion_component">
+            <h3 class="accordion_toggle_heading">
+              <button type="button" aria-expanded="false" class="accordion_toggle_button">
+                <span class="accordion_toggle_text u-text-style-h5">{item.title}</span>
+                <span class="accordion_toggle_icon">
+                  <div
+                    data-wf--icon-arrow--direction="bottom"
+                    class="u-svg w-variant-caa8b8e9-e8ec-6eb3-4526-30f19f7326f5"
+                  >
+                    <div
+                      aria-hidden="true"
+                      data-wf--icon--variant="full"
+                      class="u-icon w-embed"
+                      set:html={ARROW_SVG}
+                    />
+                  </div>
+                </span>
+              </button>
+            </h3>
+            <div class="accordion_content_wrap">
+              <div class="accordion_content_padding">
+                <div class="accordion_content_text u-rich-text w-richtext" set:html={item.content} />
+              </div>
+            </div>
+          </div>
+        </div>
+      ))
+    }
+    <slot />
+  </div>
+</div>
+
+<script>
+  import gsap from "gsap";
+
+  const DURATION = 0.3; // matches the original Lumos timeline
+  const EASE = "power1.inOut";
+
+  function initAccordion(root: HTMLElement) {
+    if (root.dataset.accordionReady) return;
+    root.dataset.accordionReady = "true";
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const allowMultiple = root.dataset.allowMultiple === "true";
+    const rawDefault = root.dataset.defaultOpen ?? "";
+    const defaultOpen = rawDefault === "" ? null : parseInt(rawDefault, 10);
+
+    // Unique per instance so element ids stay unique across multiple accordions.
+    const uid = (window as any).__lumosAccordionUid =
+      ((window as any).__lumosAccordionUid || 0) + 1;
+
+    const cards = Array.from(
+      root.querySelectorAll<HTMLElement>(".accordion_component")
+    );
+
+    type Controller = {
+      open: (instant?: boolean) => void;
+      close: (instant?: boolean) => void;
+      isOpen: () => boolean;
+    };
+    const controllers: Controller[] = [];
+
+    // Close every panel except `except` (single-open mode).
+    const closeOthers = (except: number) =>
+      controllers.forEach((c, i) => {
+        if (i !== except) c.close();
+      });
+
+    cards.forEach((card, i) => {
+      const button = card.querySelector<HTMLElement>(".accordion_toggle_button");
+      const content = card.querySelector<HTMLElement>(".accordion_content_wrap");
+      const icon = card.querySelector<HTMLElement>(".accordion_toggle_icon");
+      const item = card.closest<HTMLElement>(".accordion_item");
+      if (!button || !content) return;
+
+      // Wire up ARIA relationships.
+      if (!button.id) button.id = `accordion-button-${uid}-${i}`;
+      if (!content.id) content.id = `accordion-content-${uid}-${i}`;
+      button.setAttribute("aria-controls", content.id);
+      content.setAttribute("aria-labelledby", button.id);
+      button.setAttribute("aria-expanded", "false");
+
+      // Collapsed initial state (lumos.css already sets display:none on the wrap).
+      content.hidden = true;
+      gsap.set(content, { height: 0 });
+
+      let open = false;
+
+      // Lumos rotates .accordion_toggle_icon via --_state---false (0→1) and the
+      // 0.2s CSS transition already defined on that class handles the smoothing.
+      const setIcon = (o: boolean) =>
+        icon && icon.style.setProperty("--_state---false", o ? "1" : "0");
+
+      const openPanel = (instant = false) => {
+        if (open) return;
+        open = true;
+        if (!allowMultiple) closeOthers(i);
+        card.classList.add("is-active");
+        item?.setAttribute("data-state", "open");
+        button.setAttribute("aria-expanded", "true");
+        content.hidden = false;
+        setIcon(true);
+
+        gsap.killTweensOf(content);
+        gsap.set(content, { display: "block" });
+        gsap.fromTo(
+          content,
+          { height: 0 },
+          {
+            height: "auto",
+            duration: instant || reduce ? 0 : DURATION,
+            ease: EASE,
+            // leave it at auto so the panel reflows if its content later changes
+            onComplete: () => gsap.set(content, { height: "auto" }),
+          }
+        );
+      };
+
+      const closePanel = (instant = false) => {
+        if (!open) return;
+        open = false;
+        card.classList.remove("is-active");
+        item?.setAttribute("data-state", " ");
+        button.setAttribute("aria-expanded", "false");
+        setIcon(false);
+
+        gsap.killTweensOf(content);
+        gsap.to(content, {
+          height: 0,
+          duration: instant || reduce ? 0 : DURATION,
+          ease: EASE,
+          onComplete: () => {
+            gsap.set(content, { display: "" }); // fall back to the CSS display:none
+            content.hidden = true; // remove from the a11y tree while closed
+          },
+        });
+      };
+
+      // Native <button> already fires click on Enter/Space, so keyboard works
+      // without extra handlers.
+      button.addEventListener("click", () => (open ? closePanel() : openPanel()));
+
+      controllers[i] = { open: openPanel, close: closePanel, isOpen: () => open };
+    });
+
+    // Optionally open one panel on load.
+    if (
+      defaultOpen !== null &&
+      !Number.isNaN(defaultOpen) &&
+      controllers[defaultOpen]
+    ) {
+      controllers[defaultOpen].open(true);
+    }
+  }
+
+  const boot = () =>
+    document
+      .querySelectorAll<HTMLElement>(".accordion_wrap[data-lumos-accordion]")
+      .forEach((el) => initAccordion(el));
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+</script>

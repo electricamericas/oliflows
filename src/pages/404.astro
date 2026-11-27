@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { loadQuery } from "../sanity/lib/load-query";
+import { SITE_SETTINGS_QUERY } from "../sanity/lib/queries";
+import { getEnv } from "../lib/env";
+import type { SiteSettings } from "../sanity/lib/types";
+
+// On demand so the nav/footer still come from Sanity (and so `Astro.rewrite`
+// from [...slug] can reach it).
+export const prerender = false;
+
+const token = await getEnv("SANITY_API_READ_TOKEN");
+const { data: siteSettings } = await loadQuery<SiteSettings>({
+  query: SITE_SETTINGS_QUERY,
+  token,
+});
+---
+
+<BaseLayout
+  title="Página no encontrada"
+  description="La página que buscas no existe o se ha movido."
+  robots="noindex"
+  siteSettings={siteSettings}
+>
+  <main id="main">
+    <section
+      class="u-section u-theme-light u-padding-top-pagetop u-padding-bottom-large u-min-height-screen"
+    >
+      <div class="u-container-small u-alignment-center u-gap-5">
+        <div class="u-eyebrow">Error 404</div>
+        <h1 class="u-text-style-h1 u-heading">Esta página no existe</h1>
+        <p class="u-text-style-main">
+          Puede que el enlace esté roto o que la página se haya movido.
+        </p>
+        <div class="u-row u-gap-3">
+          <a class="button_main_wrap" href="/">
+            <div class="button_main_element">
+              <div class="button_main_text u-text-style-main">Volver al inicio</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

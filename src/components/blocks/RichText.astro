@@ -1,0 +1,25 @@
+---
+import { toHTML, type PortableTextComponents } from "@portabletext/to-html";
+
+interface Props {
+  block: { content?: unknown[] };
+}
+const { block } = Astro.props;
+
+const components: PortableTextComponents = {
+  marks: {
+    link: ({ children, value }) => {
+      const href = (value as { href?: string })?.href ?? "#";
+      const newTab = (value as { newTab?: boolean })?.newTab;
+      const attrs = newTab ? ' target="_blank" rel="noopener noreferrer"' : "";
+      return `<a href="${href}"${attrs}>${children}</a>`;
+    },
+  },
+};
+
+const html = block.content
+  ? toHTML(block.content as never, { components })
+  : "";
+---
+
+{html && <div class="u-rich-text w-richtext" set:html={html} />}

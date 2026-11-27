@@ -1,0 +1,18 @@
+---
+import Tabs from "../lumos/Tabs.astro";
+import { toHTML } from "@portabletext/to-html";
+
+interface Props {
+  block: {
+    tabs?: Array<{ label?: string; content?: unknown[] }>;
+  };
+}
+const { block } = Astro.props;
+
+const tabs = (block.tabs ?? []).map((t) => ({
+  label: t.label ?? "",
+  content: t.content ? toHTML(t.content as never) : "",
+}));
+---
+
+<Tabs tabs={tabs} />

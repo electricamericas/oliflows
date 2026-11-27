@@ -1,0 +1,100 @@
+---
+import BlockRenderer from "./BlockRenderer.astro";
+import { responsiveImage } from "../sanity/lib/image";
+import { dataAttr, keyed } from "../sanity/lib/dataAttr";
+import type { Section } from "../sanity/lib/types";
+
+interface Props {
+  section: Section;
+  /** Owning page id — enables section-level click-to-edit in Presentation. */
+  docId?: string;
+}
+const { section, docId } = Astro.props;
+
+// --- Sanity option → Lumos utility class mappings ---
+const themeClass = `u-theme-${section.theme ?? "light"}`;
+
+// "even" uses the site margin, so the vertical padding matches the horizontal
+// inset — the same intent as the option label in the Studio.
+const PT: Record<string, string> = {
+  none: "0",
+  even: "sitemargin",
+  small: "small",
+  medium: "main",
+  large: "large",
+  pageTop: "pagetop",
+};
+const PB: Record<string, string> = {
+  none: "0",
+  even: "sitemargin",
+  small: "small",
+  medium: "main",
+  large: "large",
+};
+const pt = `u-padding-top-${PT[section.paddingTop ?? "medium"] ?? "main"}`;
+const pb = `u-padding-bottom-${PB[section.paddingBottom ?? "medium"] ?? "main"}`;
+
+const CONTAINER: Record<string, string> = {
+  small: "u-container-small",
+  main: "u-container",
+  full: "u-container-full",
+};
+const containerClass = CONTAINER[section.container ?? "main"] ?? "u-container";
+
+const alignClass = `u-alignment-${section.contentAlign ?? "start"}`;
+
+const GAP: Record<string, string> = {
+  xs: "2",
+  sm: "3",
+  md: "4",
+  lg: "5",
+  xl: "7",
+  "2xl": "8",
+};
+const gapClass = section.gap ? `u-gap-${GAP[section.gap] ?? "4"}` : "";
+
+const fullH = section.fullHeight ? "u-min-height-screen" : "";
+
+// Full-bleed background: responsive so phones don't download a 2400px image.
+const hasBg = Boolean(section.backgroundImage?.asset);
+const bg = hasBg
+  ? responsiveImage(section.backgroundImage as never, 2400)
+  : null;
+const overlay = Math.min(Math.max((section.overlayOpacity ?? 0) / 100, 0), 1);
+
+const editAttr = docId
+  ? dataAttr(docId, "page", keyed("sections", section._key))
+  : undefined;
+
+const sectionClass = ["u-section", themeClass, pt, pb, fullH]
+  .filter(Boolean)
+  .join(" ");
+const innerClass = [containerClass, alignClass, gapClass]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<section class={sectionClass} data-sanity={editAttr}>
+  {
+    bg && (
+      <div class="u-background-slot">
+        <img
+          class="u-image"
+          src={bg.src}
+          srcset={bg.srcset}
+          sizes="100vw"
+          alt=""
+          aria-hidden="true"
+        />
+        {overlay > 0 && (
+          <div
+            style={`position:absolute;inset:0;background:#000;opacity:${overlay}`}
+          />
+        )}
+      </div>
+    )
+  }
+  <div class={innerClass}>
+    {(section.content ?? []).map((block) => <BlockRenderer block={block} />)}
+  </div>
+</section>

@@ -1,0 +1,8 @@
+---
+interface Props {
+  block: { text?: string };
+}
+const { block } = Astro.props;
+---
+
+{block.text && <div class="u-eyebrow">{block.text}</div>}

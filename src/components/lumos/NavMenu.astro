@@ -1,0 +1,235 @@
+---
+// Lumos V2 — nav_links_component (links + actions), rendered for the desktop
+// and mobile menus from the same data. Interactivity lives in Nav.astro's
+// <script>; this file only emits faithful Lumos markup.
+import {
+  isMega,
+  isDropdown,
+  type NavItem,
+  type NavButton,
+} from "./nav.types";
+
+interface Props {
+  variant: "desktop" | "mobile";
+  links: NavItem[];
+  buttons: NavButton[];
+  showSearch: boolean;
+  showLocale: boolean;
+  /** Stable prefix so element ids stay unique across variants / instances. */
+  idPrefix: string;
+}
+
+const { variant, links, buttons, showSearch, showLocale, idPrefix } =
+  Astro.props;
+
+// The desktop layout is expressed purely through this Webflow variant hash.
+// The mobile menu is the same markup without it.
+const V =
+  variant === "desktop"
+    ? " w-variant-23049969-09ac-2789-520b-3c6ae895bbc6"
+    : "";
+
+const id = (suffix: string) => `${idPrefix}-${variant}-${suffix}`;
+
+// Inline SVGs kept byte-for-byte from the Lumos export.
+const ARROW = `<div data-wf--icon-arrow--direction="bottom" class="u-svg w-variant-caa8b8e9-e8ec-6eb3-4526-30f19f7326f5"><div aria-hidden="true" data-wf--icon--variant="full" class="u-icon w-embed"><svg width="66" height="70" viewBox="0 0 66 70" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 2L50 34.9999L17 68" stroke="white" stroke-width="2"></path></svg></div></div>`;
+
+const SEARCH_ICON = `<div aria-hidden="true" data-wf--icon--variant="full" class="u-icon w-embed"><svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M171 17C191.224 17 211.249 20.9834 229.934 28.7227C248.618 36.4619 265.594 47.8053 279.895 62.1055C294.195 76.4056 305.538 93.3824 313.277 112.066C321.017 130.751 325 150.776 325 171C325 191.224 321.017 211.249 313.277 229.934C305.538 248.618 294.195 265.594 279.895 279.895C265.594 294.195 248.618 305.538 229.934 313.277C211.249 321.017 191.224 325 171 325C150.776 325 130.751 321.017 112.066 313.277C93.3824 305.538 76.4056 294.195 62.1055 279.895C47.8053 265.594 36.4619 248.618 28.7227 229.934C20.9834 211.249 17 191.224 17 171C17 150.776 20.9834 130.751 28.7227 112.066C36.4619 93.3824 47.8053 76.4056 62.1055 62.1055C76.4056 47.8053 93.3824 36.4619 112.066 28.7227C130.751 20.9834 150.776 17 171 17Z" stroke="black" stroke-width="2"></path><path d="M280.602 280.602L388.602 388.602" stroke="black" stroke-width="2"></path></svg></div>`;
+
+const SEARCH_BTN = `<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 400 400" fill="none" aria-hidden="true" class="nav_search_btn_icon"><circle cx="171" cy="171" r="155" stroke="currentColor" stroke-width="var(--nav--icon-thickness)" vector-effect="non-scaling-stroke"></circle><path d="M280.602 280.602L388.602 388.602" stroke="currentColor" stroke-width="var(--nav--icon-thickness)" vector-effect="non-scaling-stroke"></path></svg>`;
+---
+
+<nav aria-label="Main" data-wf--menu--variant={variant} class={`nav_links_component${V}`}>
+  <div role="list" class={`nav_links_wrap${V}`}>
+    {
+      links.map((item, i) =>
+        isMega(item) ? (
+          <div role="listitem" class="nav_links_item">
+            <div data-delay="400" data-hover="true" class="nav_dropdown_component w-dropdown">
+              <div
+                data-state="expanded"
+                role="button"
+                tabindex="0"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-controls={id(`l${i}`)}
+                class={`nav_links_link${V} w-dropdown-toggle`}
+              >
+                <div class="nav_links_text">{item.label}</div>
+                <div class="nav_links_svg"><Fragment set:html={ARROW} /></div>
+              </div>
+              <nav id={id(`l${i}`)} class={`nav_dropdown_mega_wrap${V} w-dropdown-list`}>
+                <div class={`nav_dropdown_mega_content${V}`}>
+                  <div data-lenis-prevent="" class={`nav_dropdown_mega_scroll${V}`}>
+                    <div class={`nav_dropdown_mega_contain${V}`}>
+                      <div class={`nav_dropdown_mega_layout${V}`}>
+                        {item.columns.map((col) => (
+                          <ul role="list" class="nav_dropdown_list">
+                            {col.map((leaf) => (
+                              <li class="nav_dropdown_item">
+                                <a href={leaf.href} class={`nav_dropdown_link${V} w-inline-block`}>
+                                  <div class="nav_dropdown_text">{leaf.label}</div>
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </nav>
+            </div>
+          </div>
+        ) : isDropdown(item) ? (
+          <div role="listitem" class="nav_links_item">
+            <div data-delay="400" data-hover="true" class="nav_dropdown_component w-dropdown">
+              <div
+                data-state="expanded"
+                role="button"
+                tabindex="0"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-controls={id(`l${i}`)}
+                class={`nav_links_link${V} w-dropdown-toggle`}
+              >
+                <div class="nav_links_text">{item.label}</div>
+                <div class="nav_links_svg"><Fragment set:html={ARROW} /></div>
+              </div>
+              <nav id={id(`l${i}`)} class={`nav_dropdown_main_wrap${V} w-dropdown-list`}>
+                <div class="nav_dropdown_main_content">
+                  <div data-lenis-prevent="" class={`nav_dropdown_main_scroll${V}`}>
+                    <ul role="list" class="nav_dropdown_list">
+                      {item.children.map((leaf) => (
+                        <li class="nav_dropdown_item">
+                          <a href={leaf.href} class={`nav_dropdown_link${V} w-inline-block`}>
+                            <div class="nav_dropdown_text">{leaf.label}</div>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </nav>
+            </div>
+          </div>
+        ) : (
+          <div role="listitem" class="nav_links_item">
+            <a href={item.href} class={`nav_links_link${V} w-inline-block`}>
+              <div class="nav_links_text">{item.label}</div>
+            </a>
+          </div>
+        )
+      )
+    }
+  </div>
+
+  <div role="list" class={`nav_actions_wrap${V}`}>
+    {
+      showLocale && (
+        <div role="listitem" class="nav_links_item">
+          <div data-delay="400" data-hover="false" class="nav_dropdown_component w-dropdown">
+            <div
+              data-state="expanded"
+              role="button"
+              tabindex="0"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls={id("locale")}
+              class={`nav_links_link${V} w-dropdown-toggle`}
+            >
+              <div class="w-locales-list">
+                <div class="nav_links_text u-text-transform-uppercase">EN</div>
+                <div class="nav_links_locales_hide w-locales-empty" />
+              </div>
+              <div class="nav_links_svg"><Fragment set:html={ARROW} /></div>
+            </div>
+            <nav id={id("locale")} class={`nav_dropdown_main_wrap${V} w-dropdown-list`}>
+              <div class="nav_dropdown_main_content">
+                <div data-lenis-prevent="" class={`nav_dropdown_main_scroll${V} w-locales-list`}>
+                  <div class="w-locales-empty">
+                    <div>No enabled locales found.</div>
+                  </div>
+                </div>
+              </div>
+            </nav>
+          </div>
+        </div>
+      )
+    }
+    {
+      showSearch && (
+        <div role="listitem" class="nav_links_item">
+          <div
+            data-delay="400"
+            data-hover="false"
+            data-open-on-mobile=""
+            class="nav_dropdown_component w-dropdown"
+          >
+            <div
+              data-state="expanded"
+              role="button"
+              tabindex="0"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-controls={id("search")}
+              class={`nav_links_link${V} w-dropdown-toggle`}
+            >
+              <div class="nav_links_search_icon"><Fragment set:html={SEARCH_ICON} /></div>
+              <div class="u-sr-only">Search</div>
+            </div>
+            <nav id={id("search")} class={`nav_dropdown_mega_wrap${V} w-dropdown-list`}>
+              <div class={`nav_dropdown_mega_content${V}`}>
+                <div data-lenis-prevent="" class={`nav_dropdown_mega_scroll${V}`}>
+                  <div class={`nav_dropdown_mega_contain${V}`}>
+                    <form action="/search" class="nav_search_wrap w-form">
+                      <button type="submit" tabindex="-1" class="nav_search_btn_wrap">
+                        <Fragment set:html={SEARCH_BTN} />
+                        <div class="u-sr-only">Search</div>
+                      </button>
+                      <label class="nav_search_label">
+                        <span class="u-sr-only">Search</span>
+                        <input
+                          class="nav_search_field w-input"
+                          maxlength="256"
+                          name="query"
+                          placeholder="Search…"
+                          type="search"
+                          id={id("search-field")}
+                          required
+                        />
+                      </label>
+                      <input type="submit" class="u-display-none w-button" value="Search" />
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </nav>
+          </div>
+        </div>
+      )
+    }
+    {
+      buttons.map((btn, i) => {
+        const v = btn.variant ?? "primary";
+        const itemClass = i === 0 ? `nav_buttons_item is-main${V}` : "nav_buttons_item";
+        const elementClass =
+          v === "secondary"
+            ? "button_main_element w-variant-e85564cd-af30-a478-692b-71732aefb3ab"
+            : "button_main_element";
+        return (
+          <div role="listitem" class={itemClass}>
+            <div data-wf--button-main--variant={v} data-trigger="hover focus" class="button_main_wrap">
+              <div data-wf--clickable--variant="focus-ring-outside" class="clickable_wrap u-cover-absolute">
+                <a href={btn.href} aria-label={btn.label} class="clickable_btn" />
+              </div>
+              <div data-button="" class={elementClass}>
+                <div aria-hidden="true" class="button_main_text u-text-style-main">{btn.label}</div>
+              </div>
+            </div>
+          </div>
+        );
+      })
+    }
+  </div>
+</nav>

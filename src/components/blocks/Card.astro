@@ -1,0 +1,83 @@
+---
+import LumosCard from "../lumos/Card.astro";
+import BlockRenderer from "../BlockRenderer.astro";
+import { urlForImage } from "../../sanity/lib/image";
+
+interface Props {
+  block: {
+    title?: string;
+    text?: string;
+    image?: unknown;
+    alt?: string;
+    link?: { href?: string; newTab?: boolean };
+    variant?: "default" | "stacked" | "cover";
+    content?: Array<{ _type: string; _key: string }>;
+  };
+}
+const { block } = Astro.props;
+
+const custom = block.content ?? [];
+const variant = block.variant ?? "default";
+
+const hasImage = Boolean((block.image as { asset?: unknown })?.asset);
+const image = hasImage
+  ? {
+      src: urlForImage(block.image as never)
+        .width(800)
+        .url(),
+      alt: block.alt ?? "",
+    }
+  : undefined;
+
+// Variant hash mapping lives in the Lumos component; here we only need the
+// wrapper classes for the custom-content path.
+const HASHES: Record<string, string | null> = {
+  default: null,
+  stacked: "w-variant-da648fa9-bbba-c8cb-e549-1d22cb8af97b",
+  cover: "w-variant-51efa20c-c7be-48fe-973a-11367f19d622",
+};
+const hash = HASHES[variant] ?? null;
+---
+
+{
+  custom.length ? (
+    /* Advanced: editor composed the body from blocks. */
+    <div data-wf--card-primary--card-type={variant} class="card_primary_wrap">
+      <div class:list={["card_primary_group", hash]}>
+        <div class:list={["card_primary_element", hash]}>
+          {image && (
+            <div class:list={["card_primary_visual", hash]}>
+              <img src={image.src} alt={image.alt} loading="lazy" class="card_primary_image" />
+            </div>
+          )}
+          <div class:list={["card_primary_content", hash]}>
+            {custom.map((b) => (
+              <BlockRenderer block={b} />
+            ))}
+          </div>
+        </div>
+        {block.link?.href && (
+          <div class="clickable_wrap u-cover-absolute">
+            <a
+              href={block.link.href}
+              target={block.link.newTab ? "_blank" : undefined}
+              rel={block.link.newTab ? "noopener noreferrer" : undefined}
+              aria-label={block.title ?? "Open"}
+              class="clickable_link"
+            />
+          </div>
+        )}
+      </div>
+    </div>
+  ) : (
+    /* Simple: use the faithful Lumos card with its variants. */
+    <LumosCard
+      title={block.title}
+      text={block.text}
+      image={image}
+      href={block.link?.href}
+      newTab={block.link?.newTab}
+      variant={variant}
+    />
+  )
+}

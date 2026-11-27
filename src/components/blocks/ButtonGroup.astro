@@ -1,0 +1,12 @@
+---
+import Button from "./Button.astro";
+
+interface Props {
+  block: { buttons?: Array<Record<string, unknown>> };
+}
+const { block } = Astro.props;
+---
+
+<div class="u-row u-gap-3">
+  {(block.buttons ?? []).map((b) => <Button block={b} />)}
+</div>

@@ -1,0 +1,462 @@
+---
+// Lumos V2 — NAV component ported to Astro.
+//
+// The full Lumos CSS is loaded globally, so this file emits the exact Lumos /
+// Webflow classes (nav_*, u-*, w-*, w-variant-<hash>) and the Webflow variant
+// attributes verbatim. All Webflow-JS/IX2 hooks (webflow.js, w-nav / w-dropdown
+// runtime, data-animation, data-w-id) are dropped — every interaction is
+// re-implemented in the <script> below with vanilla JS + GSAP.
+import NavMenu from "./NavMenu.astro";
+import {
+  DEFAULT_LINKS,
+  DEFAULT_BUTTONS,
+  type NavItem,
+  type NavButton,
+  type NavLogo,
+} from "./nav.types";
+
+interface Props {
+  logo?: NavLogo;
+  links?: NavItem[];
+  buttons?: NavButton[];
+  showSearch?: boolean;
+  showLocale?: boolean;
+}
+
+const {
+  logo,
+  links = DEFAULT_LINKS,
+  buttons = DEFAULT_BUTTONS,
+  showSearch = true,
+  showLocale = true,
+} = Astro.props;
+
+const logoHref = logo?.href ?? "/";
+// Unique per instance so ids stay unique when several navs share a page.
+const uid = "nav-" + Math.random().toString(36).slice(2, 8);
+const menuId = `${uid}-mobile-menu`;
+
+// Default Lumos wordmark (only used when no `logo.src` is supplied).
+const LOGO_SVG = `<svg width="100%" height="100%" viewBox="0 0 908 184" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M176.11 120.7L119.28 105.47L134.5 162.3L106.42 169.82L91.19 113.01L20.56 183.63L0 163.07L70.63 92.44L13.81 77.22L21.33 49.13L78.16 64.36L62.93 7.53L91.02 0L106.25 56.83L148.86 14.21L169.42 34.77L126.81 77.39L183.63 92.62L176.11 120.7Z" fill="currentColor"></path><path d="M224.24 174.1V7.62988H255.87V146.75H333.63V174.1H224.24Z" fill="currentColor"></path><path d="M455.47 54.2402V174.1H426.22V155.55C419.56 168.63 406.01 176 388.88 176C362.01 176 344.41 156.5 344.41 128.44V54.2402H373.42V122.25C373.42 138.66 383.65 150.07 398.39 150.07C414.8 150.07 426.21 137.23 426.21 119.63V54.2402H455.46H455.47Z" fill="currentColor"></path><path d="M476.25 174.1V54.2403H505.5V73.0303C511.44 60.9003 523.34 52.3403 540.22 52.3403C559.25 52.3403 572.32 60.4303 577.56 75.1703C583.03 62.8003 598.25 52.3403 617.28 52.3403C643.2 52.3403 659.85 71.1303 659.85 96.5703V174.1H630.84V105.37C630.84 88.4803 622.04 77.3103 608.01 77.3103C592.31 77.3103 582.56 88.4903 582.56 105.37V174.1H553.55V105.37C553.55 88.4803 544.75 77.3103 530.72 77.3103C515.26 77.3103 505.51 88.4903 505.51 105.37V174.1H476.26H476.25Z" fill="currentColor"></path><path d="M676.2 114.17C676.2 78.5003 702.36 52.3403 738.98 52.3403C775.6 52.3403 801.52 78.5003 801.52 114.17C801.52 149.84 775.36 176 738.98 176C702.6 176 676.2 149.84 676.2 114.17ZM772.04 114.17C772.04 92.5303 758.72 77.5503 738.98 77.5503C719.24 77.5503 705.69 92.5303 705.69 114.17C705.69 135.81 719.01 150.79 738.98 150.79C758.95 150.79 772.04 135.81 772.04 114.17Z" fill="currentColor"></path><path d="M811.46 134.15H838.1C839.29 145.57 848.09 152.7 861.17 152.7C872.59 152.7 880.2 146.99 880.2 139.86C880.2 113.22 814.56 138.67 814.56 88.0201C814.56 67.0901 832.87 52.3501 857.6 52.3501C885.66 52.3501 904.93 67.8101 906.11 91.1101H879.47C877.81 79.9301 867.58 74.2201 858.31 74.2201C847.85 74.2201 840.95 78.9801 840.95 87.0601C840.95 112.98 907.54 84.4401 907.54 138.67C907.54 161.26 889.23 176.01 861.17 176.01C833.11 176.01 812.89 159.84 811.47 134.15H811.46Z" fill="currentColor"></path></svg>`;
+---
+
+<div class="nav_component">
+  <a href="#main" class="nav_skip_wrap w-inline-block">
+    <div class="nav_skip_text u-text-style-small">Skip to main content</div>
+  </a>
+
+  {/* ---------------- Desktop ---------------- */}
+  <header class="nav_desktop_wrap">
+    <div class="nav_desktop_contain">
+      <div class="nav_desktop_layout">
+        <a aria-label="Home Page" href={logoHref} class="nav_desktop_logo w-inline-block">
+          <div class="u-max-width-full">
+            {
+              logo?.src ? (
+                <img src={logo.src} alt={logo.alt ?? ""} class="u-icon" />
+              ) : (
+                <div class="u-icon w-embed" set:html={LOGO_SVG} />
+              )
+            }
+          </div>
+        </a>
+        <NavMenu
+          variant="desktop"
+          links={links}
+          buttons={buttons}
+          showSearch={showSearch}
+          showLocale={showLocale}
+          idPrefix={uid}
+        />
+      </div>
+    </div>
+  </header>
+
+  {/* ---------------- Mobile ---------------- */}
+  <div role="banner" class="nav_mobile_wrap w-nav" data-collapse="all">
+    <div class="nav_mobile_contain">
+      <div class="nav_mobile_layout">
+        <a aria-label="Home Page" href={logoHref} class="nav_mobile_logo w-inline-block">
+          <div class="u-max-width-full">
+            {
+              logo?.src ? (
+                <img src={logo.src} alt={logo.alt ?? ""} class="u-icon" />
+              ) : (
+                <div class="u-icon w-embed" set:html={LOGO_SVG} />
+              )
+            }
+          </div>
+        </a>
+        <div
+          class="nav_button_wrap w-nav-button"
+          data-state="open"
+          role="button"
+          tabindex="0"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls={menuId}
+        >
+          <div class="nav_button_layout">
+            <div class="nav_button_line is-1"></div>
+            <div class="nav_button_line is-2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {/* Menu lives in a w-nav-overlay so it can be positioned as a top-anchored
+        panel without Webflow's runtime (see the embed CSS below). */}
+    <div class="w-nav-overlay">
+      <nav id={menuId} role="navigation" class="nav_mobile_menu_wrap w-nav-menu">
+        <div data-lenis-prevent="" class="nav_mobile_menu_scroll">
+          <NavMenu
+            variant="mobile"
+            links={links}
+            buttons={buttons}
+            showSearch={showSearch}
+            showLocale={showLocale}
+            idPrefix={uid}
+          />
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <div class="nav_dropdown_backdrop"></div>
+  <div class="nav_menu_backdrop"></div>
+</div>
+
+{/*
+  Component embed CSS shipped inside the Lumos nav (it is NOT part of the global
+  lumos.css). Kept global + verbatim EXCEPT the menuOpen/menuClose keyframes and
+  their application on .w-nav-menu, which GSAP now drives (see <script>).
+*/}
+<style is:global>
+  :root {
+    --nav--menu-open-duration: 400ms;
+    --nav--menu-close-duration: 400ms;
+    --nav--dropdown-open-duration: 400ms;
+    --nav--dropdown-close-duration: 400ms;
+  }
+  /* disable page scroll when the mobile menu is open */
+  body:has(.nav_component .w-nav-button.w--open):not(
+      :has(.nav_desktop_wrap:not(.w-condition-invisible))
+    ) {
+    overflow: hidden;
+  }
+  @media (width < 65em) {
+    body:has(.nav_component .w-nav-button.w--open) {
+      overflow: hidden;
+    }
+  }
+  /* breakpoint switch (container = .nav_component) */
+  @container (min-width: 65em) {
+    .nav_desktop_wrap,
+    .nav_dropdown_backdrop {
+      display: block;
+    }
+    .nav_desktop_wrap:not(.w-condition-invisible) ~ .nav_mobile_wrap,
+    .nav_desktop_wrap:not(.w-condition-invisible) ~ .nav_menu_backdrop {
+      display: none;
+    }
+  }
+  /* dropdown list: collapsed initial state (enables the height transition) */
+  html:not(.wf-design-mode) .nav_dropdown_component > .w-dropdown-list {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--nav--dropdown-close-duration);
+    visibility: hidden;
+    opacity: 0;
+  }
+  html:not(.wf-design-mode) .nav_dropdown_component > .w-dropdown-list.w--open {
+    visibility: visible;
+    opacity: 1;
+  }
+  .nav_dropdown_component > .w-dropdown-list > * {
+    overflow: hidden;
+  }
+  /* open state driven by aria-expanded on the toggle */
+  .nav_dropdown_component:has(> .w-dropdown-toggle[aria-expanded="true"])
+    > .w-dropdown-list {
+    --nav--dropdown-close-duration: var(--nav--dropdown-open-duration);
+    grid-template-rows: 1fr;
+  }
+  .nav_desktop_wrap:has(
+      .nav_dropdown_component > .w-dropdown-toggle.w--open[aria-expanded="false"]
+    )
+    .nav_dropdown_component:has(> .w--open[aria-expanded="true"])
+    > .w-dropdown-list {
+    transition-delay: var(--nav--dropdown-close-duration);
+  }
+  /* backdrops */
+  .nav_dropdown_backdrop {
+    transition: opacity var(--nav--dropdown-close-duration);
+  }
+  .nav_component:has(.nav_dropdown_component > [aria-expanded="true"])
+    .nav_dropdown_backdrop {
+    opacity: 1;
+  }
+  .nav_menu_backdrop {
+    transition: opacity var(--nav--menu-close-duration);
+  }
+  .nav_component:has(.w-nav-button.w--open) .nav_menu_backdrop {
+    opacity: 1;
+  }
+  /* position the mobile menu overlay to the top of the screen */
+  .nav_component .w-nav-overlay {
+    top: 0;
+    min-height: 100vh;
+  }
+  /* keep the search dropdown permanently open inside the mobile menu */
+  .nav_mobile_wrap [data-open-on-mobile] > .w-dropdown-toggle {
+    display: none;
+  }
+  .nav_mobile_wrap [data-open-on-mobile] > .w-dropdown-list {
+    visibility: visible !important;
+    opacity: 1 !important;
+    display: block !important;
+    grid-template-rows: 1fr !important;
+  }
+  /* nav banner (kept for parity; no banner is rendered by default) */
+  html:has(.nav_banner_wrap:not(.w-condition-invisible)):not(.hide-nav-banner) {
+    --nav--height-total: calc(
+      var(--nav--banner-height) + var(--nav--height) +
+        var(--nav--spacing-outer-vertical)
+    );
+  }
+  .hide-nav-banner .nav_banner_wrap {
+    display: none;
+  }
+</style>
+
+<script>
+  import gsap from "gsap";
+
+  // clip-path polygons matching the Lumos menuOpen / menuClose keyframes
+  const CLOSED = "polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)";
+  const OPEN = "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)";
+
+  const toSeconds = (raw: string, fallback: number) => {
+    const n = parseFloat(raw);
+    if (!isFinite(n)) return fallback;
+    return raw.trim().endsWith("ms") ? n / 1000 : n;
+  };
+
+  const setStateVars = (el: HTMLElement, open: boolean) => {
+    // Lumos hamburger / arrow morph is driven by these state variables.
+    el.style.setProperty("--_state---false", open ? "1" : "0");
+    el.style.setProperty("--_state---true", open ? "0" : "1");
+  };
+
+  function initNav(root: HTMLElement) {
+    if (root.dataset.navReady) return;
+    root.dataset.navReady = "true";
+
+    const css = getComputedStyle(document.documentElement);
+    const openDur = toSeconds(css.getPropertyValue("--nav--menu-open-duration"), 0.4);
+    const closeDur = toSeconds(css.getPropertyValue("--nav--menu-close-duration"), 0.4);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isDesktop = () => window.matchMedia("(min-width: 65em)").matches;
+
+    // ---------- Dropdowns (desktop + mobile clones) ----------
+    const dropdowns = Array.from(
+      root.querySelectorAll<HTMLElement>(".nav_dropdown_component")
+    );
+
+    const controllers = dropdowns
+      .map((dd) => {
+        const toggle = dd.querySelector<HTMLElement>(":scope > .w-dropdown-toggle");
+        const list = dd.querySelector<HTMLElement>(":scope > .w-dropdown-list");
+        if (!toggle || !list) return null;
+
+        const wantHover = dd.dataset.hover === "true";
+        const closeDelay = parseInt(dd.dataset.delay || "0", 10) || 0;
+        let open = false;
+        let hoverTimer: number | undefined;
+
+        const apply = (o: boolean) => {
+          open = o;
+          toggle.setAttribute("aria-expanded", o ? "true" : "false");
+          toggle.classList.toggle("w--open", o);
+          list.classList.toggle("w--open", o);
+          setStateVars(toggle, o);
+        };
+        const openDd = () => {
+          if (open) return;
+          closeSiblings(dd);
+          apply(true);
+        };
+        const closeDd = () => open && apply(false);
+
+        toggle.addEventListener("click", (e) => {
+          e.preventDefault();
+          open ? closeDd() : openDd();
+        });
+        // First focusable entry of the panel (so ArrowDown lands inside it).
+        const firstItem = () =>
+          list.querySelector<HTMLElement>(
+            'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          );
+
+        toggle.addEventListener("keydown", (e: KeyboardEvent) => {
+          // The toggle is a div[role=button] and we preventDefault, so the key
+          // handler is the only way in *and out* — Enter/Space must toggle.
+          if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+            e.preventDefault();
+            if (open) {
+              closeDd();
+              toggle.focus();
+            } else {
+              openDd();
+            }
+          } else if (e.key === "ArrowDown") {
+            e.preventDefault();
+            openDd();
+            // Let the w--open class take effect before moving focus into it.
+            requestAnimationFrame(() => firstItem()?.focus());
+          } else if (e.key === "Escape") {
+            closeDd();
+            toggle.focus();
+          }
+        });
+        // keyboard: close once focus leaves the whole dropdown
+        dd.addEventListener("focusout", (e: FocusEvent) => {
+          if (!dd.contains(e.relatedTarget as Node)) closeDd();
+        });
+        // pointer hover (desktop only)
+        if (wantHover) {
+          dd.addEventListener("mouseenter", () => {
+            if (!isDesktop()) return;
+            window.clearTimeout(hoverTimer);
+            openDd();
+          });
+          dd.addEventListener("mouseleave", () => {
+            if (!isDesktop()) return;
+            window.clearTimeout(hoverTimer);
+            hoverTimer = window.setTimeout(closeDd, closeDelay);
+          });
+        }
+
+        return { dd, openDd, closeDd, isOpen: () => open };
+      })
+      .filter(Boolean) as {
+      dd: HTMLElement;
+      openDd: () => void;
+      closeDd: () => void;
+      isOpen: () => boolean;
+    }[];
+
+    const closeSiblings = (except: HTMLElement) =>
+      controllers.forEach((c) => c.dd !== except && c.closeDd());
+    const closeAllDropdowns = () => controllers.forEach((c) => c.closeDd());
+
+    // close dropdowns on outside click
+    document.addEventListener("click", (e) => {
+      const target = e.target as Node;
+      controllers.forEach((c) => {
+        if (c.isOpen() && !c.dd.contains(target)) c.closeDd();
+      });
+    });
+
+    // ---------- Mobile menu ----------
+    const navButton = root.querySelector<HTMLElement>(".nav_button_wrap");
+    const overlay = root.querySelector<HTMLElement>(".w-nav-overlay");
+    const menu = root.querySelector<HTMLElement>(".nav_mobile_menu_wrap");
+    let menuOpen = false;
+
+    if (navButton && overlay && menu) {
+      gsap.set(menu, { clipPath: CLOSED });
+
+      const openMenu = () => {
+        if (menuOpen) return;
+        menuOpen = true;
+        overlay.style.display = "block";
+        menu.style.display = "block";
+        navButton.classList.add("w--open");
+        navButton.setAttribute("aria-expanded", "true");
+        navButton.setAttribute("aria-label", "Close menu");
+        setStateVars(navButton, true);
+        document.body.style.overflow = "hidden";
+        gsap.killTweensOf(menu);
+        gsap.fromTo(
+          menu,
+          { clipPath: CLOSED },
+          { clipPath: OPEN, duration: reduce ? 0 : openDur, ease: "power2.inOut" }
+        );
+      };
+
+      const closeMenu = (instant = false) => {
+        if (!menuOpen) return;
+        menuOpen = false;
+        navButton.classList.remove("w--open");
+        navButton.setAttribute("aria-expanded", "false");
+        navButton.setAttribute("aria-label", "Open menu");
+        setStateVars(navButton, false);
+        closeAllDropdowns();
+        gsap.killTweensOf(menu);
+        gsap.to(menu, {
+          clipPath: CLOSED,
+          duration: instant || reduce ? 0 : closeDur,
+          ease: "power2.inOut",
+          onComplete: () => {
+            menu.style.display = "none";
+            overlay.style.display = "none";
+            document.body.style.overflow = "";
+          },
+        });
+      };
+
+      const toggleMenu = () => (menuOpen ? closeMenu() : openMenu());
+
+      navButton.addEventListener("click", toggleMenu);
+      navButton.addEventListener("keydown", (e: KeyboardEvent) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleMenu();
+        }
+      });
+      // close on link click inside the menu
+      menu.addEventListener("click", (e) => {
+        if ((e.target as HTMLElement).closest("a[href]")) closeMenu();
+      });
+      // collapse if the viewport grows past the desktop breakpoint
+      window.matchMedia("(min-width: 65em)").addEventListener("change", (e) => {
+        if (e.matches && menuOpen) closeMenu(true);
+      });
+
+      // ---------- Global keyboard ----------
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        closeAllDropdowns();
+        if (menuOpen) {
+          closeMenu();
+          navButton.focus();
+        }
+      });
+    } else {
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeAllDropdowns();
+      });
+    }
+
+    // ---------- Skip link ----------
+    root.querySelector<HTMLElement>(".nav_skip_wrap")?.addEventListener("click", () => {
+      const main =
+        document.getElementById("main") || document.querySelector("main");
+      if (!main) return;
+      main.setAttribute("tabindex", "-1");
+      (main as HTMLElement).focus();
+    });
+  }
+
+  const boot = () =>
+    document
+      .querySelectorAll<HTMLElement>(".nav_component")
+      .forEach((el) => initNav(el));
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+</script>

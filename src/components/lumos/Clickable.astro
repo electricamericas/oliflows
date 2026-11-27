@@ -1,0 +1,46 @@
+---
+/**
+ * Lumos V2 — clickable_wrap (accessible click-overlay pattern)
+ *
+ * A full-cover clickable link/button that overlays visible content. The overlay
+ * (`clickable_wrap.u-cover-absolute`) is positioned over the slotted content via
+ * the `u-position-relative` wrapper (nearest positioned ancestor).
+ *
+ * Lumos CSS is loaded globally; only the exact classes / variant attributes are
+ * emitted here. The `focus-ring-outside` variant is the base clickable (no hash).
+ *
+ * href → <a class="clickable_link">, otherwise → <button class="clickable_btn">.
+ */
+interface Props {
+  href?: string;
+  label: string;
+  newTab?: boolean;
+}
+
+const { href, label, newTab = false } = Astro.props;
+
+const target = newTab ? "_blank" : undefined;
+const rel = newTab ? "noopener noreferrer" : undefined;
+---
+
+<div class="u-position-relative">
+  <slot />
+  <div
+    data-wf--clickable--variant="focus-ring-outside"
+    class="clickable_wrap u-cover-absolute"
+  >
+    {
+      href ? (
+        <a
+          href={href}
+          aria-label={label}
+          class="clickable_link w-inline-block"
+          target={target}
+          rel={rel}
+        />
+      ) : (
+        <button type="button" aria-label={label} class="clickable_btn" />
+      )
+    }
+  </div>
+</div>

@@ -1,0 +1,8 @@
+---
+interface Props {
+  block: { text?: string };
+}
+const { block } = Astro.props;
+---
+
+{block.text && <p class="u-text-style-main">{block.text}</p>}

@@ -1,0 +1,44 @@
+---
+import BlockRenderer from "../BlockRenderer.astro";
+
+interface Props {
+  block: { columns?: number; items?: Array<{ _type: string; _key: string }> };
+}
+const { block } = Astro.props;
+const cols = block.columns ?? 3;
+---
+
+<div class="block-grid" data-cols={cols}>
+  {(block.items ?? []).map((b) => <BlockRenderer block={b} />)}
+</div>
+
+<style>
+  .block-grid {
+    display: grid;
+    gap: var(--_spacing---space--6);
+    width: 100%;
+  }
+  .block-grid[data-cols="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .block-grid[data-cols="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .block-grid[data-cols="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  /* Collapse on smaller screens (matches Lumos breakpoints). */
+  @media (max-width: 767px) {
+    .block-grid[data-cols="3"],
+    .block-grid[data-cols="4"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 479px) {
+    .block-grid[data-cols="2"],
+    .block-grid[data-cols="3"],
+    .block-grid[data-cols="4"] {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

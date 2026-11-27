@@ -1,0 +1,53 @@
+---
+import Eyebrow from "./blocks/Eyebrow.astro";
+import Heading from "./blocks/Heading.astro";
+import Paragraph from "./blocks/Paragraph.astro";
+import RichText from "./blocks/RichText.astro";
+import Button from "./blocks/Button.astro";
+import ButtonGroup from "./blocks/ButtonGroup.astro";
+import ImageBlock from "./blocks/ImageBlock.astro";
+import Card from "./blocks/Card.astro";
+import Grid from "./blocks/Grid.astro";
+import Accordion from "./blocks/Accordion.astro";
+import Tabs from "./blocks/Tabs.astro";
+import Slider from "./blocks/Slider.astro";
+import FormBlock from "./blocks/FormBlock.astro";
+
+interface Props {
+  block: { _type: string; _key: string; [key: string]: unknown };
+}
+const { block } = Astro.props;
+
+// _type → component. Add a block: create its schema + .astro, then register here.
+const registry: Record<string, unknown> = {
+  eyebrow: Eyebrow,
+  heading: Heading,
+  paragraph: Paragraph,
+  richText: RichText,
+  button: Button,
+  buttonGroup: ButtonGroup,
+  imageBlock: ImageBlock,
+  card: Card,
+  grid: Grid,
+  accordion: Accordion,
+  tabs: Tabs,
+  slider: Slider,
+  formBlock: FormBlock,
+};
+
+const Component = registry[block._type] as
+  | ((props: { block: unknown }) => unknown)
+  | undefined;
+---
+
+{
+  Component ? (
+    <Component block={block} />
+  ) : import.meta.env.DEV ? (
+    <div
+      style="padding:.4rem .6rem;border:1px dashed #e11;color:#e11;font:12px/1.4 monospace;border-radius:4px"
+    >
+      Unknown block: {block._type}
+    </div>
+  ) : null
+}

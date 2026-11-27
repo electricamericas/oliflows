@@ -1,0 +1,171 @@
+---
+import "../styles/global.css";
+import Nav from "../components/lumos/Nav.astro";
+import Footer from "../components/lumos/Footer.astro";
+import SanityVisualEditing from "../components/SanityVisualEditing.tsx";
+import DisableDraftMode from "../components/DisableDraftMode.tsx";
+import { urlForImage } from "../sanity/lib/image";
+import type { SanityImage, SiteSettings } from "../sanity/lib/types";
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: SanityImage;
+  draftMode?: boolean;
+  siteSettings?: SiteSettings | null;
+  /** Set to "noindex" on pages that shouldn't be crawled (e.g. 404). */
+  robots?: string;
+}
+const {
+  title,
+  description,
+  ogImage,
+  draftMode = false,
+  siteSettings,
+  robots,
+} = Astro.props;
+
+const pageTitle = title ?? siteSettings?.siteName ?? "Astro + Sanity";
+// Absolute URLs (canonical / og:url / og:image) — `site` comes from
+// PUBLIC_SITE_URL in astro.config.mjs.
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+
+const ogSrc = ogImage?.asset
+  ? new URL(
+      urlForImage(ogImage).width(1200).height(630).fit("crop").url(),
+      Astro.site ?? Astro.url,
+    ).href
+  : // Falls back to the site logo so shares are never image-less.
+    siteSettings?.logo?.asset
+    ? new URL(
+        urlForImage(siteSettings.logo).width(1200).height(630).fit("crop").url(),
+        Astro.site ?? Astro.url,
+      ).href
+    : null;
+const logoSrc = siteSettings?.logo?.asset
+  ? urlForImage(siteSettings.logo).height(72).url()
+  : null;
+
+const logoProp = logoSrc
+  ? { src: logoSrc, alt: siteSettings?.siteName ?? "Logo", href: "/" }
+  : undefined;
+
+// --- Map siteSettings → Lumos Nav / Footer props (empty ⇒ component defaults) ---
+const navItems = (siteSettings?.nav ?? [])
+  .filter((i) => i?.label)
+  .map((i) => {
+    if (i.kind === "dropdown")
+      return {
+        label: i.label as string,
+        children: (i.children ?? []).map((c) => ({
+          label: c.label ?? "",
+          href: c.href ?? "#",
+          ...(c.description ? { description: c.description } : {}),
+        })),
+      };
+    if (i.kind === "mega")
+      return {
+        label: i.label as string,
+        columns: (i.columns ?? []).map((col) =>
+          (col.links ?? []).map((l) => ({
+            label: l.label ?? "",
+            href: l.href ?? "#",
+            ...(l.description ? { description: l.description } : {}),
+          })),
+        ),
+      };
+    return { label: i.label as string, href: i.href ?? "#" };
+  });
+
+const navButtons = (siteSettings?.navButtons ?? [])
+  .filter((b) => b?.label)
+  .map((b) => ({
+    label: b.label as string,
+    href: b.href ?? "#",
+    variant: (b.variant ?? "secondary") as "primary" | "secondary",
+  }));
+
+const f = siteSettings?.footer;
+const SOCIAL_LABEL: Record<string, string> = {
+  facebook: "Facebook",
+  instagram: "Instagram",
+  linkedin: "LinkedIn",
+  youtube: "YouTube",
+  x: "X",
+};
+const footerGroups = (f?.groups ?? []).map((g) => ({
+  title: g.title ?? "",
+  links: (g.links ?? []).map((l) => ({ label: l.label ?? "", href: l.href ?? "#" })),
+}));
+const footerSocial = (f?.social ?? [])
+  .filter((s) => s?.platform)
+  .map((s) => ({
+    label: SOCIAL_LABEL[s.platform as string] ?? (s.platform as string),
+    href: s.href ?? "#",
+    platform: s.platform,
+  }));
+const footerBottomLinks = (f?.bottomLinks ?? []).map((l) => ({
+  label: l.label ?? "",
+  href: l.href ?? "#",
+}));
+---
+
+<!doctype html>
+<html lang={siteSettings?.lang || "es"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
+    <link rel="apple-touch-icon" href="/images/webclip.jpg" />
+    <title>{pageTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    {robots && <meta name="robots" content={robots} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={pageTitle} />
+    {description && <meta property="og:description" content={description} />}
+    {ogSrc && <meta property="og:image" content={ogSrc} />}
+    {siteSettings?.siteName && (
+      <meta property="og:site_name" content={siteSettings.siteName} />
+    )}
+
+    <meta name="twitter:card" content={ogSrc ? "summary_large_image" : "summary"} />
+    <meta name="twitter:title" content={pageTitle} />
+    {description && <meta name="twitter:description" content={description} />}
+    {ogSrc && <meta name="twitter:image" content={ogSrc} />}
+
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <Nav
+      logo={logoProp}
+      links={navItems.length ? navItems : undefined}
+      buttons={navButtons.length ? navButtons : undefined}
+      showSearch={siteSettings?.showSearch ?? undefined}
+      showLocale={siteSettings?.showLocale ?? undefined}
+    />
+
+    <slot />
+
+    <Footer
+      logo={logoProp}
+      tagline={f?.tagline ?? undefined}
+      socialTitle={f?.socialTitle ?? undefined}
+      groups={footerGroups.length ? footerGroups : undefined}
+      social={footerSocial.length ? footerSocial : undefined}
+      bottomText={f?.bottomText ?? undefined}
+      bottomLinks={footerBottomLinks.length ? footerBottomLinks : undefined}
+    />
+
+    {
+      draftMode && (
+        <>
+          <SanityVisualEditing client:only="react" />
+          <DisableDraftMode client:only="react" />
+        </>
+      )
+    }
+  </body>
+</html>

@@ -1,0 +1,16 @@
+---
+interface Props {
+  block: { text?: string; level?: string; size?: string };
+}
+const { block } = Astro.props;
+
+const levels = ["h1", "h2", "h3", "h4"] as const;
+type Level = (typeof levels)[number];
+const Tag: Level = levels.includes(block.level as Level)
+  ? (block.level as Level)
+  : "h2";
+// size → Lumos `.u-text-style-{size}` (display, h1…h6, large, main, small)
+const size = block.size ?? "h2";
+---
+
+<Tag class={`u-text-style-${size}`}>{block.text}</Tag>

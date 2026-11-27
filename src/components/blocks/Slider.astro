@@ -1,0 +1,37 @@
+---
+import Slider from "../lumos/Slider.astro";
+import { urlForImage } from "../../sanity/lib/image";
+
+interface Props {
+  block: {
+    slides?: Array<{
+      image?: unknown;
+      alt?: string;
+      title?: string;
+      text?: string;
+      link?: { href?: string };
+    }>;
+    autoplay?: boolean;
+    loop?: boolean;
+  };
+}
+const { block } = Astro.props;
+
+const slides = (block.slides ?? []).map((s) => ({
+  image: (s.image as { asset?: unknown })?.asset
+    ? urlForImage(s.image as never)
+        .width(1200)
+        .url()
+    : undefined,
+  imageAlt: s.alt ?? "",
+  title: s.title,
+  text: s.text,
+  href: s.link?.href,
+}));
+---
+
+<Slider
+  slides={slides}
+  autoplay={block.autoplay ?? false}
+  loop={block.loop ?? true}
+/>

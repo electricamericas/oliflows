@@ -1,0 +1,77 @@
+---
+/**
+ * Lumos V2 — button_main
+ *
+ * Faithful port of the Webflow `button_main` component. The full Lumos CSS is
+ * already loaded globally, so we only emit the exact classes / variant
+ * attributes — no CSS is authored here.
+ *
+ * Variants (data-wf--button-main--variant + matching w-variant hash):
+ *   - primary   → base style (no w-variant hash)
+ *   - secondary → w-variant-e85564cd-af30-a478-692b-71732aefb3ab (on element)
+ *   - link      → w-variant-625d5df4-ad91-f7dc-9e2f-2e69f3fd7400 (wrap + element + line)
+ *
+ * The interactive element lives in the accessible clickable overlay:
+ *   href → <a class="clickable_link">, otherwise → <button class="clickable_btn">.
+ * The visible `button_main_element` is aria-hidden (Webflow pattern).
+ *
+ * button_main has no size variants in Lumos V2.
+ */
+type Variant = "primary" | "secondary" | "link";
+
+interface Props {
+  label: string;
+  href?: string;
+  newTab?: boolean;
+  variant?: Variant;
+}
+
+const { label, href, newTab = false, variant = "primary" } = Astro.props;
+
+const LINK_HASH = "w-variant-625d5df4-ad91-f7dc-9e2f-2e69f3fd7400";
+const SECONDARY_HASH = "w-variant-e85564cd-af30-a478-692b-71732aefb3ab";
+
+const wrapClass = ["button_main_wrap", variant === "link" ? LINK_HASH : null]
+  .filter(Boolean)
+  .join(" ");
+
+const elementClass = [
+  "button_main_element",
+  variant === "secondary" ? SECONDARY_HASH : null,
+  variant === "link" ? LINK_HASH : null,
+]
+  .filter(Boolean)
+  .join(" ");
+
+const target = newTab ? "_blank" : undefined;
+const rel = newTab ? "noopener noreferrer" : undefined;
+---
+
+<div
+  data-wf--button-main--variant={variant}
+  data-trigger="hover focus"
+  class={wrapClass}
+>
+  <div
+    data-wf--clickable--variant="focus-ring-outside"
+    class="clickable_wrap u-cover-absolute"
+  >
+    {
+      href ? (
+        <a
+          href={href}
+          aria-label={label}
+          class="clickable_link w-inline-block"
+          target={target}
+          rel={rel}
+        />
+      ) : (
+        <button type="button" aria-label={label} class="clickable_btn" />
+      )
+    }
+  </div>
+  <div data-button="" class={elementClass}>
+    <div aria-hidden="true" class="button_main_text u-text-style-main">{label}</div>
+    {variant === "link" && <div class={`button_main_line ${LINK_HASH}`} />}
+  </div>
+</div>

@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageBuilder from "../components/PageBuilder.astro";
+import { loadQuery } from "../sanity/lib/load-query";
+import { getDraftModeProps, isDraftMode } from "../sanity/lib/draft-mode";
+import { PAGE_QUERY, SITE_SETTINGS_QUERY } from "../sanity/lib/queries";
+import { getEnv } from "../lib/env";
+import type { Page, SiteSettings } from "../sanity/lib/types";
+
+// On-demand so draft-mode cookies can be read (required for Visual Editing).
+// Published reads are cache-friendly; put a CDN in front in production.
+export const prerender = false;
+
+const slugParam = Astro.params.slug;
+const slug = !slugParam ? "home" : slugParam;
+
+// Drafts are only served when the signed draft cookie validates (see draft-mode).
+const draft = await getDraftModeProps(Astro.cookies);
+const draftMode = await isDraftMode(Astro.cookies);
+const token = await getEnv("SANITY_API_READ_TOKEN");
+
+const [{ data: page }, { data: siteSettings }] = await Promise.all([
+  loadQuery<Page>({ query: PAGE_QUERY, params: { slug }, ...draft, token }),
+  loadQuery<SiteSettings>({ query: SITE_SETTINGS_QUERY, ...draft, token }),
+]);
+
+// Render the styled 404 page instead of a bare text response.
+if (!page) {
+  return Astro.rewrite("/404");
+}
+---
+
+<BaseLayout
+  title={page.metaTitle ?? page.title}
+  description={page.metaDescription}
+  ogImage={page.ogImage}
+  draftMode={draftMode}
+  siteSettings={siteSettings}
+>
+  <PageBuilder page={page} />
+</BaseLayout>

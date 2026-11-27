@@ -1,0 +1,28 @@
+---
+import LumosButton from "../lumos/Button.astro";
+
+interface Props {
+  block: {
+    label?: string;
+    variant?: string;
+    link?: { href?: string; newTab?: boolean };
+  };
+}
+const { block } = Astro.props;
+
+const variantMap: Record<string, "primary" | "secondary" | "link"> = {
+  primary: "primary",
+  secondary: "secondary",
+  outline: "secondary",
+  ghost: "link",
+  link: "link",
+};
+const variant = variantMap[block.variant ?? "primary"] ?? "primary";
+---
+
+<LumosButton
+  label={block.label ?? ""}
+  href={block.link?.href}
+  newTab={block.link?.newTab}
+  variant={variant}
+/>

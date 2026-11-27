@@ -1,0 +1,31 @@
+/* ============================================================================
+ * BRAND OVERRIDES — el punto de remapeo por cliente
+ * ----------------------------------------------------------------------------
+ * Este es el ÚNICO sitio que tocas para adaptar Lumos a la marca del cliente.
+ * Sobrescribe las variables de Lumos con los valores del export de Webflow del
+ * cliente (o de su Figma). Todo lo demás (temas, spacing, tipografía fluida) se
+ * recalcula solo desde aquí.
+ *
+ * Los valores comentados son los defaults de Lumos V2 — descoméntalos y cámbialos.
+ * ========================================================================== */
+:root {
+  /* -- Marca (swatch base; los tonos 100–900 se derivan con color-mix) ----- */
+  /* --swatch--brand-500: #c6fb50; */
+  /* --swatch--brand-text: var(--swatch--dark-900); */
+
+  /* -- Neutros claros/oscuros --------------------------------------------- */
+  /* --swatch--light-100: white; */
+  /* --swatch--light-200: #ebebeb; */
+  /* --swatch--dark-800: #2f2b2d; */
+  /* --swatch--dark-900: #1f1d1e; */
+
+  /* -- Tipografía --------------------------------------------------------- */
+  /* --_typography---font--primary-family: "Inter", system-ui, sans-serif; */
+  /* Añade @font-face arriba si la fuente es custom. */
+
+  /* -- Forma / layout ----------------------------------------------------- */
+  /* --radius--main: 1rem; */
+  /* --radius--small: .5rem; */
+  /* --site--viewport-max: 90;  (ancho, en rem, donde el sistema fluido tope) */
+  /* --max-width--main: calc(var(--site--viewport-max) * 1rem); */
+}

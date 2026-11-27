@@ -1,0 +1,616 @@
+---
+/**
+ * Lumos V2 — FORM
+ *
+ * Faithful port of the Lumos `form_wrap` / `form_element` component.
+ * All `form_*`, `u-*`, `w-form`, `w-variant-*` classes are already styled by the
+ * globally-imported Lumos CSS — this component only emits the exact markup +
+ * a small amount of real "glue" for the native range thumb (which Lumos leaves
+ * to a Webflow embed) and drives the interactive bits (range output, custom
+ * checkbox/radio state, submit → success) itself, since webflow.js is gone.
+ *
+ * Removed: every IX2 / webflow.js hook (`data-w-id`, `data-trigger`,
+ * `data-wf-page-id`, `data-wf-element-id`). Kept: every `data-wf--*--variant`
+ * selector and all `aria-*` / `role` attributes.
+ */
+
+type FieldType =
+  | "text"
+  | "email"
+  | "textarea"
+  | "select"
+  | "range"
+  | "checkbox"
+  | "radio";
+
+type Option = string | { label: string; value?: string };
+
+export interface FormField {
+  type: FieldType;
+  /** name attribute (also used as the accessible label fallback) */
+  name: string;
+  /** visible label / legend text */
+  label: string;
+  /** options for select / checkbox / radio */
+  options?: Option[];
+  required?: boolean;
+  placeholder?: string;
+  /** range only */
+  min?: number;
+  /** range only */
+  max?: number;
+  /** range only – step (default 1) */
+  step?: number;
+  /** range only – initial value (default midpoint) */
+  value?: number;
+  /** range only – unit suffix rendered after the output (default "%") */
+  unit?: string;
+  /** autocomplete attribute for text-like fields */
+  autocomplete?: string;
+  /** make a text-like field span both grid columns */
+  fullWidth?: boolean;
+}
+
+export interface Props {
+  action?: string;
+  method?: string;
+  /** legend for the top-level fieldset */
+  legend?: string;
+  fields?: FormField[];
+  submitLabel?: string;
+  successMessage?: string;
+  errorMessage?: string;
+  /** form name / id base */
+  name?: string;
+  /** extra classes on the root */
+  class?: string;
+}
+
+// Lumos variant hashes (pulled verbatim from the framework CSS).
+const V = {
+  legendBold: "w-variant-e8e97384-daa0-7ce7-bc12-14efcd69bcd4",
+  legendHidden: "w-variant-46933b79-cf19-81b4-bc00-8af5c19b08b3",
+  listGrid2: "w-variant-14c165fa-7397-02ef-8dc0-6e307b6c980f",
+  listFlex: "w-variant-ccbf2df7-16d0-30d7-0afb-0df098785596",
+  radio: "w-variant-c18f59b8-0331-9f8c-c106-08818710cc20",
+};
+
+const {
+  // Posts to the built-in endpoint: stores the submission in Sanity and sends
+  // the notification + auto-reply emails. Override to point elsewhere.
+  action = "/api/form",
+  method = "post",
+  legend = "Contact Details",
+  submitLabel = "Submit",
+  successMessage = "Thank you! Your submission has been received!",
+  errorMessage = "Oops! Something went wrong while submitting the form.",
+  name = "Contact-Form",
+  class: className,
+  // IMPORTANT: `name` values are the keys /api/form reads. Keep `name`, `email`,
+  // `subject` and `message` lowercase — those four are stored as first-class
+  // fields on the Sanity submission and used in the emails. Any extra field is
+  // kept too (under "All fields"), so you can rename/add freely beyond those.
+  fields = [
+    {
+      type: "text",
+      name: "name",
+      label: "Name",
+      required: true,
+      placeholder: "Your name",
+      autocomplete: "name",
+    },
+    {
+      type: "email",
+      name: "email",
+      label: "Email Address",
+      required: true,
+      placeholder: "email@company.com",
+      autocomplete: "email",
+    },
+    {
+      type: "select",
+      name: "subject",
+      label: "Subject",
+      required: true,
+      options: ["Select one...", "General inquiry", "Support", "Sales"],
+    },
+    {
+      type: "range",
+      name: "budget",
+      label: "Budget",
+      min: 0,
+      max: 100,
+      value: 50,
+      unit: "%",
+    },
+    {
+      type: "checkbox",
+      name: "agreement",
+      label: "Terms & Conditions",
+      required: true,
+      options: ["I agree to the terms"],
+    },
+    {
+      type: "textarea",
+      name: "message",
+      label: "Message",
+      required: true,
+      placeholder: "Your message",
+    },
+  ] as FormField[],
+} = Astro.props;
+
+// Stable per-instance id prefix so range <output for> / <input id> pairs are unique.
+const uid = "lf-" + Math.random().toString(36).slice(2, 9);
+
+const normOptions = (opts: Option[] = []) =>
+  opts.map((o) =>
+    typeof o === "string" ? { label: o, value: o } : { label: o.label, value: o.value ?? o.label }
+  );
+
+// Range helpers
+const rangeMeta = (f: FormField) => {
+  const min = f.min ?? 0;
+  const max = f.max ?? 100;
+  const value = f.value ?? Math.round((min + max) / 2);
+  const progress = max === min ? 0 : (value - min) / (max - min);
+  return { min, max, value, step: f.step ?? 1, unit: f.unit ?? "%", progress };
+};
+---
+
+<div class:list={["form_component", className]}>
+  <div class="form_wrap w-form">
+    <form
+      id={`wf-form-${name}`}
+      name={`wf-form-${name}`}
+      data-name={name.replace(/-/g, " ")}
+      method={method}
+      action={action}
+      class="form_element"
+      data-lumos-form
+    >
+      {/* Identifies the form in Sanity/emails. */}
+      <input type="hidden" name="_formName" value={name.replace(/-/g, " ")} />
+      {/* Honeypot: hidden from humans, bots fill it → submission is discarded. */}
+      <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+        <label>
+          Leave this field empty
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+        </label>
+      </div>
+
+      <fieldset data-wf--form-fieldset--layout="grid-2-column" class="form_fieldset_wrap">
+        {
+          legend && (
+            <legend
+              data-wf--form-label-text--variant="bold"
+              class:list={["form_label_text", V.legendBold]}
+            >
+              <span>{legend}</span>
+            </legend>
+          )
+        }
+        <div role="none" class:list={["form_fieldset_list", V.listGrid2]}>
+          {
+            fields.map((field) => {
+              const req = field.required ? true : undefined;
+
+              /* --- TEXT / EMAIL --- */
+              if (field.type === "text" || field.type === "email") {
+                return (
+                  <label
+                    class:list={["form_label_wrap", field.fullWidth && "u-column-span-2"]}
+                  >
+                    <span
+                      data-wf--form-label-text--variant="visible"
+                      class="form_label_text"
+                    >
+                      <span>{field.label}</span>
+                      {field.required && <span>*</span>}
+                    </span>
+                    <input
+                      name={field.name}
+                      type={field.type}
+                      required={req}
+                      inputmode={field.type === "email" ? "email" : "text"}
+                      autocomplete={field.autocomplete}
+                      placeholder={field.placeholder}
+                      class="form_field"
+                    />
+                  </label>
+                );
+              }
+
+              /* --- TEXTAREA --- */
+              if (field.type === "textarea") {
+                return (
+                  <label class:list={["form_label_wrap", "u-column-span-2"]}>
+                    <span
+                      data-wf--form-label-text--variant="visible"
+                      class="form_label_text"
+                    >
+                      <span>{field.label}</span>
+                      {field.required && <span>*</span>}
+                    </span>
+                    <textarea
+                      name={field.name}
+                      placeholder={field.placeholder}
+                      required={req}
+                      class="form_field is-textarea"
+                    />
+                  </label>
+                );
+              }
+
+              /* --- SELECT (native, Lumos-styled) --- */
+              if (field.type === "select") {
+                return (
+                  <label
+                    class:list={["form_label_wrap", field.fullWidth && "u-column-span-2"]}
+                  >
+                    <span
+                      data-wf--form-label-text--variant="visible"
+                      class="form_label_text"
+                    >
+                      <span>{field.label}</span>
+                      {field.required && <span>*</span>}
+                    </span>
+                    <span class="form_select_wrap">
+                      <select name={field.name} required={req} class="form_field">
+                        {normOptions(field.options).map((o) => (
+                          <option value={o.value}>{o.label}</option>
+                        ))}
+                      </select>
+                      <svg
+                        width="100%"
+                        viewBox="0 0 6 5"
+                        fill="none"
+                        aria-hidden="true"
+                        class="form_select_icon"
+                      >
+                        <path
+                          d="M0.5 1L3 3.5L5.5 1"
+                          stroke="currentColor"
+                          stroke-width="0.125rem"
+                          vector-effect="non-scaling-stroke"
+                        />
+                      </svg>
+                    </span>
+                  </label>
+                );
+              }
+
+              /* --- RANGE --- */
+              if (field.type === "range") {
+                const r = rangeMeta(field);
+                const rid = `${uid}-${field.name}`;
+                return (
+                  <div
+                    data-default-value={r.value}
+                    class="form_range_wrap u-column-span-2"
+                    style={`--progress:${r.progress}`}
+                  >
+                    <label class="form_label_wrap">
+                      <span
+                        data-wf--form-label-text--variant="visible"
+                        class="form_label_text"
+                      >
+                        <span>{field.label}</span>
+                        {field.required && <span>*</span>}
+                      </span>
+                      <span class="form_range_element">
+                        <input
+                          name={field.name}
+                          type="range"
+                          min={r.min}
+                          max={r.max}
+                          step={r.step}
+                          id={rid}
+                          class="form_range_input"
+                          value={r.value}
+                          required={req}
+                        />
+                        <span class="form_range_fill" />
+                        <span class="form_range_thumb_wrap">
+                          <span class="form_range_thumb_element" />
+                        </span>
+                      </span>
+                    </label>
+                    <span class="form_range_output_wrap">
+                      <output for={rid} class="form_range_output_element">
+                        <span class="form_range_output_value">{r.value}</span>
+                        {r.unit && <span>{r.unit}</span>}
+                      </output>
+                    </span>
+                  </div>
+                );
+              }
+
+              /* --- CHECKBOX / RADIO group --- */
+              if (field.type === "checkbox" || field.type === "radio") {
+                const isRadio = field.type === "radio";
+                return (
+                  <fieldset
+                    data-wf--form-fieldset--layout="flex-horizontal"
+                    class="form_fieldset_wrap u-column-span-2"
+                  >
+                    <legend
+                      data-wf--form-label-text--variant="visible"
+                      class="form_label_text"
+                    >
+                      <span>{field.label}</span>
+                    </legend>
+                    <div role="list" class:list={["form_fieldset_list", V.listFlex]}>
+                      {normOptions(field.options).map((o) => (
+                        <div role="listitem" class="form_ui_item">
+                          <label
+                            data-wf--check-ui--settings-variant={field.type}
+                            class="form_ui_label"
+                          >
+                            <input
+                              type={isRadio ? "radio" : "checkbox"}
+                              name={field.name}
+                              value={o.value}
+                              required={req}
+                              class="form_ui_input"
+                            />
+                            <span
+                              class:list={[
+                                "form_ui_visual_wrap",
+                                isRadio && V.radio,
+                              ]}
+                            >
+                              <span
+                                class:list={[
+                                  "form_ui_visual_inner",
+                                  isRadio && V.radio,
+                                ]}
+                              >
+                                <svg
+                                  viewBox="0 0 11 8"
+                                  fill="none"
+                                  aria-hidden="true"
+                                  class:list={[
+                                    "form_ui_visual_icon",
+                                    isRadio && V.radio,
+                                  ]}
+                                >
+                                  <path
+                                    d="M1 4L4 7L10 1"
+                                    stroke="currentColor"
+                                    vector-effect="non-scaling-stroke"
+                                    stroke-width="0.125rem"
+                                  />
+                                </svg>
+                              </span>
+                            </span>
+                            <span class="form_ui_text">{o.label}</span>
+                          </label>
+                        </div>
+                      ))}
+                    </div>
+                  </fieldset>
+                );
+              }
+
+              return null;
+            })
+          }
+        </div>
+      </fieldset>
+
+      <div class="u-button-wrapper u-margin-top-0">
+        <div class="u-display-contents">
+          <div
+            data-wf--button-main--variant="primary"
+            class="button_main_wrap"
+          >
+            <div
+              data-wf--clickable--variant="focus-ring-outside"
+              class="clickable_wrap u-cover-absolute"
+            >
+              <button type="submit" aria-label={submitLabel} class="clickable_btn"></button>
+            </div>
+            <div data-button="" class="button_main_element">
+              <div aria-hidden="true" class="button_main_text u-text-style-main">
+                {submitLabel}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="form_success_wrap w-form-done" tabindex="-1" role="status" aria-live="polite">
+      <div class="form_success_text">
+        <slot name="success">{successMessage}</slot>
+      </div>
+    </div>
+    <div class="form_error_wrap w-form-fail" role="alert" aria-live="assertive">
+      <div class="form_error_text">
+        <slot name="error">{errorMessage}</slot>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Real glue: Lumos leaves the *native* range thumb styling to a Webflow embed.
+     The visible thumb/fill are the overlay spans; the native thumb is a big,
+     transparent, grab-able hit area. Scoped to this component by Astro. */
+  .form_range_wrap {
+    --thumb-size: 2rem;
+    --thumb-radius: 100vw;
+    --thumb-color: transparent;
+  }
+  .form_range_input {
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .form_range_input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: grab;
+    width: var(--thumb-size);
+    aspect-ratio: 1 / 1;
+    border-radius: var(--thumb-radius);
+    background: var(--thumb-color);
+  }
+  .form_range_input::-moz-range-thumb {
+    appearance: none;
+    cursor: grab;
+    width: var(--thumb-size);
+    aspect-ratio: 1 / 1;
+    border-radius: var(--thumb-radius);
+    background: var(--thumb-color);
+    border: 0;
+  }
+  .form_range_input::-webkit-slider-thumb:active,
+  .form_range_input::-moz-range-thumb:active {
+    cursor: grabbing;
+  }
+</style>
+
+<noscript>
+  <style>
+    /* No JS: hand the range back to the native control so it still works. */
+    .form_range_wrap {
+      --thumb-color: currentColor;
+    }
+    .form_range_fill,
+    .form_range_thumb_wrap {
+      display: none;
+    }
+  </style>
+</noscript>
+
+<script>
+  import gsap from "gsap";
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Flip the Lumos state driver vars (normally toggled by webflow.js IX2).
+  // Default root state (--_state---true:1 / --_state---false:0) == unchecked.
+  const setUiState = (item: HTMLElement, checked: boolean) => {
+    item.dataset.state = checked ? "checked" : "unchecked";
+    item.style.setProperty("--_state---true", checked ? "0" : "1");
+    item.style.setProperty("--_state---false", checked ? "1" : "0");
+  };
+
+  const initRange = (wrap: HTMLElement) => {
+    const input = wrap.querySelector<HTMLInputElement>('input[type="range"]');
+    const output = wrap.querySelector<HTMLElement>(".form_range_output_value");
+    if (!input) return;
+    const update = () => {
+      const min = input.min ? +input.min : 0;
+      const max = input.max ? +input.max : 100;
+      // NOT `+input.value || min`: with a negative min (min=-10) that turns a
+      // perfectly valid 0 into -10 and misreports --progress.
+      const parsed = parseFloat(input.value);
+      const val = Number.isFinite(parsed) ? parsed : min;
+      const progress = max === min ? 0 : (val - min) / (max - min);
+      wrap.style.setProperty("--progress", String(progress));
+      if (output) output.textContent = String(val);
+    };
+    input.addEventListener("input", update);
+    update();
+  };
+
+  const initForm = (form: HTMLFormElement) => {
+    const shell = form.closest(".form_wrap");
+    if (!shell) return;
+    const success = shell.querySelector<HTMLElement>(".form_success_wrap");
+    const error = shell.querySelector<HTMLElement>(".form_error_wrap");
+
+    // Ranges
+    form.querySelectorAll<HTMLElement>(".form_range_wrap").forEach(initRange);
+
+    // Custom checkbox / radio visual state
+    const syncUi = () => {
+      form.querySelectorAll<HTMLInputElement>(".form_ui_input").forEach((input) => {
+        const item = input.closest<HTMLElement>(".form_ui_item");
+        if (item) setUiState(item, input.checked);
+      });
+    };
+    syncUi(); // reflect any server-rendered `checked`
+    form.addEventListener("change", (e) => {
+      const t = e.target as HTMLElement;
+      if (t.classList?.contains("form_ui_input")) syncUi();
+    });
+
+    // Submit → POST to the form endpoint, then reveal success (or error).
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (error) error.style.display = "none";
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      // The wrapper holds the real <button> plus the styled label, so never
+      // touch its textContent — that would replace the whole subtree and the
+      // button would stop working. Only toggle attributes / inline styles.
+      const submitBtn = form.querySelector<HTMLElement>(
+        '.button_main_wrap, [type="submit"]',
+      );
+      submitBtn?.setAttribute("aria-busy", "true");
+      if (submitBtn) submitBtn.style.pointerEvents = "none";
+
+      const restore = () => {
+        submitBtn?.removeAttribute("aria-busy");
+        if (submitBtn) submitBtn.style.pointerEvents = "";
+      };
+
+      const endpoint = form.getAttribute("action") || "/api/form";
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new FormData(form),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      } catch (err) {
+        console.error("[form] submit failed:", err);
+        restore();
+        if (error) error.style.display = "block";
+        return;
+      }
+      restore();
+
+      if (!success) {
+        form.reset();
+        return;
+      }
+
+      const d = reduced ? 0 : 0.35;
+      gsap.to(form, {
+        autoAlpha: 0,
+        duration: d,
+        ease: "power1.out",
+        onComplete: () => {
+          form.style.display = "none";
+          gsap.set(success, { display: "block", autoAlpha: 0, y: reduced ? 0 : 8 });
+          gsap.to(success, {
+            autoAlpha: 1,
+            y: 0,
+            duration: d,
+            ease: "power1.out",
+            onComplete: () => success.focus(),
+          });
+        },
+      });
+    });
+  };
+
+  const boot = () =>
+    document
+      .querySelectorAll<HTMLFormElement>("form.form_element[data-lumos-form]")
+      .forEach(initForm);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+</script>

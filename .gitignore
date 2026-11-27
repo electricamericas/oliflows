@@ -1,0 +1,47 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# sanity
+.sanity/
+
+# env
+.env
+.env.local
+.env.production
+!.env.example
+
+# host build output
+.wrangler/
+.netlify/
+.vercel/
+
+# logs / os
+*.log
+npm-debug.log*
+.DS_Store
+
+# editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# generated types (run `npm run typegen`)
+sanity.types.ts
+
+# reference material (Webflow exports + extracted component slices)
+*.webflow/
+scratchpad-lumos/
+
+# visual QA screenshots (npm run shots)
+.shots/
+
+# Webflow export (material de origen, no se despliega)
+import/*
+!import/README.md
+!import/cms/
+import/cms/*
+!import/cms/.gitkeep
