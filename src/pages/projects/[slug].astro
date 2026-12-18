@@ -1,0 +1,109 @@
+---
+// Detalle de proyecto — plantilla detail_projects.html de Webflow (colección "projects").
+// Datos: src/data/projects.json (extraído de la web publicada, ver import/cms/README.md).
+// Secciones: hero con vídeo de fondo + play (lightbox) · Where/About/Role ·
+// "The project" (galería con parallax alterno izq/der) · siguiente proyecto.
+import OliLayout from "../../layouts/OliLayout.astro";
+import { PROJECTS, type Project } from "../../data/site";
+import { responsive, sized } from "../../lib/responsive";
+
+export function getStaticPaths() {
+  return PROJECTS.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props as { project: Project };
+const next = project.nextProject ? PROJECTS.find((p) => p.slug === project.nextProject!.slug) : undefined;
+const heroSrc = project.heroVideo?.localPath ?? project.heroVideo?.url ?? null;
+const mainVideo = project.mainVideo?.url ?? "";
+const gallery = project.gallery.filter((g) => g.localPath || g.url);
+const title = `Oliflows | ${project.name} | ${project.role}`;
+// Versiones reducidas (scripts/optimize-images.mjs): el póster cubre el hero a
+// pantalla completa; para redes basta con 1600 px.
+const poster = sized(project.thumbnail?.localPath, 2400);
+const ogImage = sized(project.thumbnail?.localPath, 1600);
+---
+
+<OliLayout title={title} description={project.about} page="page-project" ogImage={ogImage}>
+  <div data-ix="project-media" class="section hero-projects">
+    <div class="hero-imgvideo-wrapper">
+      <div data-ix="project-overlay" class="overlay reel"></div>
+      <div class="dropbox-link w-embed">
+        <div style="width: 100%; height: 100%;" class="w-background-video w-background-video-atom">
+          {
+            heroSrc && (
+              <video playsinline loop muted autoplay preload="metadata" poster={poster}>
+                <source src={heroSrc} />
+              </video>
+            )
+          }
+        </div>
+      </div>
+      {
+        mainVideo && (
+          <a href={mainVideo} data-video={mainVideo} class="project-lightbox w-inline-block w-lightbox" aria-label={`Ver vídeo de ${project.name}`}>
+            <div data-ix="project-play" class="play-wrapper circle">
+              <div class="play-button w-embed">
+                <svg width="12" height="16" viewBox="0 0 12 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 7.93671L0.75 15.6761L0.75 0.197291L12 7.93671Z" fill="currentcolor" />
+                </svg>
+              </div>
+            </div>
+          </a>
+        )
+      }
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container no-p">
+      <div data-ix="project-details" class="w-layout-grid partners-grid">
+        <div class="project-details-wrapper">
+          <h3 class="h4 project">Where</h3>
+          <div class="project-detail-text">{project.where}</div>
+        </div>
+        <div class="project-details-wrapper">
+          <h3 class="h4 project">About</h3>
+          <div class="project-detail-text">{project.about}</div>
+        </div>
+        <div class="project-details-wrapper">
+          <h3 class="h4 project">Role</h3>
+          <div class="project-detail-text">{project.role}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <h2 data-ix="reveal" class="h2 mb-5">The project</h2>
+      {
+        gallery.map((img) => (
+          <img
+            {...(img.localPath ? responsive(img.localPath) : { src: img.url })}
+            alt={img.alt ?? ""}
+            loading="lazy"
+            sizes="(max-width: 479px) 76vw, (max-width: 767px) 80vw, 86vw"
+            class={`img-parrallax-project ${img.side}`}
+          />
+        ))
+      }
+    </div>
+  </div>
+
+  {
+    next && (
+      <div class="section next-project">
+        <div class="container no-p">
+          <div class="collection-item-next-project" data-ix="next-item">
+            <h3 class="h3 dark">{project.nextProject?.displayedName ?? next.name}</h3>
+            <h3 class="h3 dark small">{project.nextProject?.displayedSubtitle ?? next.about}</h3>
+            <a data-ix="next-link" href={`/projects/${next.slug}`} class="cta-next-project click-tran w-inline-block" data-transition>
+              <div data-ix="next-label">Next </div>
+              <img src="/images/arrow-roght.svg" alt="" class="next-project-arrow" />
+            </a>
+          </div>
+        </div>
+      </div>
+    )
+  }
+</OliLayout>

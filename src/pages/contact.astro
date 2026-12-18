@@ -1,0 +1,43 @@
+---
+// Contact — migrada 1:1 de contact.html del export de Webflow (sin footer, como el original).
+import OliLayout from "../layouts/OliLayout.astro";
+---
+
+<OliLayout title="Oliflows | Contact" page="page-contact" footer={false}
+  maskPath="M0 1350.89V151.413C1471.75 309.45 2887.9 116.32 3412 0C3410.03 401.797 3407.27 1205.39 3412 1205.39C2160.78 1441.03 615.99 1400.57 0 1350.89Z"
+>
+    <div class="section flow-right contact">
+      <div id="wave" data-ix="contact-mask" class="clipping-mask contact">
+        <div class="row">
+          <div class="col col-lg-4 vertical-enter">
+            <div class="contact-wrapper-text">
+              <h1 data-ix="contact-title" class="h1 text-white">Got a project in mind?</h1>
+              <div class="w-layout-grid contact-grid">
+                <div data-ix="contact-detail" class="contact-div-wrapper-details">
+                  <h3 class="h3 text-white">Contact</h3>
+                  <a href="tel:+59894935640" class="link">+598 94 935 640</a>
+                </div>
+                <div data-ix="contact-detail" class="contact-div-wrapper-details">
+                  <h3 class="h3 text-white">Enquires</h3>
+                  <a href="mailto:info@oliverumpierre.com" class="link">info@oliverumpierre.com</a>
+                </div>
+                <div data-ix="contact-detail" class="contact-div-wrapper-details">
+                  <h3 class="h3 text-white">Social</h3>
+                  <div>
+                    <a href="https://www.instagram.com/oli.flows/" target="_blank" class="link social">Ig </a>
+                    <a href="https://www.linkedin.com/in/oliver-umpierre/" target="_blank" class="link social">In</a>
+                    <a href="https://www.youtube.com/channel/UCZ2ULhduv65vdkrairsJNTQ" target="_blank" class="link social">Yb</a>
+                    <a href="https://vimeo.com/oliflows" target="_blank" class="link social">Vi</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col col-lg-8">
+            <div class="overlay projeccts-col"></div>
+            <div data-ix="contact-img" class="contact-img"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+</OliLayout>

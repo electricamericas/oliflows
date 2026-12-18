@@ -3,9 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Starter Astro + Sanity para migrar webs de Webflow recreando su design system. Contenido estructurado, temas por CSS custom properties y visual editing (click-to-edit + live preview).",
+  "description": "Portfolio de Oliflows (Oliver Umpierre): Astro estático, desplegado en GitHub Pages.",
   "scripts": {
     "dev": "astro dev",
+    "images": "node scripts/optimize-images.mjs",
+    "prebuild": "node scripts/optimize-images.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
@@ -30,6 +32,7 @@
     "@sanity/visual-editing": "^5.4.5",
     "astro": "^7.1.5",
     "gsap": "^3.15.0",
+    "lottie-web": "^5.13.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "sanity": "^6.4.0"

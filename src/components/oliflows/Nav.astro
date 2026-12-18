@@ -1,0 +1,77 @@
+---
+// Nav del original: logo (con brillo al hover) + icono-ola (Lottie) que abre
+// un menú a pantalla completa. Animación en src/scripts/oliflows.ts.
+import { NAV } from "../../data/site";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+---
+
+<nav class="nav-2">
+  <nav class="nav-menu-2" aria-label="Menú principal" id="site-menu">
+    <div class="nav-menu-background"></div>
+    <div class="nav-menu-links">
+      {
+        NAV.map((item, i) => (
+          <a
+            href={item.href}
+            class:list={[
+              "nav-menu-link",
+              i === 0 ? "nav-menu-link-1" : "nav-menu-link-4",
+              "w-inline-block",
+              { "w--current": isCurrent(item.href) },
+            ]}
+            aria-current={isCurrent(item.href) ? "page" : undefined}
+            data-transition
+          >
+            <h2 class="nav-menu-link-text">{item.label}</h2>
+          </a>
+        ))
+      }
+    </div>
+  </nav>
+  <nav class="nav-bar-2">
+    <a
+      data-ix="logo"
+      href="/"
+      class:list={["logo-wrapper w-inline-block", { "w--current": path === "/" }]}
+      aria-label="Oliflows — inicio"
+      data-transition
+    >
+      <img
+        src="/images/OFLOWS-9.png"
+        sizes="100vw"
+        srcset="/images/OFLOWS-9-p-500.png 500w, /images/OFLOWS-9-p-800.png 800w, /images/OFLOWS-9.png 1500w"
+        alt="Oliflows"
+        class="logo"
+      />
+      <img
+        src="/images/OFLOWS-11.png"
+        sizes="100vw"
+        srcset="/images/OFLOWS-11-p-500.png 500w, /images/OFLOWS-11-p-800.png 800w, /images/OFLOWS-11-p-1080.png 1080w, /images/OFLOWS-11.png 1500w"
+        alt=""
+        class="logo absolute"
+      />
+    </a>
+    <button
+      type="button"
+      data-ix="menu-toggle"
+      class="nav-bar-menu"
+      aria-controls="site-menu"
+      aria-expanded="false"
+      aria-label="Abrir menú"
+    >
+      <div data-ix="hamburger" class="hamburguer-iucon" data-lottie="/documents/wave.json"></div>
+    </button>
+  </nav>
+</nav>
+
+<style>
+  /* El toggle era un <div>; como <button> hay que neutralizar el estilo nativo */
+  button.nav-bar-menu {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+</style>

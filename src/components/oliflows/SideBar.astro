@@ -1,0 +1,17 @@
+---
+// Barra lateral fija con las redes (icono base + icono de color que aparece al hover).
+import { SIDEBAR_SOCIAL } from "../../data/site";
+---
+
+<div class="side-bar">
+  <div class="social-block">
+    {
+      SIDEBAR_SOCIAL.map((s) => (
+        <a href={s.href} target="_blank" rel="noopener" class="side-bar-link w-inline-block" aria-label={s.label}>
+          <img src={s.hover} alt="" class="social-bar absolute" />
+          <img src={s.base} alt="" class="social-bar" />
+        </a>
+      ))
+    }
+  </div>
+</div>

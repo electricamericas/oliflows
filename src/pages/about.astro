@@ -1,0 +1,213 @@
+---
+// About — migrada 1:1 de about.html del export de Webflow.
+// Secciones: hero (texto + foto que entra desde la derecha) · cita ·
+// tabs Sports/Wedding/Nature/Backstage con slider de fotos · partners.
+// La sección "Landscapes" del original estaba oculta (d-none) y no se migra;
+// sus datos quedan en src/data/landscapes.json.
+import OliLayout from "../layouts/OliLayout.astro";
+---
+
+<OliLayout title="Oliflows | Filmmaker & Creative Producer" page="page-about" ogImage="/images/About-1.1.jpg">
+    <div class="section hero about">
+      <div class="container hero about">
+        <div class="row mobile-inverse">
+          <div class="col col-lg-5 col-md-12 about">
+            <div class="hero-text-wrapper about">
+              <h1 data-ix="about-title" class="h1 text-left">Filmmaker &amp; Producer</h1>
+              <p data-ix="about-text" class="paragraph"><br>I&#x27;m Oliver, known as Oli, a passionate filmmaker and producer based in <strong>Punta del Este, with hubs in Miami and Amsterdam.</strong> This diverse experience brings a unique perspective to my work, fostering cross-cultural connections. <br>‍<br>Having worked with brands like Red Bull, icons such as David Beckham, and organizations like the United Nations, I excel at <strong>bringing innovative concepts to life.</strong><br><br>As the driving force behind Electric Americas—a historic electric car expedition from Alaska to Patagonia—I led a captivating docu-series on <strong>sustainability, travel challenges, and extreme sports.</strong><br><br>A tech-junkie at heart, <strong>I utilize state-of-the-art production gear,</strong> including drones and advanced camera systems. My studies at London Met Film School refined my directing skills, complementing my extensive hands-on experience.<br><br>My background as a <strong>professional athlete in sailing and kiteboarding</strong> helps me approach projects with determination and teamwork. My organized, easy-going nature makes me an effective team manager, driving successful outcomes.<br></p>
+            </div>
+          </div>
+          <div class="col col-lg-7 col-md-12">
+            <div data-ix="about-image" class="about-portada-wrapper"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="container services">
+        <div class="paragraph-wrapper">
+          <div class="quote-icon w-embed"><svg viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14.0609 8.1971C14.9362 7.83005 15.3032 6.78536 14.9079 5.93832L13.5244 3.03015C13.1291 2.21163 12.1692 1.84429 11.3221 2.21163C8.92216 3.22808 6.86103 4.55511 5.22342 6.16448C3.21875 8.05592 1.86349 10.23 1.12939 12.6299C0.395285 15.0584 -1.42433e-06 18.3616 -1.79212e-06 22.5685L-2.5499e-06 31.2366C-2.63136e-06 32.1683 0.762334 32.9307 1.69408 32.9307L12.7903 32.9307C13.7221 32.9307 14.4844 32.1683 14.4844 31.2366L14.4844 20.1404C14.4844 19.2083 13.7221 18.4463 12.7903 18.4463L7.48219 18.4463C7.53866 15.5943 8.2163 13.3076 9.45862 11.585C10.4751 10.202 11.9997 9.07265 14.0609 8.1971Z" fill="currentcolor"></path>
+              <path d="M33.9946 8.19706C34.8698 7.83001 35.2366 6.78532 34.8416 5.93828L33.4581 3.05863C33.0628 2.23982 32.1028 1.87277 31.2558 2.23982C28.8841 3.25627 26.8509 4.5833 25.1853 6.16444C23.1804 8.0844 21.7972 10.2585 21.0628 12.6584C20.3287 15.0299 19.9619 18.3336 19.9619 22.5688L19.9619 31.2368C19.9619 32.1686 20.7242 32.9309 21.656 32.9309L32.7522 32.9309C33.684 32.9309 34.4463 32.1686 34.4463 31.2368L34.4463 20.1406C34.4463 19.2086 33.684 18.4465 32.7522 18.4465L27.4159 18.4465C27.4723 15.5945 28.1503 13.3078 29.3923 11.5852C30.4087 10.202 31.9334 9.07261 33.9946 8.19706Z" fill="currentcolor"></path>
+            </svg></div>
+          <p data-ix="reveal" class="h2 quote">We do better together.</p>
+          <div class="quote-icon end w-embed"><svg viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20.9391 26.8029C20.0638 27.17 19.6968 28.2146 20.0921 29.0617L21.4756 31.9698C21.8709 32.7884 22.8308 33.1557 23.6779 32.7884C26.0778 31.7719 28.139 30.4449 29.7766 28.8355C31.7812 26.9441 33.1365 24.77 33.8706 22.3701C34.6047 19.9416 35 16.6384 35 12.4315L35 3.7634C35 2.83166 34.2377 2.06932 33.3059 2.06932L22.2097 2.06932C21.2779 2.06932 20.5156 2.83166 20.5156 3.7634L20.5156 14.8596C20.5156 15.7917 21.2779 16.5537 22.2097 16.5537L27.5178 16.5537C27.4613 19.4057 26.7837 21.6924 25.5414 23.415C24.5249 24.798 23.0003 25.9273 20.9391 26.8029Z" fill="currentcolor"></path>
+              <path d="M1.00545 26.8029C0.13018 27.1699 -0.236589 28.2146 0.158414 29.0617L1.54191 31.9413C1.9372 32.7601 2.89718 33.1272 3.74422 32.7601C6.11593 31.7437 8.14911 30.4166 9.81467 28.8355C11.8196 26.9155 13.2028 24.7415 13.9372 22.3415C14.6713 19.9701 15.0381 16.6663 15.0381 12.4311L15.0381 3.76309C15.0381 2.83135 14.2758 2.06901 13.344 2.06901L2.24778 2.06901C1.31604 2.06901 0.553702 2.83135 0.553702 3.76309L0.553701 14.8593C0.553701 15.7914 1.31604 16.5534 2.24778 16.5534L7.58413 16.5534C7.52766 19.4054 6.84975 21.6921 5.60771 23.4147C4.59126 24.7979 3.06659 25.9273 1.00545 26.8029Z" fill="currentcolor"></path>
+            </svg></div>
+          <div data-ix="reveal" class="quote-author">Oliver Umpierre</div>
+        </div>
+      </div>
+    </div>
+    <div class="section no-padding">
+      <div class="container full no-pt slider">
+        <div data-duration-in="300" data-duration-out="100" data-easing="linear" data-current="Tab 1" class="flow-tabs w-tabs">
+          <div class="flow-tabs-content w-tab-content">
+            <div data-w-tab="Tab 1" class="tab-pane w-tab-pane w--tab-active">
+              <div data-delay="4000" data-animation="over" class="slider-flow w-slider" data-autoplay="false" data-easing="ease" data-hide-arrows="false" data-disable-swipe="false" data-autoplay-limit="0" data-nav-spacing="3" data-duration="0" data-infinite="true">
+                <div class="w-slider-mask">
+                  <div class="flow-slide w-slide">
+                    <div class="flow-slide-img-wrapper"><img src="/images/1.jpg" sizes="(max-width: 479px) 100vw, (max-width: 991px) 80vw, 70vw" srcset="/images/1-p-500.jpeg 500w, /images/1-p-800.jpeg 800w, /images/1-p-1080.jpeg 1080w, /images/1-p-1600.jpeg 1600w, /images/1-p-2000.jpeg 2000w, /images/1.jpg 2048w" alt="" class="flow-slider-img h"><img src="/images/Sports1.jpg" alt="" class="flow-slider-img v"></div>
+                  </div>
+                  <div class="flow-slide w-slide">
+                    <div class="flow-slide-img-wrapper"><img src="/images/6.jpg" sizes="(max-width: 479px) 100vw, (max-width: 991px) 80vw, 70vw" srcset="/images/6-p-500.jpeg 500w, /images/6-p-1080.jpeg 1080w, /images/6-p-1600.jpeg 1600w, /images/6-p-2000.jpeg 2000w, /images/6-p-2600.jpeg 2600w, /images/6-p-3200.jpeg 3200w, /images/6.jpg 5862w" alt="" class="flow-slider-img h"><img src="/images/Sports2.jpg" sizes="(max-width: 479px) 80vw, 100vw" srcset="/images/Sports2-p-500.jpeg 500w, /images/Sports2-p-800.jpeg 800w, /images/Sports2.jpg 980w" alt="" class="flow-slider-img v"></div>
+                  </div>
+                  <div class="flow-slide w-slide">
+                    <div class="flow-slide-img-wrapper"><img src="/images/7.jpg" sizes="(max-width: 479px) 100vw, (max-width: 991px) 80vw, 70vw" srcset="/images/7-p-1080.jpeg 1080w, /images/7-p-1600.jpeg 1600w, /images/7-p-2000.jpeg 2000w, /images/7.jpg 2048w" alt="" class="flow-slider-img h"><img src="/images/Sports3.jpg" alt="" class="flow-slider-img v"></div>
+                  </div>
+                  <div class="flow-slide w-slide">
+                    <div class="flow-slide-img-wrapper"><img src="/images/8.jpg" sizes="(max-width: 479px) 100vw, (max-width: 991px) 80vw, 70vw" srcset="/images/8-p-500.jpeg 500w, /images/8-p-1080.jpeg 1080w, /images/8-p-1600.jpeg 1600w, /images/8-p-2000.jpeg 2000w, /images/8.jpg 2048w" alt="" class="flow-slider-img h"><img src="/images/Sports4.jpg" sizes="(max-width: 479px) 80vw, 100vw" srcset="/images/Sports4-p-500.jpeg 500w, /images/Sports4-p-800.jpeg 800w, /images/Sports4-p-1080.jpeg 1080w, /images/Sports4.jpg 1365w" alt="" class="flow-slider-img v"></div>
+                  </div>
+                  <div class="flow-slide w-slide">
+                    <div class="flow-slide-img-wrapper"><img src="/images/surf-copy.jpg" sizes="(max-width: 479px) 100vw, (max-width: 991px) 80vw, 70vw" srcset="/images/surf-copy-p-500.jpg 500w, /images/surf-copy-p-800.jpg 800w, /images/surf-copy-p-1080.jpg 1080w, /images/surf-copy-p-1600.jpg 1600w, /images/surf-copy.jpg 1920w" alt="" class="flow-slider-img h"><img src="/images/Sports5.jpg" alt="" class="flow-slider-img v"></div>
+                  </div>
+                </div>
+                <div class="flow-slider-arrow-left w-slider-arrow-left">
+                  <div class="arrow-flowslider-icon w-embed"><svg viewBox="0 0 125 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M0.646446 3.64645C0.451187 3.84171 0.451187 4.15829 0.646446 4.35355L3.82843 7.53553C4.02369 7.7308 4.34027 7.7308 4.53554 7.53553C4.7308 7.34027 4.7308 7.02369 4.53554 6.82843L1.70711 4L4.53554 1.17157C4.7308 0.976311 4.7308 0.659728 4.53554 0.464466C4.34027 0.269204 4.02369 0.269204 3.82843 0.464466L0.646446 3.64645ZM125 3.5L1 3.5V4.5L125 4.5V3.5Z" fill="currentcolor"></path>
+                    </svg></div>
+                </div>
+                <div class="flow-slider-arrow-right w-slider-arrow-right">
+                  <div class="arrow-flowslider-icon w-embed"><svg viewBox="0 0 123 8" fill="currentcolor" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M122.354 4.35356C122.549 4.1583 122.549 3.84172 122.354 3.64646L119.172 0.464477C118.976 0.269214 118.66 0.269214 118.464 0.464476C118.269 0.659739 118.269 0.976321 118.464 1.17158L121.293 4.00001L118.464 6.82844C118.269 7.0237 118.269 7.34028 118.464 7.53554C118.66 7.73081 118.976 7.73081 119.172 7.53554L122.354 4.35356ZM-4.37114e-08 4.5L122 4.50001L122 3.50001L4.37114e-08 3.5L-4.37114e-08 4.5Z" fill="currentcolor"></path>
+                    </svg></div>
+                </div>
+                <div class="w-slider-nav w-round"></div>
+              </div>
+            </div>
+            <div data-w-tab="Tab 2" class="tab-pane w-tab-pane">
+              <div data-delay="4000" data-animation="over" class="slider-flow w-slider" data-autoplay="false" data-easing="ease" data-hide-arrows="false" data-disable-swipe="false" data-autoplay-limit="0" data-nav-spacing="3" data-duration="0" data-infinite="true">
+                <div class="w-slider-mask">
+                  <div class="flow-slide w-slide">
+                    <div class="flow-slide-img-wrapper"><img src="/images/photo-web-copy.jpg" sizes="(max-width: 479px) 100vw, (max-width: 991px) 80vw, 70vw" srcset="/images/photo-web-copy-p-500.jpg 500w, /images/photo-web-copy-p-800.jpg 800w, /images/photo-web-copy-p-1080.jpg 1080w, /images/photo-web-copy-p-1600.jpg 1600w, /images/photo-web-copy.jpg 1920w" alt="" class="flow-slider-img h"><img src="/images/wedding-vertical.jpg" sizes="(max-width: 479px) 80vw, 100vw" srcset="/images/wedding-vertical-p-500.jpg 500w, /images/wedding-vertical-p-800.jpg 800w, /images/wedding-vertical-p-1080.jpg 1080w, /images/wedding-vertical.jpg 1080w" alt="" class="flow-slider-img v"></div>
+                  </div>
+                  <div class="flow-slide w-slide">
+                    <div class="flow-slide-img-wrapper"><img src="/images/4.jpg" sizes="(max-width: 479px) 100vw, (max-width: 991px) 80vw, 70vw" srcset="/images/4-p-1080.jpeg 1080w, /images/4-p-1600.jpeg 1600w, /images/4-p-2000.jpeg 2000w, /images/4-p-2600.jpeg 2600w, /images/4-p-3200.jpeg 3200w, /images/4.jpg 5472w" alt="" class="flow-slider-img h"><img src="/images/Wedding1.jpg" alt="" class="flow-slider-img v"></div>
+                  </div>
+                  <div class="flow-slide w-slide">
+                    <div class="flow-slide-img-wrapper"><img src="/images/9.jpg" sizes="(max-width: 479px) 100vw, (max-width: 991px) 80vw, 70vw" srcset="/images/9-p-500.jpeg 500w, /images/9-p-1080.jpeg 1080w, /images/9-p-1600.jpeg 1600w, /images/9-p-2000.jpeg 2000w, /images/9-p-2600.jpeg 2600w, /images/9-p-3200.jpeg 3200w, /images/9.jpg 5472w" alt="" class="flow-slider-img h"><img src="/images/Wedding3.jpg" sizes="(max-width: 479px) 80vw, 100vw" srcset="/images/Wedding3-p-500.jpeg 500w, /images/Wedding3-p-800.jpeg 800w, /images/Wedding3.jpg 1080w" alt="" class="flow-slider-img v"></div>
+                  </div>
+                  <div class="flow-slide w-slide">
+                    <div class="flow-slide-img-wrapper"><img src="/images/8_1.jpg" sizes="(max-width: 479px) 100vw, (max-width: 991px) 80vw, 70vw" srcset="/images/8_1-p-1080.jpeg 1080w, /images/8_1-p-1600.jpeg 1600w, /images/8_1-p-2000.jpeg 2000w, /images/8_1-p-2600.jpeg 2600w, /images/8_1-p-3200.jpeg 3200w, /images/8_1.jpg 5109w" alt="" class="flow-slider-img h"><img src="/images/Wedding4.jpg" sizes="(max-width: 479px) 80vw, 100vw" srcset="/images/Wedding4-p-500.jpeg 500w, /images/Wedding4-p-800.jpeg 800w, /images/Wedding4.jpg 1080w" alt="" class="flow-slider-img v"></div>
+                  </div>
+                  <div class="flow-slide w-slide">
+                    <div class="flow-slide-img-wrapper"><img src="/images/3.jpg" sizes="(max-width: 479px) 100vw, (max-width: 991px) 80vw, 70vw" srcset="/images/3-p-1080.jpeg 1080w, /images/3-p-1600.jpeg 1600w, /images/3-p-2000.jpeg 2000w, /images/3-p-2600.jpeg 2600w, /images/3-p-3200.jpeg 3200w, /images/3.jpg 5040w" alt="" class="flow-slider-img h"><img src="/images/Wedding5.jpg" sizes="(max-width: 479px) 80vw, 100vw" srcset="/images/Wedding5-p-500.jpeg 500w, /images/Wedding5-p-800.jpeg 800w, /images/Wedding5.jpg 1080w" alt="" class="flow-slider-img v"></div>
+                  </div>
+                </div>
+                <div class="flow-slider-arrow-left w-slider-arrow-left">
+                  <div class="arrow-flowslider-icon w-embed"><svg viewBox="0 0 125 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M0.646446 3.64645C0.451187 3.84171 0.451187 4.15829 0.646446 4.35355L3.82843 7.53553C4.02369 7.7308 4.34027 7.7308 4.53554 7.53553C4.7308 7.34027 4.7308 7.02369 4.53554 6.82843L1.70711 4L4.53554 1.17157C4.7308 0.976311 4.7308 0.659728 4.53554 0.464466C4.34027 0.269204 4.02369 0.269204 3.82843 0.464466L0.646446 3.64645ZM125 3.5L1 3.5V4.5L125 4.5V3.5Z" fill="currentcolor"></path>
+                    </svg></div>
+                </div>
+                <div class="flow-slider-arrow-right w-slider-arrow-right">
+                  <div class="arrow-flowslider-icon w-embed"><svg viewBox="0 0 123 8" fill="currentcolor" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M122.354 4.35356C122.549 4.1583 122.549 3.84172 122.354 3.64646L119.172 0.464477C118.976 0.269214 118.66 0.269214 118.464 0.464476C118.269 0.659739 118.269 0.976321 118.464 1.17158L121.293 4.00001L118.464 6.82844C118.269 7.0237 118.269 7.34028 118.464 7.53554C118.66 7.73081 118.976 7.73081 119.172 7.53554L122.354 4.35356ZM-4.37114e-08 4.5L122 4.50001L122 3.50001L4.37114e-08 3.5L-4.37114e-08 4.5Z" fill="currentcolor"></path>
+                    </svg></div>
+                </div>
+                <div class="w-slider-nav w-round"></div>
+              </div>
+            </div>
+            <div data-w-tab="Tab 3" class="tab-pane w-tab-pane">
+              <div data-delay="4000" data-animation="over" class="slider-flow w-slider" data-autoplay="false" data-easing="ease" data-hide-arrows="false" data-disable-swipe="false" data-autoplay-limit="0" data-nav-spacing="3" data-duration="0" data-infinite="true">
+                <div class="w-slider-mask">
+                  <div class="flow-slide w-slide">
+                    <div class="flow-slide-img-wrapper"><img src="/images/1_1.jpg" sizes="(max-width: 479px) 100vw, (max-width: 991px) 80vw, 70vw" srcset="/images/1_1-p-500.jpeg 500w, /images/1_1-p-800.jpeg 800w, /images/1_1-p-1600.jpeg 1600w, /images/1_1-p-2000.jpeg 2000w, /images/1_1-p-2600.jpeg 2600w, /images/1_1-p-3200.jpeg 3200w, /images/1_1.jpg 3984w" alt="" class="flow-slider-img h"><img src="/images/Nature1.jpg" sizes="(max-width: 479px) 80vw, 100vw" srcset="/images/Nature1-p-500.jpeg 500w, /images/Nature1.jpg 3648w" alt="" class="flow-slider-img v"></div>
+                  </div>
+                  <div class="flow-slide w-slide">
+                    <div class="flow-slide-img-wrapper"><img src="/images/Nature2.jpg" sizes="(max-width: 479px) 80vw, 100vw" srcset="/images/Nature2-p-500.jpeg 500w, /images/Nature2.jpg 3317w" alt="" class="flow-slider-img v"><img src="/images/2.1.jpg" sizes="(max-width: 479px) 100vw, (max-width: 991px) 80vw, 70vw" srcset="/images/2.1-p-500.jpeg 500w, /images/2.1-p-800.jpeg 800w, /images/2.1.jpg 1920w" alt="" class="flow-slider-img h"></div>
+                  </div>
+                  <div class="flow-slide w-slide">
+                    <div class="flow-slide-img-wrapper"><img src="/images/2..jpg" sizes="(max-width: 479px) 100vw, (max-width: 991px) 80vw, 70vw" srcset="/images/2.-p-500.jpeg 500w, /images/2.-p-1080.jpeg 1080w, /images/2.-p-1600.jpeg 1600w, /images/2.-p-2000.jpeg 2000w, /images/2.-p-2600.jpeg 2600w, /images/2.-p-3200.jpeg 3200w, /images/2..jpg 4747w" alt="" class="flow-slider-img h"><img src="/images/Nature3.jpg" sizes="(max-width: 479px) 80vw, 100vw" srcset="/images/Nature3-p-500.jpeg 500w, /images/Nature3.jpg 2250w" alt="" class="flow-slider-img v"></div>
+                  </div>
+                  <div class="flow-slide w-slide">
+                    <div class="flow-slide-img-wrapper"><img src="/images/5.jpg" sizes="(max-width: 479px) 100vw, (max-width: 991px) 80vw, 70vw" srcset="/images/5-p-500.jpeg 500w, /images/5-p-800.jpeg 800w, /images/5-p-1600.jpeg 1600w, /images/5-p-2000.jpeg 2000w, /images/5.jpg 2048w" alt="" class="flow-slider-img h"><img src="/images/Nature4.jpg" alt="" class="flow-slider-img v"></div>
+                  </div>
+                  <div class="flow-slide w-slide">
+                    <div class="flow-slide-img-wrapper"><img src="/images/3_1.jpg" sizes="(max-width: 479px) 100vw, (max-width: 991px) 80vw, 70vw" srcset="/images/3_1-p-500.jpeg 500w, /images/3_1-p-800.jpeg 800w, /images/3_1-p-1600.jpeg 1600w, /images/3_1.jpg 1920w" alt="" class="flow-slider-img h"><img src="/images/Nature5.jpg" sizes="(max-width: 479px) 80vw, 100vw" srcset="/images/Nature5-p-500.jpeg 500w, /images/Nature5-p-800.jpeg 800w, /images/Nature5-p-1080.jpeg 1080w, /images/Nature5-p-1600.jpeg 1600w, /images/Nature5-p-2000.jpeg 2000w, /images/Nature5-p-2600.jpeg 2600w, /images/Nature5-p-3200.jpeg 3200w, /images/Nature5.jpg 3360w" alt="" class="flow-slider-img v"></div>
+                  </div>
+                </div>
+                <div class="flow-slider-arrow-left w-slider-arrow-left">
+                  <div class="arrow-flowslider-icon w-embed"><svg viewBox="0 0 125 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M0.646446 3.64645C0.451187 3.84171 0.451187 4.15829 0.646446 4.35355L3.82843 7.53553C4.02369 7.7308 4.34027 7.7308 4.53554 7.53553C4.7308 7.34027 4.7308 7.02369 4.53554 6.82843L1.70711 4L4.53554 1.17157C4.7308 0.976311 4.7308 0.659728 4.53554 0.464466C4.34027 0.269204 4.02369 0.269204 3.82843 0.464466L0.646446 3.64645ZM125 3.5L1 3.5V4.5L125 4.5V3.5Z" fill="currentcolor"></path>
+                    </svg></div>
+                </div>
+                <div class="flow-slider-arrow-right w-slider-arrow-right">
+                  <div class="arrow-flowslider-icon w-embed"><svg viewBox="0 0 123 8" fill="currentcolor" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M122.354 4.35356C122.549 4.1583 122.549 3.84172 122.354 3.64646L119.172 0.464477C118.976 0.269214 118.66 0.269214 118.464 0.464476C118.269 0.659739 118.269 0.976321 118.464 1.17158L121.293 4.00001L118.464 6.82844C118.269 7.0237 118.269 7.34028 118.464 7.53554C118.66 7.73081 118.976 7.73081 119.172 7.53554L122.354 4.35356ZM-4.37114e-08 4.5L122 4.50001L122 3.50001L4.37114e-08 3.5L-4.37114e-08 4.5Z" fill="currentcolor"></path>
+                    </svg></div>
+                </div>
+                <div class="w-slider-nav w-round"></div>
+              </div>
+            </div>
+            <div data-w-tab="Tab 4" class="tab-pane w-tab-pane">
+              <div data-delay="4000" data-animation="over" class="slider-flow w-slider" data-autoplay="false" data-easing="ease" data-hide-arrows="false" data-disable-swipe="false" data-autoplay-limit="0" data-nav-spacing="3" data-duration="0" data-infinite="true">
+                <div class="w-slider-mask">
+                  <div class="flow-slide w-slide">
+                    <div class="flow-slide-img-wrapper"><img src="/images/Backstage1.jpg" sizes="(max-width: 479px) 100vw, (max-width: 991px) 80vw, 70vw" srcset="/images/Backstage1-p-1080.jpeg 1080w, /images/Backstage1-p-1600.jpeg 1600w, /images/Backstage1-p-2000.jpeg 2000w, /images/Backstage1-p-2600.jpeg 2600w, /images/Backstage1.jpg 2642w" alt="" class="flow-slider-img h"><img src="/images/Backstage1..jpg" sizes="(max-width: 479px) 80vw, 100vw" srcset="/images/Backstage1.-p-500.jpeg 500w, /images/Backstage1.-p-800.jpeg 800w, /images/Backstage1.-p-1080.jpeg 1080w, /images/Backstage1.-p-1600.jpeg 1600w, /images/Backstage1..jpg 1761w" alt="" class="flow-slider-img v"></div>
+                  </div>
+                  <div class="flow-slide w-slide">
+                    <div class="flow-slide-img-wrapper"><img src="/images/BACKSTAGE8.JPG" sizes="(max-width: 479px) 100vw, (max-width: 991px) 80vw, 70vw" srcset="/images/BACKSTAGE8-p-1080.jpeg 1080w, /images/BACKSTAGE8-p-1600.jpeg 1600w, /images/BACKSTAGE8-p-2000.jpeg 2000w, /images/BACKSTAGE8.JPG 2048w" alt="" class="flow-slider-img h"><img src="/images/Backstage2.jpg" sizes="(max-width: 479px) 80vw, 100vw" srcset="/images/Backstage2-p-500.jpeg 500w, /images/Backstage2-p-800.jpeg 800w, /images/Backstage2.jpg 1080w" alt="" class="flow-slider-img v"></div>
+                  </div>
+                  <div class="flow-slide w-slide">
+                    <div class="flow-slide-img-wrapper"><img src="/images/Backstage3_1.jpg" alt="" class="flow-slider-img v"><img src="/images/BACKSTAGE3.jpg" sizes="(max-width: 479px) 100vw, (max-width: 991px) 80vw, 70vw" srcset="/images/BACKSTAGE3-p-1080.jpeg 1080w, /images/BACKSTAGE3-p-1600.jpeg 1600w, /images/BACKSTAGE3-p-2000.jpeg 2000w, /images/BACKSTAGE3-p-2600.jpeg 2600w, /images/BACKSTAGE3-p-3200.jpeg 3200w, /images/BACKSTAGE3.jpg 6720w" alt="" class="flow-slider-img h"></div>
+                  </div>
+                  <div class="flow-slide w-slide">
+                    <div class="flow-slide-img-wrapper"><img src="/images/BACKSTAGE5.jpg" sizes="(max-width: 479px) 100vw, (max-width: 991px) 80vw, 70vw" srcset="/images/BACKSTAGE5-p-1080.jpeg 1080w, /images/BACKSTAGE5-p-1600.jpeg 1600w, /images/BACKSTAGE5.jpg 1920w" alt="" class="flow-slider-img h"><img src="/images/Backstage4-1.jpg" alt="" class="flow-slider-img v"></div>
+                  </div>
+                  <div class="flow-slide w-slide">
+                    <div class="flow-slide-img-wrapper"><img src="/images/BACKSTAGE4.jpg" sizes="(max-width: 479px) 100vw, (max-width: 991px) 80vw, 70vw" srcset="/images/BACKSTAGE4-p-500.jpeg 500w, /images/BACKSTAGE4-p-800.jpeg 800w, /images/BACKSTAGE4-p-1080.jpeg 1080w, /images/BACKSTAGE4-p-1600.jpeg 1600w, /images/BACKSTAGE4-p-2000.jpeg 2000w, /images/BACKSTAGE4.jpg 6564w" alt="" class="flow-slider-img h"><img src="/images/Backstage5_1.jpg" alt="" class="flow-slider-img v"></div>
+                  </div>
+                </div>
+                <div class="flow-slider-arrow-left w-slider-arrow-left">
+                  <div class="arrow-flowslider-icon w-embed"><svg viewBox="0 0 125 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M0.646446 3.64645C0.451187 3.84171 0.451187 4.15829 0.646446 4.35355L3.82843 7.53553C4.02369 7.7308 4.34027 7.7308 4.53554 7.53553C4.7308 7.34027 4.7308 7.02369 4.53554 6.82843L1.70711 4L4.53554 1.17157C4.7308 0.976311 4.7308 0.659728 4.53554 0.464466C4.34027 0.269204 4.02369 0.269204 3.82843 0.464466L0.646446 3.64645ZM125 3.5L1 3.5V4.5L125 4.5V3.5Z" fill="currentcolor"></path>
+                    </svg></div>
+                </div>
+                <div class="flow-slider-arrow-right w-slider-arrow-right">
+                  <div class="arrow-flowslider-icon w-embed"><svg viewBox="0 0 123 8" fill="currentcolor" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M122.354 4.35356C122.549 4.1583 122.549 3.84172 122.354 3.64646L119.172 0.464477C118.976 0.269214 118.66 0.269214 118.464 0.464476C118.269 0.659739 118.269 0.976321 118.464 1.17158L121.293 4.00001L118.464 6.82844C118.269 7.0237 118.269 7.34028 118.464 7.53554C118.66 7.73081 118.976 7.73081 119.172 7.53554L122.354 4.35356ZM-4.37114e-08 4.5L122 4.50001L122 3.50001L4.37114e-08 3.5L-4.37114e-08 4.5Z" fill="currentcolor"></path>
+                    </svg></div>
+                </div>
+                <div class="w-slider-nav w-round"></div>
+              </div>
+            </div>
+          </div>
+          <div class="flow-tab-menu w-tab-menu">
+            <a data-w-tab="Tab 1" role="tab" tabindex="0" class="tab-link w-inline-block w-tab-link w--current">
+              <div class="tab-text">Sports</div>
+              <div class="tab-line"></div>
+            </a>
+            <a data-w-tab="Tab 2" role="tab" tabindex="0" class="tab-link w-inline-block w-tab-link">
+              <div class="tab-text">Wedding</div>
+              <div class="tab-line"></div>
+            </a>
+            <a data-w-tab="Tab 3" role="tab" tabindex="0" class="tab-link w-inline-block w-tab-link">
+              <div class="tab-text">Nature</div>
+              <div class="tab-line"></div>
+            </a>
+            <a data-w-tab="Tab 4" role="tab" tabindex="0" class="tab-link w-inline-block w-tab-link">
+              <div class="tab-text">Backstage</div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section brands">
+      <div class="container no-p">
+        <div class="w-layout-grid partners-grid">
+          <a href="#" data-video="" class="partner-wrapper w-inline-block w-lightbox"><img src="/images/Isotipo_Verde.png" alt="" srcset="/images/Isotipo_Verde-p-500.png 500w, /images/Isotipo_Verde-p-800.png 800w, /images/Isotipo_Verde.png 1051w" sizes="(max-width: 991px) 90px, 120px" class="partner-img mb-2">
+            <div class="partner-title">Nova Haus</div>
+            <div class="paragraph partner">Co-Founder &amp; Director</div>
+          </a>
+          <a href="https://youtube.com/watch?v=yZUgM_bLx0M" data-video="https://youtube.com/watch?v=yZUgM_bLx0M" class="partner-wrapper w-inline-block w-lightbox"><img src="/images/Isotipo-Negro.png" alt="" class="partner-img verticla mb-2">
+            <div class="partner-title">Electric Americas</div>
+            <div class="paragraph partner">Marketing Director &amp; Producer</div>
+          </a>
+          <a href="https://vimeo.com/431781831" data-video="https://vimeo.com/431781831" class="partner-wrapper w-inline-block w-lightbox"><img src="/images/LightBros-logo.svg" alt="" class="partner-img mb-2">
+            <div class="partner-title">Lightbros creative<br></div>
+            <div class="paragraph partner">International Business &amp; Producer<br></div>
+          </a>
+        </div>
+      </div>
+    </div>
+</OliLayout>

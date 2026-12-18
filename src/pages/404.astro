@@ -1,45 +1,26 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import { loadQuery } from "../sanity/lib/load-query";
-import { SITE_SETTINGS_QUERY } from "../sanity/lib/queries";
-import { getEnv } from "../lib/env";
-import type { SiteSettings } from "../sanity/lib/types";
-
-// On demand so the nav/footer still come from Sanity (and so `Astro.rewrite`
-// from [...slug] can reach it).
-export const prerender = false;
-
-const token = await getEnv("SANITY_API_READ_TOKEN");
-const { data: siteSettings } = await loadQuery<SiteSettings>({
-  query: SITE_SETTINGS_QUERY,
-  token,
-});
+// 404 de la web. GitHub Pages sirve dist/404.html para cualquier URL que no
+// exista. El original de Webflow usaba la 404 genérica; esta usa el layout y
+// las clases del sitio. (La 404 del template, con Sanity, está desactivada en
+// _404.sanity.astro.)
+import OliLayout from "../layouts/OliLayout.astro";
 ---
 
-<BaseLayout
-  title="Página no encontrada"
-  description="La página que buscas no existe o se ha movido."
-  robots="noindex"
-  siteSettings={siteSettings}
->
-  <main id="main">
-    <section
-      class="u-section u-theme-light u-padding-top-pagetop u-padding-bottom-large u-min-height-screen"
-    >
-      <div class="u-container-small u-alignment-center u-gap-5">
-        <div class="u-eyebrow">Error 404</div>
-        <h1 class="u-text-style-h1 u-heading">Esta página no existe</h1>
-        <p class="u-text-style-main">
-          Puede que el enlace esté roto o que la página se haya movido.
-        </p>
-        <div class="u-row u-gap-3">
-          <a class="button_main_wrap" href="/">
-            <div class="button_main_element">
-              <div class="button_main_text u-text-style-main">Volver al inicio</div>
-            </div>
-          </a>
+<OliLayout title="Oliflows | Page not found" page="page-404" robots="noindex">
+  <div class="section page-404">
+    <div class="container">
+      <div class="row">
+        <div class="col col-lg-12 vertical-center-center">
+          <h3 class="h3 mb-3">Error 404</h3>
+          <h1 class="h1 max-500 mb-2">This page doesn't exist</h1>
+          <p class="paragraph">The link may be broken or the page may have moved.</p>
         </div>
       </div>
-    </section>
-  </main>
-</BaseLayout>
+      <div class="row page-404__actions">
+        <a href="/" class="btn btn-primary oli w-inline-block" data-transition>
+          <div>Back to home</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</OliLayout>

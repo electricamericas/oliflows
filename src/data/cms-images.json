@@ -1,0 +1,1800 @@
+{
+  "/cms/landscapes/panos-2/image_Panos-2.jpg": {
+    "width": 7735,
+    "variants": [
+      [
+        800,
+        "/cms/landscapes/panos-2/image_Panos-2.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/landscapes/panos-2/image_Panos-2.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/landscapes/panos-2/image_Panos-2.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/landscapes/panos-9/image_Panos-9.jpg": {
+    "width": 6581,
+    "variants": [
+      [
+        800,
+        "/cms/landscapes/panos-9/image_Panos-9.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/landscapes/panos-9/image_Panos-9.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/landscapes/panos-9/image_Panos-9.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/landscapes/spain/image_Spain.jpg": {
+    "width": 6000,
+    "variants": [
+      [
+        800,
+        "/cms/landscapes/spain/image_Spain.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/landscapes/spain/image_Spain.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/landscapes/spain/image_Spain.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/american-business-forum/gallery-01_2.jpg": {
+    "width": 5040,
+    "variants": [
+      [
+        800,
+        "/cms/projects/american-business-forum/gallery-01_2.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/american-business-forum/gallery-01_2.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/american-business-forum/gallery-01_2.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/american-business-forum/gallery-02_3.jpg": {
+    "width": 3618,
+    "variants": [
+      [
+        800,
+        "/cms/projects/american-business-forum/gallery-02_3.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/american-business-forum/gallery-02_3.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/american-business-forum/gallery-02_3.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/american-business-forum/gallery-03_4.jpg": {
+    "width": 5631,
+    "variants": [
+      [
+        800,
+        "/cms/projects/american-business-forum/gallery-03_4.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/american-business-forum/gallery-03_4.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/american-business-forum/gallery-03_4.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/american-business-forum/gallery-04_4.jpg": {
+    "width": 3553,
+    "variants": [
+      [
+        800,
+        "/cms/projects/american-business-forum/gallery-04_4.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/american-business-forum/gallery-04_4.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/american-business-forum/gallery-04_4.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/american-business-forum/gallery-05_5.jpg": {
+    "width": 5464,
+    "variants": [
+      [
+        800,
+        "/cms/projects/american-business-forum/gallery-05_5.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/american-business-forum/gallery-05_5.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/american-business-forum/gallery-05_5.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/american-business-forum/thumbnail_1-ABF.jpg": {
+    "width": 6720,
+    "variants": [
+      [
+        800,
+        "/cms/projects/american-business-forum/thumbnail_1-ABF.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/american-business-forum/thumbnail_1-ABF.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/american-business-forum/thumbnail_1-ABF.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/belize-uncovered/gallery-01_Belize-web-16.jpg": {
+    "width": 6720,
+    "variants": [
+      [
+        800,
+        "/cms/projects/belize-uncovered/gallery-01_Belize-web-16.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/belize-uncovered/gallery-01_Belize-web-16.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/belize-uncovered/gallery-01_Belize-web-16.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/belize-uncovered/gallery-02_Belize-web-17.jpg": {
+    "width": 2268,
+    "variants": [
+      [
+        800,
+        "/cms/projects/belize-uncovered/gallery-02_Belize-web-17.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/belize-uncovered/gallery-02_Belize-web-17.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/belize-uncovered/gallery-03_Belize-web-3.jpg": {
+    "width": 6720,
+    "variants": [
+      [
+        800,
+        "/cms/projects/belize-uncovered/gallery-03_Belize-web-3.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/belize-uncovered/gallery-03_Belize-web-3.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/belize-uncovered/gallery-03_Belize-web-3.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/belize-uncovered/gallery-04_Belize-web-4.jpg": {
+    "width": 4000,
+    "variants": [
+      [
+        800,
+        "/cms/projects/belize-uncovered/gallery-04_Belize-web-4.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/belize-uncovered/gallery-04_Belize-web-4.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/belize-uncovered/gallery-04_Belize-web-4.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/belize-uncovered/gallery-05_Belize-web-7.jpg": {
+    "width": 6000,
+    "variants": [
+      [
+        800,
+        "/cms/projects/belize-uncovered/gallery-05_Belize-web-7.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/belize-uncovered/gallery-05_Belize-web-7.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/belize-uncovered/gallery-05_Belize-web-7.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/belize-uncovered/gallery-06_Belize-web-6.jpg": {
+    "width": 4032,
+    "variants": [
+      [
+        800,
+        "/cms/projects/belize-uncovered/gallery-06_Belize-web-6.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/belize-uncovered/gallery-06_Belize-web-6.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/belize-uncovered/gallery-06_Belize-web-6.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/belize-uncovered/gallery-07_Belize-web-5.jpg": {
+    "width": 4000,
+    "variants": [
+      [
+        800,
+        "/cms/projects/belize-uncovered/gallery-07_Belize-web-5.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/belize-uncovered/gallery-07_Belize-web-5.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/belize-uncovered/gallery-07_Belize-web-5.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/belize-uncovered/gallery-08_Belize-web-14.jpg": {
+    "width": 6720,
+    "variants": [
+      [
+        800,
+        "/cms/projects/belize-uncovered/gallery-08_Belize-web-14.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/belize-uncovered/gallery-08_Belize-web-14.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/belize-uncovered/gallery-08_Belize-web-14.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/belize-uncovered/thumbnail_Belize-web-19.jpg": {
+    "width": 6720,
+    "variants": [
+      [
+        800,
+        "/cms/projects/belize-uncovered/thumbnail_Belize-web-19.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/belize-uncovered/thumbnail_Belize-web-19.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/belize-uncovered/thumbnail_Belize-web-19.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/cafe-misterio/gallery-01_CafeMisterioX30-076.jpg": {
+    "width": 2048,
+    "variants": [
+      [
+        800,
+        "/cms/projects/cafe-misterio/gallery-01_CafeMisterioX30-076.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/cafe-misterio/gallery-01_CafeMisterioX30-076.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/cafe-misterio/gallery-02_CafeMisterioX30-116-2.jpg": {
+    "width": 2048,
+    "variants": [
+      [
+        800,
+        "/cms/projects/cafe-misterio/gallery-02_CafeMisterioX30-116-2.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/cafe-misterio/gallery-02_CafeMisterioX30-116-2.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/cafe-misterio/gallery-03_PORTADA-1.-jpg.jpg": {
+    "width": 1920,
+    "variants": [
+      [
+        800,
+        "/cms/projects/cafe-misterio/gallery-03_PORTADA-1.-jpg.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/cafe-misterio/gallery-03_PORTADA-1.-jpg.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/cafe-misterio/gallery-04_cafe-web-oli-16.jpg": {
+    "width": 2048,
+    "variants": [
+      [
+        800,
+        "/cms/projects/cafe-misterio/gallery-04_cafe-web-oli-16.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/cafe-misterio/gallery-04_cafe-web-oli-16.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/cafe-misterio/gallery-05_cafe-web-oli-15.jpg": {
+    "width": 2048,
+    "variants": [
+      [
+        800,
+        "/cms/projects/cafe-misterio/gallery-05_cafe-web-oli-15.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/cafe-misterio/gallery-05_cafe-web-oli-15.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/cafe-misterio/gallery-06_cafe-web-oli-14.jpg": {
+    "width": 1366,
+    "variants": [
+      [
+        800,
+        "/cms/projects/cafe-misterio/gallery-06_cafe-web-oli-14.w800.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/cafe-misterio/gallery-07_cafe-web-oli-13.jpg": {
+    "width": 1366,
+    "variants": [
+      [
+        800,
+        "/cms/projects/cafe-misterio/gallery-07_cafe-web-oli-13.w800.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/cafe-misterio/gallery-08_cafe-web-oli-20.jpg": {
+    "width": 2048,
+    "variants": [
+      [
+        800,
+        "/cms/projects/cafe-misterio/gallery-08_cafe-web-oli-20.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/cafe-misterio/gallery-08_cafe-web-oli-20.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/cafe-misterio/thumbnail_CafeMisterioX30-050.jpg": {
+    "width": 2048,
+    "variants": [
+      [
+        800,
+        "/cms/projects/cafe-misterio/thumbnail_CafeMisterioX30-050.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/cafe-misterio/thumbnail_CafeMisterioX30-050.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/casa-stefanov/gallery-01_CASA-ST-04.jpg": {
+    "width": 3376,
+    "variants": [
+      [
+        800,
+        "/cms/projects/casa-stefanov/gallery-01_CASA-ST-04.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/casa-stefanov/gallery-01_CASA-ST-04.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/casa-stefanov/gallery-01_CASA-ST-04.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/casa-stefanov/gallery-02_CASA-ST-09.jpg": {
+    "width": 4480,
+    "variants": [
+      [
+        800,
+        "/cms/projects/casa-stefanov/gallery-02_CASA-ST-09.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/casa-stefanov/gallery-02_CASA-ST-09.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/casa-stefanov/gallery-02_CASA-ST-09.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/casa-stefanov/gallery-03_CASA-ST-03.jpg": {
+    "width": 6000,
+    "variants": [
+      [
+        800,
+        "/cms/projects/casa-stefanov/gallery-03_CASA-ST-03.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/casa-stefanov/gallery-03_CASA-ST-03.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/casa-stefanov/gallery-03_CASA-ST-03.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/casa-stefanov/gallery-04_CASA-ST-08.jpg": {
+    "width": 6720,
+    "variants": [
+      [
+        800,
+        "/cms/projects/casa-stefanov/gallery-04_CASA-ST-08.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/casa-stefanov/gallery-04_CASA-ST-08.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/casa-stefanov/gallery-04_CASA-ST-08.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/casa-stefanov/gallery-05_CASA-ST-10.jpg": {
+    "width": 6666,
+    "variants": [
+      [
+        800,
+        "/cms/projects/casa-stefanov/gallery-05_CASA-ST-10.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/casa-stefanov/gallery-05_CASA-ST-10.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/casa-stefanov/gallery-05_CASA-ST-10.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/casa-stefanov/gallery-06_CASA-ST-11.jpg": {
+    "width": 6543,
+    "variants": [
+      [
+        800,
+        "/cms/projects/casa-stefanov/gallery-06_CASA-ST-11.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/casa-stefanov/gallery-06_CASA-ST-11.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/casa-stefanov/gallery-06_CASA-ST-11.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/casa-stefanov/gallery-07_CASA-ST-01.jpg": {
+    "width": 5272,
+    "variants": [
+      [
+        800,
+        "/cms/projects/casa-stefanov/gallery-07_CASA-ST-01.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/casa-stefanov/gallery-07_CASA-ST-01.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/casa-stefanov/gallery-07_CASA-ST-01.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/casa-stefanov/gallery-08_CASA-ST-12.jpg": {
+    "width": 6286,
+    "variants": [
+      [
+        800,
+        "/cms/projects/casa-stefanov/gallery-08_CASA-ST-12.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/casa-stefanov/gallery-08_CASA-ST-12.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/casa-stefanov/gallery-08_CASA-ST-12.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/casa-stefanov/thumbnail_CASA-ST-07.jpg": {
+    "width": 6720,
+    "variants": [
+      [
+        800,
+        "/cms/projects/casa-stefanov/thumbnail_CASA-ST-07.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/casa-stefanov/thumbnail_CASA-ST-07.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/casa-stefanov/thumbnail_CASA-ST-07.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/electricamericas/gallery-01_Trailer-pilot.jpg": {
+    "width": 1920,
+    "variants": [
+      [
+        800,
+        "/cms/projects/electricamericas/gallery-01_Trailer-pilot.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/electricamericas/gallery-01_Trailer-pilot.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/electricamericas/gallery-02_Docu-pilot.jpg": {
+    "width": 1920,
+    "variants": [
+      [
+        800,
+        "/cms/projects/electricamericas/gallery-02_Docu-pilot.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/electricamericas/gallery-02_Docu-pilot.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/electricamericas/gallery-03_ele22.jpg": {
+    "width": 1920,
+    "variants": [
+      [
+        800,
+        "/cms/projects/electricamericas/gallery-03_ele22.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/electricamericas/gallery-03_ele22.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/electricamericas/gallery-04_Electric-4.jpg": {
+    "width": 2048,
+    "variants": [
+      [
+        800,
+        "/cms/projects/electricamericas/gallery-04_Electric-4.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/electricamericas/gallery-04_Electric-4.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/electricamericas/gallery-05_ele12.jpg": {
+    "width": 1080,
+    "variants": [
+      [
+        800,
+        "/cms/projects/electricamericas/gallery-05_ele12.w800.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/electricamericas/gallery-06_ele122.jpg": {
+    "width": 1920,
+    "variants": [
+      [
+        800,
+        "/cms/projects/electricamericas/gallery-06_ele122.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/electricamericas/gallery-06_ele122.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/electricamericas/gallery-07_ele2.jpg": {
+    "width": 1080,
+    "variants": [
+      [
+        800,
+        "/cms/projects/electricamericas/gallery-07_ele2.w800.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/electricamericas/thumbnail_ele11221.jpg": {
+    "width": 1920,
+    "variants": [
+      [
+        800,
+        "/cms/projects/electricamericas/thumbnail_ele11221.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/electricamericas/thumbnail_ele11221.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/holistic-sailing-ibiza/gallery-01_Holistic.Highlights-24.jpg": {
+    "width": 6720,
+    "variants": [
+      [
+        800,
+        "/cms/projects/holistic-sailing-ibiza/gallery-01_Holistic.Highlights-24.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/holistic-sailing-ibiza/gallery-01_Holistic.Highlights-24.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/holistic-sailing-ibiza/gallery-01_Holistic.Highlights-24.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/holistic-sailing-ibiza/gallery-02_Holistic.Highlights-31.jpg": {
+    "width": 5272,
+    "variants": [
+      [
+        800,
+        "/cms/projects/holistic-sailing-ibiza/gallery-02_Holistic.Highlights-31.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/holistic-sailing-ibiza/gallery-02_Holistic.Highlights-31.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/holistic-sailing-ibiza/gallery-02_Holistic.Highlights-31.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/holistic-sailing-ibiza/gallery-03_Holistic.Sailing-143.jpg": {
+    "width": 6720,
+    "variants": [
+      [
+        800,
+        "/cms/projects/holistic-sailing-ibiza/gallery-03_Holistic.Sailing-143.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/holistic-sailing-ibiza/gallery-03_Holistic.Sailing-143.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/holistic-sailing-ibiza/gallery-03_Holistic.Sailing-143.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/holistic-sailing-ibiza/gallery-04_Holistic.Highlights-09.jpg": {
+    "width": 3729,
+    "variants": [
+      [
+        800,
+        "/cms/projects/holistic-sailing-ibiza/gallery-04_Holistic.Highlights-09.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/holistic-sailing-ibiza/gallery-04_Holistic.Highlights-09.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/holistic-sailing-ibiza/gallery-04_Holistic.Highlights-09.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/holistic-sailing-ibiza/gallery-05_Holistic.Highlights-23.jpg": {
+    "width": 6720,
+    "variants": [
+      [
+        800,
+        "/cms/projects/holistic-sailing-ibiza/gallery-05_Holistic.Highlights-23.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/holistic-sailing-ibiza/gallery-05_Holistic.Highlights-23.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/holistic-sailing-ibiza/gallery-05_Holistic.Highlights-23.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/holistic-sailing-ibiza/gallery-06_Holistic.Highlights-51.jpg": {
+    "width": 4096,
+    "variants": [
+      [
+        800,
+        "/cms/projects/holistic-sailing-ibiza/gallery-06_Holistic.Highlights-51.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/holistic-sailing-ibiza/gallery-06_Holistic.Highlights-51.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/holistic-sailing-ibiza/gallery-06_Holistic.Highlights-51.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/holistic-sailing-ibiza/gallery-07_Holistic.Highlights-52.jpg": {
+    "width": 4480,
+    "variants": [
+      [
+        800,
+        "/cms/projects/holistic-sailing-ibiza/gallery-07_Holistic.Highlights-52.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/holistic-sailing-ibiza/gallery-07_Holistic.Highlights-52.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/holistic-sailing-ibiza/gallery-07_Holistic.Highlights-52.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/holistic-sailing-ibiza/gallery-08_Holistic.Highlights-04.jpg": {
+    "width": 4993,
+    "variants": [
+      [
+        800,
+        "/cms/projects/holistic-sailing-ibiza/gallery-08_Holistic.Highlights-04.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/holistic-sailing-ibiza/gallery-08_Holistic.Highlights-04.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/holistic-sailing-ibiza/gallery-08_Holistic.Highlights-04.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/jeep-at-chacras/gallery-01_Jeep-1.jpg": {
+    "width": 2048,
+    "variants": [
+      [
+        800,
+        "/cms/projects/jeep-at-chacras/gallery-01_Jeep-1.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/jeep-at-chacras/gallery-01_Jeep-1.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/jeep-at-chacras/gallery-02_Jeep-2.jpg": {
+    "width": 1365,
+    "variants": [
+      [
+        800,
+        "/cms/projects/jeep-at-chacras/gallery-02_Jeep-2.w800.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/jeep-at-chacras/gallery-03_Jeep-3.jpg": {
+    "width": 2048,
+    "variants": [
+      [
+        800,
+        "/cms/projects/jeep-at-chacras/gallery-03_Jeep-3.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/jeep-at-chacras/gallery-03_Jeep-3.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/jeep-at-chacras/gallery-04_Jeep-4.jpg": {
+    "width": 1365,
+    "variants": [
+      [
+        800,
+        "/cms/projects/jeep-at-chacras/gallery-04_Jeep-4.w800.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/jeep-at-chacras/gallery-05_Jeep-5.jpg": {
+    "width": 2048,
+    "variants": [
+      [
+        800,
+        "/cms/projects/jeep-at-chacras/gallery-05_Jeep-5.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/jeep-at-chacras/gallery-05_Jeep-5.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/kite-park-league---patagonia/gallery-01_KPL.byJavi.-084.jpg": {
+    "width": 2668,
+    "variants": [
+      [
+        800,
+        "/cms/projects/kite-park-league---patagonia/gallery-01_KPL.byJavi.-084.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/kite-park-league---patagonia/gallery-01_KPL.byJavi.-084.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/kite-park-league---patagonia/gallery-01_KPL.byJavi.-084.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/kite-park-league---patagonia/gallery-02_KPL.byJavi.-004.jpg": {
+    "width": 4240,
+    "variants": [
+      [
+        800,
+        "/cms/projects/kite-park-league---patagonia/gallery-02_KPL.byJavi.-004.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/kite-park-league---patagonia/gallery-02_KPL.byJavi.-004.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/kite-park-league---patagonia/gallery-02_KPL.byJavi.-004.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/kite-park-league---patagonia/gallery-03_KPL.D3.-53.jpg": {
+    "width": 6720,
+    "variants": [
+      [
+        800,
+        "/cms/projects/kite-park-league---patagonia/gallery-03_KPL.D3.-53.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/kite-park-league---patagonia/gallery-03_KPL.D3.-53.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/kite-park-league---patagonia/gallery-03_KPL.D3.-53.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/kite-park-league---patagonia/gallery-04_KPL.D5.-20.jpg": {
+    "width": 4480,
+    "variants": [
+      [
+        800,
+        "/cms/projects/kite-park-league---patagonia/gallery-04_KPL.D5.-20.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/kite-park-league---patagonia/gallery-04_KPL.D5.-20.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/kite-park-league---patagonia/gallery-04_KPL.D5.-20.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/kite-park-league---patagonia/gallery-05_KPL.D4.-19-1.jpg": {
+    "width": 6535,
+    "variants": [
+      [
+        800,
+        "/cms/projects/kite-park-league---patagonia/gallery-05_KPL.D4.-19-1.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/kite-park-league---patagonia/gallery-05_KPL.D4.-19-1.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/kite-park-league---patagonia/gallery-05_KPL.D4.-19-1.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/kite-park-league---patagonia/gallery-06_KPL.D3.-69.jpg": {
+    "width": 4480,
+    "variants": [
+      [
+        800,
+        "/cms/projects/kite-park-league---patagonia/gallery-06_KPL.D3.-69.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/kite-park-league---patagonia/gallery-06_KPL.D3.-69.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/kite-park-league---patagonia/gallery-06_KPL.D3.-69.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/kite-park-league---patagonia/gallery-07_KPL.D2.-56.jpg": {
+    "width": 5272,
+    "variants": [
+      [
+        800,
+        "/cms/projects/kite-park-league---patagonia/gallery-07_KPL.D2.-56.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/kite-park-league---patagonia/gallery-07_KPL.D2.-56.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/kite-park-league---patagonia/gallery-07_KPL.D2.-56.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/kite-park-league---patagonia/gallery-08_KPL.byJavi.-008.jpg": {
+    "width": 2097,
+    "variants": [
+      [
+        800,
+        "/cms/projects/kite-park-league---patagonia/gallery-08_KPL.byJavi.-008.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/kite-park-league---patagonia/gallery-08_KPL.byJavi.-008.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/maravilla-box-worldchamp/gallery-01_maravilla1.jpg": {
+    "width": 2048,
+    "variants": [
+      [
+        800,
+        "/cms/projects/maravilla-box-worldchamp/gallery-01_maravilla1.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/maravilla-box-worldchamp/gallery-01_maravilla1.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/maravilla-box-worldchamp/gallery-02_maravilla2.jpg": {
+    "width": 2048,
+    "variants": [
+      [
+        800,
+        "/cms/projects/maravilla-box-worldchamp/gallery-02_maravilla2.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/maravilla-box-worldchamp/gallery-02_maravilla2.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/maravilla-box-worldchamp/gallery-03_maravilla4.jpg": {
+    "width": 1144,
+    "variants": [
+      [
+        800,
+        "/cms/projects/maravilla-box-worldchamp/gallery-03_maravilla4.w800.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/maravilla-box-worldchamp/gallery-05_maravilla5.jpg": {
+    "width": 2048,
+    "variants": [
+      [
+        800,
+        "/cms/projects/maravilla-box-worldchamp/gallery-05_maravilla5.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/maravilla-box-worldchamp/gallery-05_maravilla5.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/maravilla-box-worldchamp/gallery-06_maravilla6.jpg": {
+    "width": 1951,
+    "variants": [
+      [
+        800,
+        "/cms/projects/maravilla-box-worldchamp/gallery-06_maravilla6.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/maravilla-box-worldchamp/gallery-06_maravilla6.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/maravilla-box-worldchamp/gallery-07_maravilla7.jpg": {
+    "width": 1951,
+    "variants": [
+      [
+        800,
+        "/cms/projects/maravilla-box-worldchamp/gallery-07_maravilla7.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/maravilla-box-worldchamp/gallery-07_maravilla7.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/maravilla-box-worldchamp/gallery-08_maravilla9.jpg": {
+    "width": 1951,
+    "variants": [
+      [
+        800,
+        "/cms/projects/maravilla-box-worldchamp/gallery-08_maravilla9.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/maravilla-box-worldchamp/gallery-08_maravilla9.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/nacra17-record/gallery-01_nacra-1.jpg": {
+    "width": 2048,
+    "variants": [
+      [
+        800,
+        "/cms/projects/nacra17-record/gallery-01_nacra-1.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/nacra17-record/gallery-01_nacra-1.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/nacra17-record/gallery-02_nacra-2.jpg": {
+    "width": 1365,
+    "variants": [
+      [
+        800,
+        "/cms/projects/nacra17-record/gallery-02_nacra-2.w800.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/nacra17-record/gallery-03_nacra-3.jpg": {
+    "width": 1365,
+    "variants": [
+      [
+        800,
+        "/cms/projects/nacra17-record/gallery-03_nacra-3.w800.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/nacra17-record/gallery-04_nacra-4.jpg": {
+    "width": 2048,
+    "variants": [
+      [
+        800,
+        "/cms/projects/nacra17-record/gallery-04_nacra-4.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/nacra17-record/gallery-04_nacra-4.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/nacra17-record/gallery-05_nacra-5.jpg": {
+    "width": 2048,
+    "variants": [
+      [
+        800,
+        "/cms/projects/nacra17-record/gallery-05_nacra-5.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/nacra17-record/gallery-05_nacra-5.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/north-mystic-livestream/gallery-01_Livestream1.jpg": {
+    "width": 3360,
+    "variants": [
+      [
+        800,
+        "/cms/projects/north-mystic-livestream/gallery-01_Livestream1.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/north-mystic-livestream/gallery-01_Livestream1.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/north-mystic-livestream/gallery-01_Livestream1.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/north-mystic-livestream/gallery-02_Livestream2.jpg": {
+    "width": 3360,
+    "variants": [
+      [
+        800,
+        "/cms/projects/north-mystic-livestream/gallery-02_Livestream2.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/north-mystic-livestream/gallery-02_Livestream2.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/north-mystic-livestream/gallery-02_Livestream2.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/north-mystic-livestream/gallery-03_Livestream3.jpg": {
+    "width": 3360,
+    "variants": [
+      [
+        800,
+        "/cms/projects/north-mystic-livestream/gallery-03_Livestream3.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/north-mystic-livestream/gallery-03_Livestream3.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/north-mystic-livestream/gallery-03_Livestream3.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/north-mystic-livestream/gallery-04_Livestream4.jpg": {
+    "width": 3360,
+    "variants": [
+      [
+        800,
+        "/cms/projects/north-mystic-livestream/gallery-04_Livestream4.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/north-mystic-livestream/gallery-04_Livestream4.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/north-mystic-livestream/gallery-04_Livestream4.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/north-mystic-livestream/gallery-05_Livestream5.jpg": {
+    "width": 3360,
+    "variants": [
+      [
+        800,
+        "/cms/projects/north-mystic-livestream/gallery-05_Livestream5.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/north-mystic-livestream/gallery-05_Livestream5.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/north-mystic-livestream/gallery-05_Livestream5.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/north-mystic-livestream/gallery-06_Livestream6.jpg": {
+    "width": 3360,
+    "variants": [
+      [
+        800,
+        "/cms/projects/north-mystic-livestream/gallery-06_Livestream6.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/north-mystic-livestream/gallery-06_Livestream6.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/north-mystic-livestream/gallery-06_Livestream6.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/north-mystic-livestream/gallery-07_Livestream7.jpg": {
+    "width": 3360,
+    "variants": [
+      [
+        800,
+        "/cms/projects/north-mystic-livestream/gallery-07_Livestream7.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/north-mystic-livestream/gallery-07_Livestream7.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/north-mystic-livestream/gallery-07_Livestream7.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/north-mystic-livestream/gallery-08_Livestream8.jpg": {
+    "width": 3360,
+    "variants": [
+      [
+        800,
+        "/cms/projects/north-mystic-livestream/gallery-08_Livestream8.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/north-mystic-livestream/gallery-08_Livestream8.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/north-mystic-livestream/gallery-08_Livestream8.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/north-windsurfing/gallery-01_wind-01.jpg": {
+    "width": 3842,
+    "variants": [
+      [
+        800,
+        "/cms/projects/north-windsurfing/gallery-01_wind-01.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/north-windsurfing/gallery-01_wind-01.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/north-windsurfing/gallery-01_wind-01.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/north-windsurfing/gallery-02_wind-02.jpg": {
+    "width": 3496,
+    "variants": [
+      [
+        800,
+        "/cms/projects/north-windsurfing/gallery-02_wind-02.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/north-windsurfing/gallery-02_wind-02.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/north-windsurfing/gallery-02_wind-02.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/north-windsurfing/gallery-03_wind-03.jpg": {
+    "width": 3738,
+    "variants": [
+      [
+        800,
+        "/cms/projects/north-windsurfing/gallery-03_wind-03.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/north-windsurfing/gallery-03_wind-03.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/north-windsurfing/gallery-03_wind-03.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/north-windsurfing/gallery-04_wind-04.jpg": {
+    "width": 3830,
+    "variants": [
+      [
+        800,
+        "/cms/projects/north-windsurfing/gallery-04_wind-04.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/north-windsurfing/gallery-04_wind-04.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/north-windsurfing/gallery-04_wind-04.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/north-windsurfing/gallery-05_wind-05.jpg": {
+    "width": 3832,
+    "variants": [
+      [
+        800,
+        "/cms/projects/north-windsurfing/gallery-05_wind-05.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/north-windsurfing/gallery-05_wind-05.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/north-windsurfing/gallery-05_wind-05.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/north-windsurfing/gallery-06_wind-06.jpg": {
+    "width": 3816,
+    "variants": [
+      [
+        800,
+        "/cms/projects/north-windsurfing/gallery-06_wind-06.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/north-windsurfing/gallery-06_wind-06.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/north-windsurfing/gallery-06_wind-06.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/north-windsurfing/gallery-07_wind-07.jpg": {
+    "width": 3800,
+    "variants": [
+      [
+        800,
+        "/cms/projects/north-windsurfing/gallery-07_wind-07.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/north-windsurfing/gallery-07_wind-07.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/north-windsurfing/gallery-07_wind-07.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/north-windsurfing/gallery-08_wind-08.jpg": {
+    "width": 3824,
+    "variants": [
+      [
+        800,
+        "/cms/projects/north-windsurfing/gallery-08_wind-08.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/north-windsurfing/gallery-08_wind-08.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/north-windsurfing/gallery-08_wind-08.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/redbull-athlete-performance-center/gallery-01_Redbull5.jpg": {
+    "width": 1365,
+    "variants": [
+      [
+        800,
+        "/cms/projects/redbull-athlete-performance-center/gallery-01_Redbull5.w800.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/redbull-athlete-performance-center/gallery-02_Redbull6.jpg": {
+    "width": 1365,
+    "variants": [
+      [
+        800,
+        "/cms/projects/redbull-athlete-performance-center/gallery-02_Redbull6.w800.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/redbull-athlete-performance-center/gallery-03_Redbull7.jpg": {
+    "width": 2048,
+    "variants": [
+      [
+        800,
+        "/cms/projects/redbull-athlete-performance-center/gallery-03_Redbull7.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/redbull-athlete-performance-center/gallery-03_Redbull7.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/redbull-athlete-performance-center/gallery-04_Redbull8.jpg": {
+    "width": 1365,
+    "variants": [
+      [
+        800,
+        "/cms/projects/redbull-athlete-performance-center/gallery-04_Redbull8.w800.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/redbull-athlete-performance-center/gallery-05_Redbull9.jpg": {
+    "width": 1365,
+    "variants": [
+      [
+        800,
+        "/cms/projects/redbull-athlete-performance-center/gallery-05_Redbull9.w800.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/redbull-athlete-performance-center/gallery-06_Redbull10.jpg": {
+    "width": 1365,
+    "variants": [
+      [
+        800,
+        "/cms/projects/redbull-athlete-performance-center/gallery-06_Redbull10.w800.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/redbull-king-of-the-air/gallery-01_Porsche-KOTA-07.jpg": {
+    "width": 5040,
+    "variants": [
+      [
+        800,
+        "/cms/projects/redbull-king-of-the-air/gallery-01_Porsche-KOTA-07.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/redbull-king-of-the-air/gallery-01_Porsche-KOTA-07.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/redbull-king-of-the-air/gallery-01_Porsche-KOTA-07.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/redbull-king-of-the-air/gallery-02_Porsche-KOTA-43.jpg": {
+    "width": 3360,
+    "variants": [
+      [
+        800,
+        "/cms/projects/redbull-king-of-the-air/gallery-02_Porsche-KOTA-43.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/redbull-king-of-the-air/gallery-02_Porsche-KOTA-43.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/redbull-king-of-the-air/gallery-02_Porsche-KOTA-43.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/redbull-king-of-the-air/gallery-03_Porsche-KOTA-50.jpg": {
+    "width": 5040,
+    "variants": [
+      [
+        800,
+        "/cms/projects/redbull-king-of-the-air/gallery-03_Porsche-KOTA-50.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/redbull-king-of-the-air/gallery-03_Porsche-KOTA-50.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/redbull-king-of-the-air/gallery-03_Porsche-KOTA-50.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/redbull-king-of-the-air/gallery-04_877A9509.jpg": {
+    "width": 1225,
+    "variants": [
+      [
+        800,
+        "/cms/projects/redbull-king-of-the-air/gallery-04_877A9509.w800.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/redbull-king-of-the-air/gallery-05_877A9541-3.jpg": {
+    "width": 1183,
+    "variants": [
+      [
+        800,
+        "/cms/projects/redbull-king-of-the-air/gallery-05_877A9541-3.w800.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/redbull-king-of-the-air/gallery-06_IMG_4944.jpg": {
+    "width": 3024,
+    "variants": [
+      [
+        800,
+        "/cms/projects/redbull-king-of-the-air/gallery-06_IMG_4944.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/redbull-king-of-the-air/gallery-06_IMG_4944.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/redbull-king-of-the-air/gallery-06_IMG_4944.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/redbull-king-of-the-air/thumbnail_Kopta-web.jpg": {
+    "width": 1920,
+    "variants": [
+      [
+        800,
+        "/cms/projects/redbull-king-of-the-air/thumbnail_Kopta-web.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/redbull-king-of-the-air/thumbnail_Kopta-web.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/sofi-tukker-musicvideo/gallery-01_sofi-tukker-7.jpg": {
+    "width": 1314,
+    "variants": [
+      [
+        800,
+        "/cms/projects/sofi-tukker-musicvideo/gallery-01_sofi-tukker-7.w800.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/sofi-tukker-musicvideo/gallery-02_sofi-tukker-5.jpg": {
+    "width": 1200,
+    "variants": [
+      [
+        800,
+        "/cms/projects/sofi-tukker-musicvideo/gallery-02_sofi-tukker-5.w800.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/sofi-tukker-musicvideo/gallery-03_sofi-tukker-2.jpg": {
+    "width": 2268,
+    "variants": [
+      [
+        800,
+        "/cms/projects/sofi-tukker-musicvideo/gallery-03_sofi-tukker-2.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/sofi-tukker-musicvideo/gallery-03_sofi-tukker-2.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/sofi-tukker-musicvideo/gallery-04_sofi-tukker-3.jpg": {
+    "width": 2268,
+    "variants": [
+      [
+        800,
+        "/cms/projects/sofi-tukker-musicvideo/gallery-04_sofi-tukker-3.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/sofi-tukker-musicvideo/gallery-04_sofi-tukker-3.w1600.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/sofi-tukker-musicvideo/gallery-05_sofi-tukker-4.jpg": {
+    "width": 3986,
+    "variants": [
+      [
+        800,
+        "/cms/projects/sofi-tukker-musicvideo/gallery-05_sofi-tukker-4.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/sofi-tukker-musicvideo/gallery-05_sofi-tukker-4.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/sofi-tukker-musicvideo/gallery-05_sofi-tukker-4.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/sofi-tukker-musicvideo/thumbnail_sofi-tukker-8.jpg": {
+    "width": 1590,
+    "variants": [
+      [
+        800,
+        "/cms/projects/sofi-tukker-musicvideo/thumbnail_sofi-tukker-8.w800.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/united-nations/gallery-01_UN-3.jpg": {
+    "width": 3000,
+    "variants": [
+      [
+        800,
+        "/cms/projects/united-nations/gallery-01_UN-3.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/united-nations/gallery-01_UN-3.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/united-nations/gallery-01_UN-3.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/united-nations/gallery-02_UN-4.jpg": {
+    "width": 5218,
+    "variants": [
+      [
+        800,
+        "/cms/projects/united-nations/gallery-02_UN-4.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/united-nations/gallery-02_UN-4.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/united-nations/gallery-02_UN-4.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/united-nations/gallery-03_UN-5.jpg": {
+    "width": 3648,
+    "variants": [
+      [
+        800,
+        "/cms/projects/united-nations/gallery-03_UN-5.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/united-nations/gallery-03_UN-5.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/united-nations/gallery-03_UN-5.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/united-nations/gallery-04_UN-6.jpg": {
+    "width": 3740,
+    "variants": [
+      [
+        800,
+        "/cms/projects/united-nations/gallery-04_UN-6.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/united-nations/gallery-04_UN-6.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/united-nations/gallery-04_UN-6.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/united-nations/gallery-05_UN-7.jpg": {
+    "width": 5116,
+    "variants": [
+      [
+        800,
+        "/cms/projects/united-nations/gallery-05_UN-7.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/united-nations/gallery-05_UN-7.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/united-nations/gallery-05_UN-7.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/united-nations/thumbnail_Un-1.jpg": {
+    "width": 5472,
+    "variants": [
+      [
+        800,
+        "/cms/projects/united-nations/thumbnail_Un-1.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/united-nations/thumbnail_Un-1.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/united-nations/thumbnail_Un-1.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/vitor-belfort-mma-fighter/gallery-01_IMG_4842.jpg": {
+    "width": 4150,
+    "variants": [
+      [
+        800,
+        "/cms/projects/vitor-belfort-mma-fighter/gallery-01_IMG_4842.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/vitor-belfort-mma-fighter/gallery-01_IMG_4842.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/vitor-belfort-mma-fighter/gallery-01_IMG_4842.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/vitor-belfort-mma-fighter/gallery-02_IMG_4855.jpg": {
+    "width": 3709,
+    "variants": [
+      [
+        800,
+        "/cms/projects/vitor-belfort-mma-fighter/gallery-02_IMG_4855.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/vitor-belfort-mma-fighter/gallery-02_IMG_4855.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/vitor-belfort-mma-fighter/gallery-02_IMG_4855.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/vitor-belfort-mma-fighter/gallery-03_IMG_4856.jpg": {
+    "width": 4480,
+    "variants": [
+      [
+        800,
+        "/cms/projects/vitor-belfort-mma-fighter/gallery-03_IMG_4856.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/vitor-belfort-mma-fighter/gallery-03_IMG_4856.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/vitor-belfort-mma-fighter/gallery-03_IMG_4856.w2400.jpg"
+      ]
+    ]
+  },
+  "/cms/projects/vitor-belfort-mma-fighter/gallery-04_IMG_4833.jpg": {
+    "width": 4480,
+    "variants": [
+      [
+        800,
+        "/cms/projects/vitor-belfort-mma-fighter/gallery-04_IMG_4833.w800.jpg"
+      ],
+      [
+        1600,
+        "/cms/projects/vitor-belfort-mma-fighter/gallery-04_IMG_4833.w1600.jpg"
+      ],
+      [
+        2400,
+        "/cms/projects/vitor-belfort-mma-fighter/gallery-04_IMG_4833.w2400.jpg"
+      ]
+    ]
+  }
+}

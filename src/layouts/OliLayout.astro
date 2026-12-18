@@ -1,0 +1,106 @@
+---
+// Layout de la web Oliflows (migrada 1:1 de Webflow). Sustituye a BaseLayout
+// (Lumos) en las páginas del sitio: carga el CSS original de Webflow en lugar
+// del sistema Lumos para no mezclar estilos de elementos base (body, h1…).
+import "../styles/oliflows/index.css";
+import Nav from "../components/oliflows/Nav.astro";
+import SideBar from "../components/oliflows/SideBar.astro";
+import Footer from "../components/oliflows/Footer.astro";
+import { SITE } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Imagen para redes (ruta pública o URL absoluta). */
+  ogImage?: string;
+  /** La página de contacto del original no lleva footer. */
+  footer?: boolean;
+  /** Clase extra en <div class="main"> (p.ej. para identificar la página en el JS). */
+  page?: string;
+  /** Forma de la máscara ondulada (.clipping-mask). Contact usa la suya propia. */
+  maskPath?: string;
+  /** p.ej. "noindex" en la 404. */
+  robots?: string;
+}
+
+const DEFAULT_MASK =
+  "M0 161.698V1259C1155.46 1108.93 3260.11 1082.26 4168 1087.68C4166.55 729.505 4164.53 12.2827 4168 8.81292C2501.96 -34.5587 695.149 92.6647 0 161.698Z";
+
+const { title = SITE.defaultTitle, description, ogImage, footer = true, page = "", maskPath = DEFAULT_MASK, robots } = Astro.props;
+// build.format "file" genera about.html, pero la URL pública (la de Webflow y la
+// que sirve GitHub Pages) es /about: el canónico va sin ".html" ni "index".
+const pathname = Astro.url.pathname.replace(/(index)?\.html$/, "");
+const canonical = new URL(pathname || "/", Astro.site ?? Astro.url).href;
+const og = ogImage ? new URL(ogImage, Astro.site ?? Astro.url).href : null;
+const isProd = import.meta.env.PROD;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {robots && <meta name="robots" content={robots} />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    {og && <meta property="og:image" content={og} />}
+    <meta name="twitter:card" content={og ? "summary_large_image" : "summary"} />
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
+    <link rel="apple-touch-icon" href="/images/webclip.png" />
+
+    <!-- Marca "JS activo" antes del primer pintado: activa los estados iniciales
+         de las animaciones (interactions.css) sin parpadeo. -->
+    <script is:inline>document.documentElement.classList.add("js");</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,400&family=Open+Sans:wght@300;400;600;700&family=Ubuntu:wght@300;400;500;700&family=Varela+Round&display=swap"
+      rel="stylesheet"
+    />
+
+    {
+      isProd && SITE.gaId && (
+        <>
+          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}`} />
+          <script is:inline define:vars={{ gaId: SITE.gaId }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            gtag("js", new Date());
+            gtag("config", gaId);
+          </script>
+        </>
+      )
+    }
+  </head>
+  <body class="body">
+    <Nav />
+    <SideBar />
+    <div class:list={["main", page]} id="main">
+      <!-- clipPath de la máscara ondulada (.clipping-mask) -->
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <clipPath id="mask" clipPathUnits="objectBoundingBox" transform="scale(0.000507614213198, 0.000675675675676)">
+          <path d={maskPath}></path>
+        </clipPath>
+      </svg>
+      <slot />
+      {footer && <Footer />}
+    </div>
+
+    <!-- Lightbox de vídeo (YouTube/Vimeo) para cualquier [data-video] -->
+    <div class="oli-lightbox" id="oli-lightbox" role="dialog" aria-modal="true" aria-label="Vídeo">
+      <button type="button" class="oli-lightbox__close" aria-label="Cerrar">×</button>
+      <div class="oli-lightbox__frame"></div>
+    </div>
+
+    <script>
+      import { initSite } from "../scripts/oliflows";
+      initSite();
+    </script>
+  </body>
+</html>

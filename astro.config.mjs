@@ -16,7 +16,12 @@ const {
  * HOSTING — pick per project, no code changes needed.
  *
  * Set DEPLOY_TARGET in `.env` (or in the host's env vars):
- *   node     → default. Any Node host (VPS, Render, Fly, Docker) + local preview.
+ *   static   → default in Oliflows. Plain HTML/CSS/JS in `dist/`, no server:
+ *              this is what GitHub Pages serves (.github/workflows/deploy.yml).
+ *              The template's on-demand routes (Sanity page builder, draft mode,
+ *              /api/form) can't run here; they live disabled as `_*.astro`
+ *              files in src/pages (see CLAUDE.md).
+ *   node     → Any Node host (VPS, Render, Fly, Docker).
  *   netlify  → Netlify (free tier allows commercial use)
  *   vercel   → Vercel
  *
@@ -29,11 +34,14 @@ const {
  * Re-add it here once that's fixed upstream.
  * ------------------------------------------------------------------------- */
 const target =
-  DEPLOY_TARGET ??
-  (process.env.NETLIFY ? "netlify" : process.env.VERCEL ? "vercel" : "node");
+  DEPLOY_TARGET ||
+  (process.env.NETLIFY ? "netlify" : process.env.VERCEL ? "vercel" : "static");
+const isStatic = target === "static";
 
 async function resolveAdapter() {
   switch (target) {
+    case "static":
+      return undefined;
     case "netlify": {
       const { default: netlify } = await import("@astrojs/netlify");
       return netlify();
@@ -54,7 +62,14 @@ async function resolveAdapter() {
 // render on demand — needed to read the draft cookie for Sanity Visual Editing.
 export default defineConfig({
   output: "static",
+  // La barra de dev tapa parte de las capturas de `npm run shots`
+  devToolbar: { enabled: false },
   adapter: await resolveAdapter(),
+  // Same URLs as the old Webflow site: /about, /projects/<slug> (no trailing
+  // slash). "file" emits about.html, which GitHub Pages serves at /about with
+  // no redirect, so links already indexed by Google keep working as they are.
+  build: { format: "file" },
+  trailingSlash: "never",
   // Absolute URLs for canonical tags, og:url and the sitemap. Set
   // PUBLIC_SITE_URL per client (e.g. https://cliente.com).
   site: PUBLIC_SITE_URL || "http://localhost:4321",
@@ -67,7 +82,10 @@ export default defineConfig({
       // via the per-request client config in load-query.ts.
       useCdn: false,
       // Embeds the whole Sanity Studio at /studio — one repo, one deploy.
-      studioBasePath: "/studio",
+      // Off on the static (GitHub Pages) build: Sanity isn't set up yet and the
+      // Studio would ship a public login page. Once it is, host the Studio
+      // with `npx sanity deploy` (<name>.sanity.studio) instead.
+      studioBasePath: isStatic ? undefined : "/studio",
       // Stega powers click-to-edit: invisible markers in the rendered text link
       // each string back to its field in the embedded Studio.
       stega: {

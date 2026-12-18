@@ -1,0 +1,19 @@
+/* ============================================================================
+ * ESTILOS DE OLIFLOWS — migración 1:1 del Webflow original
+ * ----------------------------------------------------------------------------
+ * La web original NO está hecha con Lumos (usa clases propias tipo Bootstrap:
+ * .section, .container, .row, .col-lg-*, .btn…). Para conseguir fidelidad 1:1
+ * se porta su CSS tal cual, en el mismo orden que el export de Webflow:
+ *   normalize → webflow (clases w-*) → oliflows.webflow (la web) → embed (lo que
+ *   Webflow inyectaba en <style> dentro de la página) → interactions (estados
+ *   iniciales de las animaciones GSAP que sustituyen a IX2).
+ *
+ * Los tokens de marca viven en el :root de oliflows.webflow.css
+ * (--base-font, --background, --primary-accent, --skyblue) y están
+ * documentados también en src/styles/brand.css.
+ * ========================================================================== */
+@import "./normalize.css";
+@import "./webflow.css";
+@import "./oliflows.webflow.css";
+@import "./embed.css";
+@import "./interactions.css";

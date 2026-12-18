@@ -1,0 +1,49 @@
+---
+// Footer del original. La ola inferior es un Lottie que avanza con el scroll.
+// Arreglos respecto al Webflow: el email enlazaba a "#" y a "http://info@Oliflows.com"
+// (roto); ahora ambos son mailto.
+import { FOOTER_SOCIAL, SITE } from "../../data/site";
+---
+
+<div class="section footer">
+  <div class="container footer">
+    <div data-ix="footer-grid" class="w-layout-grid footer-grid">
+      <div id="w-node-cb4bec79-572b-a08d-8b79-46ac1bbf76d1-1bbf76ce" class="footer-wrapper">
+        <div class="footer-title">Have a project in mind?</div>
+      </div>
+      <div id="w-node-cb4bec79-572b-a08d-8b79-46ac1bbf76d6-1bbf76ce" class="footer-wrapper social">
+        {
+          FOOTER_SOCIAL.map((s) => (
+            <a href={s.href} target="_blank" rel="noopener" class="w-inline-block" aria-label={s.label}>
+              <img src={s.icon} alt="" class="social-footer" />
+            </a>
+          ))
+        }
+      </div>
+      <div id="w-node-cb4bec79-572b-a08d-8b79-46ac1bbf76dd-1bbf76ce" class="footer-wrapper social left">
+        <a href={SITE.whatsapp} target="_blank" rel="noopener" class="footer-link"
+          ><span><strong>{SITE.phone}</strong></span> <br /></a
+        >
+        <a href={SITE.whatsapp} target="_blank" rel="noopener" class="w-inline-block" aria-label="WhatsApp"
+          ><img
+            src="/images/WhatsApp.svg.png"
+            sizes="100vw"
+            srcset="/images/WhatsApp.svg-p-500.png 500w, /images/WhatsApp.svg-p-800.png 800w, /images/WhatsApp.svg.png 1024w"
+            alt=""
+            class="social-footer"
+          /></a
+        >
+      </div>
+      <div id="w-node-cb4bec79-572b-a08d-8b79-46ac1bbf76e0-1bbf76ce" class="footer-wrapper">
+        <a href={`mailto:${SITE.email}`} class="footer-link">{SITE.email}</a>
+      </div>
+      <div id="w-node-cb4bec79-572b-a08d-8b79-46ac1bbf76e3-1bbf76ce" class="footer-wrapper">
+        <div class="copyright">{SITE.copyright}</div>
+      </div>
+      <div id="w-node-cb4bec79-572b-a08d-8b79-46ac1bbf76e6-1bbf76ce" class="footer-wrapper">
+        <a href={`mailto:${SITE.email}`} class="copyright enlace">{SITE.email}</a>
+      </div>
+    </div>
+  </div>
+  <div class="wave" data-ix="footer-wave" data-lottie="/documents/lf30_editor_y1p2ff2c.json"></div>
+</div>

@@ -1,0 +1,50 @@
+[
+  {
+    "order": 1,
+    "key": "panos-2",
+    "slug": null,
+    "slugNote": "slug/name not exposed in published HTML (no detail page links); key derived from image filename",
+    "image": {
+      "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/60a298e0a34e9d4edf1b73af_Panos-2.jpg",
+      "width": 7735,
+      "webflowAssetId": "60a298e0a34e9d4edf1b73af",
+      "originalFilename": "Panos-2.jpg",
+      "localPath": "/cms/landscapes/panos-2/image_Panos-2.jpg",
+      "localSource": "downloaded",
+      "alt": ""
+    },
+    "imgWidthAttr": "700"
+  },
+  {
+    "order": 2,
+    "key": "panos-9",
+    "slug": null,
+    "slugNote": "slug/name not exposed in published HTML (no detail page links); key derived from image filename",
+    "image": {
+      "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/60a298606c14c3816b0c67f0_Panos-9.jpg",
+      "width": 6581,
+      "webflowAssetId": "60a298606c14c3816b0c67f0",
+      "originalFilename": "Panos-9.jpg",
+      "localPath": "/cms/landscapes/panos-9/image_Panos-9.jpg",
+      "localSource": "downloaded",
+      "alt": ""
+    },
+    "imgWidthAttr": "700"
+  },
+  {
+    "order": 3,
+    "key": "spain",
+    "slug": null,
+    "slugNote": "slug/name not exposed in published HTML (no detail page links); key derived from image filename",
+    "image": {
+      "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/60a29416d9cb41a629abe1e8_Spain.jpg",
+      "width": 6000,
+      "webflowAssetId": "60a29416d9cb41a629abe1e8",
+      "originalFilename": "Spain.jpg",
+      "localPath": "/cms/landscapes/spain/image_Spain.jpg",
+      "localSource": "downloaded",
+      "alt": ""
+    },
+    "imgWidthAttr": "700"
+  }
+]

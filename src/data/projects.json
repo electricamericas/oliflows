@@ -1,0 +1,2126 @@
+[
+  {
+    "slug": "electricamericas",
+    "url": "/projects/electricamericas",
+    "webflowCollectionId": "607db901ef157b37d2e8d2fd",
+    "seo": {
+      "title": "Oliflows |  ElectricAmericas | Director, Cinematographer, Producer, Editor",
+      "metaDescription": "Docu-Series / Eco-Adventure-Challenge www.ElectricAmericas.org",
+      "note": "title template = 'Oliflows | {name} | {role}', description = {about}"
+    },
+    "name": "ElectricAmericas",
+    "where": "From Alaska to Patagonia in electric cars",
+    "about": "Docu-Series / Eco-Adventure-Challenge www.ElectricAmericas.org",
+    "role": "Director, Cinematographer, Producer, Editor",
+    "heroVideo": {
+      "url": "https://www.dropbox.com/scl/fi/fc7zg7zun2d0f3n31cznp/alaska_to_patagonia_on_electric_cars_-_official_trailer-2160p.mp4?rlkey=1fc0x5ys59r82rrh2yid8zep9&st=hjk104g2&raw=1",
+      "filename": "alaska_to_patagonia_on_electric_cars_-_official_trailer-2160p.mp4",
+      "host": "www.dropbox.com",
+      "format": "mp4",
+      "localPath": null,
+      "note": "Dropbox raw link inside a custom-code embed; not a Webflow CDN asset, not downloaded"
+    },
+    "mainVideo": {
+      "url": "https://www.youtube.com/watch?v=ocS7t4Fsx3Q",
+      "originalUrl": "https://www.youtube.com/watch?v=ocS7t4Fsx3Q",
+      "provider": "youtube",
+      "videoId": "ocS7t4Fsx3Q",
+      "width": 854,
+      "height": 480,
+      "thumbnailUrl": "https://i.ytimg.com/vi/ocS7t4Fsx3Q/hqdefault.jpg",
+      "type": "video",
+      "group": null,
+      "note": "lightbox thumbnail is on the video provider CDN; not downloaded"
+    },
+    "gallery": [
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6633b1d81fc659113fb18963_Trailer%20pilot.jpg",
+        "width": 1920,
+        "webflowAssetId": "6633b1d81fc659113fb18963",
+        "originalFilename": "Trailer pilot.jpg",
+        "localPath": "/cms/projects/electricamericas/gallery-01_Trailer-pilot.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 1,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6633b1e99072d496d5440062_Docu%20pilot.jpg",
+        "width": 1920,
+        "webflowAssetId": "6633b1e99072d496d5440062",
+        "originalFilename": "Docu pilot.jpg",
+        "localPath": "/cms/projects/electricamericas/gallery-02_Docu-pilot.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 2,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6633b3ca1fc659113fb3a720_ele22.jpg",
+        "width": 1920,
+        "webflowAssetId": "6633b3ca1fc659113fb3a720",
+        "originalFilename": "ele22.jpg",
+        "localPath": "/cms/projects/electricamericas/gallery-03_ele22.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 3,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6085699f77a97902eef17fd7_Electric-4.jpg",
+        "width": 2048,
+        "webflowAssetId": "6085699f77a97902eef17fd7",
+        "originalFilename": "Electric-4.jpg",
+        "localPath": "/cms/projects/electricamericas/gallery-04_Electric-4.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 4,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6633b39fa9ecddee6c8727d5_ele12.jpg",
+        "width": 1080,
+        "webflowAssetId": "6633b39fa9ecddee6c8727d5",
+        "originalFilename": "ele12.jpg",
+        "localPath": "/cms/projects/electricamericas/gallery-05_ele12.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 5,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6633b42c4c45d1893b390562_ele122.jpg",
+        "width": 1920,
+        "webflowAssetId": "6633b42c4c45d1893b390562",
+        "originalFilename": "ele122.jpg",
+        "localPath": "/cms/projects/electricamericas/gallery-06_ele122.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 6,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6633b38dea18858d9cad0ba4_ele2.jpg",
+        "width": 1080,
+        "webflowAssetId": "6633b38dea18858d9cad0ba4",
+        "originalFilename": "ele2.jpg",
+        "localPath": "/cms/projects/electricamericas/gallery-07_ele2.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 7,
+        "side": "left"
+      }
+    ],
+    "thumbnail": {
+      "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6633b684beb5738697a7dce5_ele11221.jpg",
+      "width": 1920,
+      "webflowAssetId": "6633b684beb5738697a7dce5",
+      "originalFilename": "ele11221.jpg",
+      "localPath": "/cms/projects/electricamericas/thumbnail_ele11221.jpg",
+      "localSource": "downloaded",
+      "alt": ""
+    },
+    "homeOrder": 1,
+    "homeCardCta": "case study",
+    "nextProject": {
+      "slug": "united-nations",
+      "displayedName": "United Nations",
+      "displayedSubtitle": "Video Report GEO for Youth, UN environment"
+    }
+  },
+  {
+    "slug": "belize-uncovered",
+    "url": "/projects/belize-uncovered",
+    "webflowCollectionId": "607db901ef157b37d2e8d2fd",
+    "seo": {
+      "title": "Oliflows |  Belize Uncovered | Filmmaker",
+      "metaDescription": "Short-Doc / Tourism vs. Conservation: Can We Find the Balance?",
+      "note": "title template = 'Oliflows | {name} | {role}', description = {about}"
+    },
+    "name": "Belize Uncovered",
+    "where": "BELIZE",
+    "about": "Short-Doc / Tourism vs. Conservation: Can We Find the Balance?",
+    "_rawWhitespace": {
+      "about": "Short-Doc / Tourism vs. Conservation: Can We Find the Balance? ",
+      "role": "Filmmaker "
+    },
+    "role": "Filmmaker",
+    "heroVideo": {
+      "url": "https://www.dropbox.com/scl/fi/iejbkdujn7c5yspyzentl/BELIZE-UNCOVERED-Official-Trailer-fixed.mov?rlkey=sf8a2vt3yiuhwbdml464yom6f&st=f1b0403a&raw=1",
+      "filename": "BELIZE-UNCOVERED-Official-Trailer-fixed.mov",
+      "host": "www.dropbox.com",
+      "format": "mov",
+      "localPath": null,
+      "note": "Dropbox raw link inside a custom-code embed; not a Webflow CDN asset, not downloaded"
+    },
+    "mainVideo": {
+      "url": "https://www.youtube.com/watch?v=1ZLXF52FFEM",
+      "originalUrl": "https://www.youtube.com/watch?v=1ZLXF52FFEM",
+      "provider": "youtube",
+      "videoId": "1ZLXF52FFEM",
+      "width": 854,
+      "height": 480,
+      "thumbnailUrl": "https://i.ytimg.com/vi/1ZLXF52FFEM/hqdefault.jpg",
+      "type": "video",
+      "group": null,
+      "note": "lightbox thumbnail is on the video provider CDN; not downloaded"
+    },
+    "gallery": [
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/679d632f4a0497e6bc347c0b_Belize%20web-16.JPG",
+        "width": 6720,
+        "webflowAssetId": "679d632f4a0497e6bc347c0b",
+        "originalFilename": "Belize web-16.JPG",
+        "localPath": "/cms/projects/belize-uncovered/gallery-01_Belize-web-16.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 1,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/679d6346f3e2c8e371d232c6_Belize%20web-17.JPG",
+        "width": 2268,
+        "webflowAssetId": "679d6346f3e2c8e371d232c6",
+        "originalFilename": "Belize web-17.JPG",
+        "localPath": "/cms/projects/belize-uncovered/gallery-02_Belize-web-17.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 2,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/679d6349bf8a1ca8bed0d979_Belize%20web-3.JPG",
+        "width": 6720,
+        "webflowAssetId": "679d6349bf8a1ca8bed0d979",
+        "originalFilename": "Belize web-3.JPG",
+        "localPath": "/cms/projects/belize-uncovered/gallery-03_Belize-web-3.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 3,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/679d634daedae6a72f5cf62c_Belize%20web-4.JPG",
+        "width": 4000,
+        "webflowAssetId": "679d634daedae6a72f5cf62c",
+        "originalFilename": "Belize web-4.JPG",
+        "localPath": "/cms/projects/belize-uncovered/gallery-04_Belize-web-4.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 4,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/679d63524202ad9bf67c5e9b_Belize%20web-7.JPG",
+        "width": 6000,
+        "webflowAssetId": "679d63524202ad9bf67c5e9b",
+        "originalFilename": "Belize web-7.JPG",
+        "localPath": "/cms/projects/belize-uncovered/gallery-05_Belize-web-7.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 5,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/679d6354fbe8bd62cd444f89_Belize%20web-6.JPG",
+        "width": 4032,
+        "webflowAssetId": "679d6354fbe8bd62cd444f89",
+        "originalFilename": "Belize web-6.JPG",
+        "localPath": "/cms/projects/belize-uncovered/gallery-06_Belize-web-6.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 6,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/679d635bc567cb4525df8ddb_Belize%20web-5.JPG",
+        "width": 4000,
+        "webflowAssetId": "679d635bc567cb4525df8ddb",
+        "originalFilename": "Belize web-5.JPG",
+        "localPath": "/cms/projects/belize-uncovered/gallery-07_Belize-web-5.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 7,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/679d6400a0b01fb3020c8704_Belize%20web-14.JPG",
+        "width": 6720,
+        "webflowAssetId": "679d6400a0b01fb3020c8704",
+        "originalFilename": "Belize web-14.JPG",
+        "localPath": "/cms/projects/belize-uncovered/gallery-08_Belize-web-14.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 8,
+        "side": "right"
+      }
+    ],
+    "thumbnail": {
+      "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/679d632ba0b01fb3020bd888_Belize%20web-19.JPG",
+      "width": 6720,
+      "webflowAssetId": "679d632ba0b01fb3020bd888",
+      "originalFilename": "Belize web-19.JPG",
+      "localPath": "/cms/projects/belize-uncovered/thumbnail_Belize-web-19.jpg",
+      "localSource": "downloaded",
+      "alt": ""
+    },
+    "homeOrder": 2,
+    "homeCardCta": "case study",
+    "nextProject": {
+      "slug": "electricamericas",
+      "displayedName": "ElectricAmericas",
+      "displayedSubtitle": "Docu-Series / Eco-Adventure-Challenge www.ElectricAmericas.org"
+    }
+  },
+  {
+    "slug": "kite-park-league---patagonia",
+    "url": "/projects/kite-park-league---patagonia",
+    "webflowCollectionId": "607db901ef157b37d2e8d2fd",
+    "seo": {
+      "title": "Oliflows |  Kite Park League - Patagonia | Filmmaker & editor: Oli.flows / Watershot: Javi Sanchez",
+      "metaDescription": "Beyond Tricks: The Spirit of Kite Park League",
+      "note": "title template = 'Oliflows | {name} | {role}', description = {about}"
+    },
+    "name": "Kite Park League - Patagonia",
+    "where": "Villa Langostura, Patagonia",
+    "_rawWhitespace": {
+      "where": "Villa Langostura, Patagonia ",
+      "about": " Beyond Tricks: The Spirit of Kite Park League"
+    },
+    "about": "Beyond Tricks: The Spirit of Kite Park League",
+    "role": "Filmmaker & editor: Oli.flows / Watershot: Javi Sanchez",
+    "heroVideo": {
+      "url": "https://www.dropbox.com/scl/fi/ejm7rdd0tttf5wcci37wc/trailer-kpl.mov?rlkey=c4wn0eo8dnjj5mqrhdi0hvgqe&st=sdf3py8w&raw=1",
+      "filename": "trailer-kpl.mov",
+      "host": "www.dropbox.com",
+      "format": "mov",
+      "localPath": null,
+      "note": "Dropbox raw link inside a custom-code embed; not a Webflow CDN asset, not downloaded"
+    },
+    "mainVideo": {
+      "url": "https://youtu.be/IE9ETXQvgps?si=nGCU8H380pFJmSqd",
+      "originalUrl": "https://youtu.be/IE9ETXQvgps?si=nGCU8H380pFJmSqd",
+      "provider": "youtube",
+      "videoId": "IE9ETXQvgps",
+      "width": 0,
+      "height": 0,
+      "thumbnailUrl": null,
+      "type": "video",
+      "group": null,
+      "note": "lightbox thumbnail is on the video provider CDN; not downloaded"
+    },
+    "gallery": [
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6a8a0729fddb2ac067220239_KPL.byJavi.-084.jpg",
+        "width": 2668,
+        "webflowAssetId": "6a8a0729fddb2ac067220239",
+        "originalFilename": "KPL.byJavi.-084.jpg",
+        "localPath": "/cms/projects/kite-park-league---patagonia/gallery-01_KPL.byJavi.-084.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 1,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6a8a072b9c04abee0bde775a_KPL.byJavi.-004.jpg",
+        "width": 4240,
+        "webflowAssetId": "6a8a072b9c04abee0bde775a",
+        "originalFilename": "KPL.byJavi.-004.jpg",
+        "localPath": "/cms/projects/kite-park-league---patagonia/gallery-02_KPL.byJavi.-004.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 2,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6a8a07fa35d54d213e5a20f1_KPL.D3.-53.jpg",
+        "width": 6720,
+        "webflowAssetId": "6a8a07fa35d54d213e5a20f1",
+        "originalFilename": "KPL.D3.-53.jpg",
+        "localPath": "/cms/projects/kite-park-league---patagonia/gallery-03_KPL.D3.-53.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 3,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6a8a07349ff9353d302688e7_KPL.D5.-20.jpg",
+        "width": 4480,
+        "webflowAssetId": "6a8a07349ff9353d302688e7",
+        "originalFilename": "KPL.D5.-20.jpg",
+        "localPath": "/cms/projects/kite-park-league---patagonia/gallery-04_KPL.D5.-20.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 4,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6a8a07364d5c11cb3ae97229_KPL.D4.-19%20(1).jpg",
+        "width": 6535,
+        "webflowAssetId": "6a8a07364d5c11cb3ae97229",
+        "originalFilename": "KPL.D4.-19 (1).jpg",
+        "localPath": "/cms/projects/kite-park-league---patagonia/gallery-05_KPL.D4.-19-1.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 5,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6a8a074135d54d213e59fdd5_KPL.D3.-69.jpg",
+        "width": 4480,
+        "webflowAssetId": "6a8a074135d54d213e59fdd5",
+        "originalFilename": "KPL.D3.-69.jpg",
+        "localPath": "/cms/projects/kite-park-league---patagonia/gallery-06_KPL.D3.-69.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 6,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6a8a07705bd9598dd0a03e78_KPL.D2.-56.jpg",
+        "width": 5272,
+        "webflowAssetId": "6a8a07705bd9598dd0a03e78",
+        "originalFilename": "KPL.D2.-56.jpg",
+        "localPath": "/cms/projects/kite-park-league---patagonia/gallery-07_KPL.D2.-56.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 7,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6a8a080e10c1d2eadf076a80_KPL.byJavi.-008.jpg",
+        "width": 2097,
+        "webflowAssetId": "6a8a080e10c1d2eadf076a80",
+        "originalFilename": "KPL.byJavi.-008.jpg",
+        "localPath": "/cms/projects/kite-park-league---patagonia/gallery-08_KPL.byJavi.-008.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 8,
+        "side": "right"
+      }
+    ],
+    "thumbnail": {
+      "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6a8a07364d5c11cb3ae97229_KPL.D4.-19%20(1).jpg",
+      "width": 6535,
+      "localPath": "/cms/projects/kite-park-league---patagonia/gallery-05_KPL.D4.-19-1.jpg",
+      "localSource": "downloaded",
+      "alt": "",
+      "sameAsGallerySlot": 5
+    },
+    "homeOrder": 3,
+    "homeCardCta": "case study",
+    "nextProject": {
+      "slug": "electricamericas",
+      "displayedName": "ElectricAmericas",
+      "displayedSubtitle": "Docu-Series / Eco-Adventure-Challenge www.ElectricAmericas.org"
+    }
+  },
+  {
+    "slug": "maravilla-box-worldchamp",
+    "url": "/projects/maravilla-box-worldchamp",
+    "webflowCollectionId": "607db901ef157b37d2e8d2fd",
+    "seo": {
+      "title": "Oliflows |  \"Maravilla\" Box WorldChamp | Director, Producer, Cinematographer, Editor.",
+      "metaDescription": "Documentary",
+      "note": "title template = 'Oliflows | {name} | {role}', description = {about}"
+    },
+    "name": "\"Maravilla\" Box WorldChamp",
+    "where": "Madrid, Spain",
+    "about": "Documentary",
+    "role": "Director, Producer, Cinematographer, Editor.",
+    "_rawWhitespace": {
+      "role": "Director, Producer, Cinematographer, Editor. "
+    },
+    "heroVideo": {
+      "url": "https://www.dropbox.com/scl/fi/aby6s08wodxhdrkogkihj/Maravilla-Loop.mov?rlkey=4vxs0od66w4673s28qmndpncf&st=tvv357rg&raw=1",
+      "filename": "Maravilla-Loop.mov",
+      "host": "www.dropbox.com",
+      "format": "mov",
+      "localPath": null,
+      "note": "Dropbox raw link inside a custom-code embed; not a Webflow CDN asset, not downloaded"
+    },
+    "mainVideo": {
+      "url": "https://www.youtube.com/watch?v=NZgwHmDW6E0",
+      "originalUrl": "https://www.youtube.com/watch?v=NZgwHmDW6E0",
+      "provider": "youtube",
+      "videoId": "NZgwHmDW6E0",
+      "width": 854,
+      "height": 480,
+      "thumbnailUrl": "https://i.ytimg.com/vi/NZgwHmDW6E0/hqdefault.jpg",
+      "type": "video",
+      "group": null,
+      "note": "lightbox thumbnail is on the video provider CDN; not downloaded"
+    },
+    "gallery": [
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/608569229d95cb50400cec8a_maravilla1.jpg",
+        "width": 2048,
+        "webflowAssetId": "608569229d95cb50400cec8a",
+        "originalFilename": "maravilla1.jpg",
+        "localPath": "/cms/projects/maravilla-box-worldchamp/gallery-01_maravilla1.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 1,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/60856925b321ca773c826854_maravilla2.jpg",
+        "width": 2048,
+        "webflowAssetId": "60856925b321ca773c826854",
+        "originalFilename": "maravilla2.jpg",
+        "localPath": "/cms/projects/maravilla-box-worldchamp/gallery-02_maravilla2.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 2,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/60856935bcdbd18cb0d74242_maravilla4.jpg",
+        "width": 1144,
+        "webflowAssetId": "60856935bcdbd18cb0d74242",
+        "originalFilename": "maravilla4.jpg",
+        "localPath": "/cms/projects/maravilla-box-worldchamp/gallery-03_maravilla4.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 3,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/608569392f8b8e659509c8bb_maravilla5.jpg",
+        "width": 2048,
+        "webflowAssetId": "608569392f8b8e659509c8bb",
+        "originalFilename": "maravilla5.jpg",
+        "localPath": "/cms/projects/maravilla-box-worldchamp/gallery-05_maravilla5.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 5,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/60856948db7e87d5faba178b_maravilla6.jpg",
+        "width": 1951,
+        "webflowAssetId": "60856948db7e87d5faba178b",
+        "originalFilename": "maravilla6.jpg",
+        "localPath": "/cms/projects/maravilla-box-worldchamp/gallery-06_maravilla6.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 6,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/609438e27cd7a383f865f5b2_maravilla7.jpg",
+        "width": 1951,
+        "webflowAssetId": "609438e27cd7a383f865f5b2",
+        "originalFilename": "maravilla7.jpg",
+        "localPath": "/cms/projects/maravilla-box-worldchamp/gallery-07_maravilla7.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 7,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/609438e812bee53f6d2e68d9_maravilla9.jpg",
+        "width": 1951,
+        "webflowAssetId": "609438e812bee53f6d2e68d9",
+        "originalFilename": "maravilla9.jpg",
+        "localPath": "/cms/projects/maravilla-box-worldchamp/gallery-08_maravilla9.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 8,
+        "side": "right"
+      }
+    ],
+    "thumbnail": {
+      "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/60856948db7e87d5faba178b_maravilla6.jpg",
+      "width": 1951,
+      "localPath": "/cms/projects/maravilla-box-worldchamp/gallery-06_maravilla6.jpg",
+      "localSource": "downloaded",
+      "alt": "",
+      "sameAsGallerySlot": 5
+    },
+    "homeOrder": 4,
+    "homeCardCta": "case study",
+    "nextProject": {
+      "slug": "electricamericas",
+      "displayedName": "ElectricAmericas",
+      "displayedSubtitle": "Docu-Series / Eco-Adventure-Challenge www.ElectricAmericas.org"
+    }
+  },
+  {
+    "slug": "holistic-sailing-ibiza",
+    "url": "/projects/holistic-sailing-ibiza",
+    "webflowCollectionId": "607db901ef157b37d2e8d2fd",
+    "seo": {
+      "title": "Oliflows |  Holistic Sailing Ibiza | Filmmaker & Photographer",
+      "metaDescription": "Promotional Content",
+      "note": "title template = 'Oliflows | {name} | {role}', description = {about}"
+    },
+    "name": "Holistic Sailing Ibiza",
+    "where": "Ibiza, Spain",
+    "about": "Promotional Content",
+    "role": "Filmmaker & Photographer",
+    "heroVideo": {
+      "url": "https://www.dropbox.com/scl/fi/hh0yg48ykk1nhwwgep5ku/Header-WEB-1080p-Holistic.mov?rlkey=egv636tb6yxiwryunj68qyj0n&st=w61tk2w4&raw=1",
+      "filename": "Header-WEB-1080p-Holistic.mov",
+      "host": "www.dropbox.com",
+      "format": "mov",
+      "localPath": null,
+      "note": "Dropbox raw link inside a custom-code embed; not a Webflow CDN asset, not downloaded"
+    },
+    "mainVideo": {
+      "url": "https://youtu.be/JdIClnOvCx0",
+      "originalUrl": "https://youtu.be/JdIClnOvCx0",
+      "provider": "youtube",
+      "videoId": "JdIClnOvCx0",
+      "width": 854,
+      "height": 480,
+      "thumbnailUrl": "https://i.ytimg.com/vi/JdIClnOvCx0/hqdefault.jpg",
+      "type": "video",
+      "group": null,
+      "note": "lightbox thumbnail is on the video provider CDN; not downloaded"
+    },
+    "gallery": [
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/666383bce7cab644c29be4b5_Holistic.Highlights-24.jpg",
+        "width": 6720,
+        "webflowAssetId": "666383bce7cab644c29be4b5",
+        "originalFilename": "Holistic.Highlights-24.jpg",
+        "localPath": "/cms/projects/holistic-sailing-ibiza/gallery-01_Holistic.Highlights-24.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 1,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/66638395f4a7ac951a408321_Holistic.Highlights-31.jpg",
+        "width": 5272,
+        "webflowAssetId": "66638395f4a7ac951a408321",
+        "originalFilename": "Holistic.Highlights-31.jpg",
+        "localPath": "/cms/projects/holistic-sailing-ibiza/gallery-02_Holistic.Highlights-31.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 2,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/666383a3379449021a34ada0_Holistic.Sailing-143.jpg",
+        "width": 6720,
+        "webflowAssetId": "666383a3379449021a34ada0",
+        "originalFilename": "Holistic.Sailing-143.jpg",
+        "localPath": "/cms/projects/holistic-sailing-ibiza/gallery-03_Holistic.Sailing-143.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 3,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/666383b23d6998b13b0ad5fd_Holistic.Highlights-09.jpg",
+        "width": 3729,
+        "webflowAssetId": "666383b23d6998b13b0ad5fd",
+        "originalFilename": "Holistic.Highlights-09.jpg",
+        "localPath": "/cms/projects/holistic-sailing-ibiza/gallery-04_Holistic.Highlights-09.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 4,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6663838871dec0acba21fd9d_Holistic.Highlights-23.jpg",
+        "width": 6720,
+        "webflowAssetId": "6663838871dec0acba21fd9d",
+        "originalFilename": "Holistic.Highlights-23.jpg",
+        "localPath": "/cms/projects/holistic-sailing-ibiza/gallery-05_Holistic.Highlights-23.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 5,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/666383cac67f553fe09f5984_Holistic.Highlights-51.jpg",
+        "width": 4096,
+        "webflowAssetId": "666383cac67f553fe09f5984",
+        "originalFilename": "Holistic.Highlights-51.jpg",
+        "localPath": "/cms/projects/holistic-sailing-ibiza/gallery-06_Holistic.Highlights-51.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 6,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/666383dafe5eb10ae61edfe3_Holistic.Highlights-52.jpg",
+        "width": 4480,
+        "webflowAssetId": "666383dafe5eb10ae61edfe3",
+        "originalFilename": "Holistic.Highlights-52.jpg",
+        "localPath": "/cms/projects/holistic-sailing-ibiza/gallery-07_Holistic.Highlights-52.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 7,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/666383dde7cab644c29c0687_Holistic.Highlights-04.jpg",
+        "width": 4993,
+        "webflowAssetId": "666383dde7cab644c29c0687",
+        "originalFilename": "Holistic.Highlights-04.jpg",
+        "localPath": "/cms/projects/holistic-sailing-ibiza/gallery-08_Holistic.Highlights-04.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 8,
+        "side": "right"
+      }
+    ],
+    "thumbnail": {
+      "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6663838871dec0acba21fd9d_Holistic.Highlights-23.jpg",
+      "width": 6720,
+      "localPath": "/cms/projects/holistic-sailing-ibiza/gallery-05_Holistic.Highlights-23.jpg",
+      "localSource": "downloaded",
+      "alt": "",
+      "sameAsGallerySlot": 5
+    },
+    "homeOrder": 5,
+    "homeCardCta": "case study",
+    "nextProject": {
+      "slug": "north-mystic-livestream",
+      "displayedName": "North&Mystic Livestream",
+      "displayedSubtitle": "Online Sales meeting"
+    }
+  },
+  {
+    "slug": "cafe-misterio",
+    "url": "/projects/cafe-misterio",
+    "webflowCollectionId": "607db901ef157b37d2e8d2fd",
+    "seo": {
+      "title": "Oliflows |  Café Misterio | Director & Producer, Editor",
+      "metaDescription": "Short Documentary about the 30th Anniversary from Café Misterio, an iconic Restaurant in Montevideo, Uruguay.",
+      "note": "title template = 'Oliflows | {name} | {role}', description = {about}"
+    },
+    "name": "Café Misterio",
+    "where": "Uruguay",
+    "about": "Short Documentary about the 30th Anniversary from Café Misterio, an iconic Restaurant in Montevideo, Uruguay.",
+    "role": "Director & Producer, Editor",
+    "heroVideo": {
+      "url": "https://www.dropbox.com/scl/fi/7pgg54f120jqtx09qwvbd/CafeMisterio-30-a-os-Docu-Trailer.mov?rlkey=0qscty023k3rjg09zw4fty48x&st=ykfzh2i6&raw=1",
+      "filename": "CafeMisterio-30-a-os-Docu-Trailer.mov",
+      "host": "www.dropbox.com",
+      "format": "mov",
+      "localPath": null,
+      "note": "Dropbox raw link inside a custom-code embed; not a Webflow CDN asset, not downloaded"
+    },
+    "mainVideo": {
+      "url": "https://www.youtube.com/watch?v=RTljq7xa_SI",
+      "originalUrl": "https://www.youtube.com/watch?v=RTljq7xa_SI",
+      "provider": "youtube",
+      "videoId": "RTljq7xa_SI",
+      "width": 854,
+      "height": 480,
+      "thumbnailUrl": "https://i.ytimg.com/vi/RTljq7xa_SI/hqdefault.jpg",
+      "type": "video",
+      "group": null,
+      "note": "lightbox thumbnail is on the video provider CDN; not downloaded"
+    },
+    "gallery": [
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/65fb11b35591dd834da3ace1_CafeMisterioX30-076.jpg",
+        "width": 2048,
+        "webflowAssetId": "65fb11b35591dd834da3ace1",
+        "originalFilename": "CafeMisterioX30-076.jpg",
+        "localPath": "/cms/projects/cafe-misterio/gallery-01_CafeMisterioX30-076.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 1,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/65fb11b8bc0762c8e65433a5_CafeMisterioX30-116-2.jpg",
+        "width": 2048,
+        "webflowAssetId": "65fb11b8bc0762c8e65433a5",
+        "originalFilename": "CafeMisterioX30-116-2.jpg",
+        "localPath": "/cms/projects/cafe-misterio/gallery-02_CafeMisterioX30-116-2.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 2,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/65fb11caec7db28a9837b370_PORTADA%201.%20jpg.jpg",
+        "width": 1920,
+        "webflowAssetId": "65fb11caec7db28a9837b370",
+        "originalFilename": "PORTADA 1. jpg.jpg",
+        "localPath": "/cms/projects/cafe-misterio/gallery-03_PORTADA-1.-jpg.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 3,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/653af2f13c58a11b0385e8b7_cafe%20web%20oli-16.jpg",
+        "width": 2048,
+        "webflowAssetId": "653af2f13c58a11b0385e8b7",
+        "originalFilename": "cafe web oli-16.jpg",
+        "localPath": "/cms/projects/cafe-misterio/gallery-04_cafe-web-oli-16.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 4,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/653af2f3e901aaacbea489f6_cafe%20web%20oli-15.jpg",
+        "width": 2048,
+        "webflowAssetId": "653af2f3e901aaacbea489f6",
+        "originalFilename": "cafe web oli-15.jpg",
+        "localPath": "/cms/projects/cafe-misterio/gallery-05_cafe-web-oli-15.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 5,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/653af2f91aed99f7fb262474_cafe%20web%20oli-14.jpg",
+        "width": 1366,
+        "webflowAssetId": "653af2f91aed99f7fb262474",
+        "originalFilename": "cafe web oli-14.jpg",
+        "localPath": "/cms/projects/cafe-misterio/gallery-06_cafe-web-oli-14.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 6,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/653af2fe1aed99f7fb262766_cafe%20web%20oli-13.jpg",
+        "width": 1366,
+        "webflowAssetId": "653af2fe1aed99f7fb262766",
+        "originalFilename": "cafe web oli-13.jpg",
+        "localPath": "/cms/projects/cafe-misterio/gallery-07_cafe-web-oli-13.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 7,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/653af304b8d120f680d0979b_cafe%20web%20oli-20.jpg",
+        "width": 2048,
+        "webflowAssetId": "653af304b8d120f680d0979b",
+        "originalFilename": "cafe web oli-20.jpg",
+        "localPath": "/cms/projects/cafe-misterio/gallery-08_cafe-web-oli-20.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 8,
+        "side": "right"
+      }
+    ],
+    "thumbnail": {
+      "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/65fb11b0a3f7acd6ec38a91f_CafeMisterioX30-050.jpg",
+      "width": 2048,
+      "webflowAssetId": "65fb11b0a3f7acd6ec38a91f",
+      "originalFilename": "CafeMisterioX30-050.jpg",
+      "localPath": "/cms/projects/cafe-misterio/thumbnail_CafeMisterioX30-050.jpg",
+      "localSource": "downloaded",
+      "alt": ""
+    },
+    "homeOrder": 6,
+    "homeCardCta": "case study",
+    "nextProject": {
+      "slug": "electricamericas",
+      "displayedName": "ElectricAmericas",
+      "displayedSubtitle": "Docu-Series / Eco-Adventure-Challenge www.ElectricAmericas.org"
+    }
+  },
+  {
+    "slug": "north-windsurfing",
+    "url": "/projects/north-windsurfing",
+    "webflowCollectionId": "607db901ef157b37d2e8d2fd",
+    "seo": {
+      "title": "Oliflows |  North Windsurfing | Cinematographer",
+      "metaDescription": "Commercial Content for 3Di launch",
+      "note": "title template = 'Oliflows | {name} | {role}', description = {about}"
+    },
+    "name": "North Windsurfing",
+    "where": "South Africa",
+    "about": "Commercial Content for 3Di launch",
+    "role": "Cinematographer",
+    "heroVideo": {
+      "url": "https://www.dropbox.com/scl/fi/54h4w16cmptrbe735nc29/windsurf-wrb.mp4?rlkey=vsgyaz7gc6fql40paycwwa7xj&st=hcz9kj4o&raw=1",
+      "filename": "windsurf-wrb.mp4",
+      "host": "www.dropbox.com",
+      "format": "mp4",
+      "localPath": null,
+      "note": "Dropbox raw link inside a custom-code embed; not a Webflow CDN asset, not downloaded"
+    },
+    "mainVideo": {
+      "url": "https://vimeo.com/901628523?share=copy",
+      "originalUrl": "https://vimeo.com/901628523?share=copy",
+      "provider": "vimeo",
+      "videoId": "901628523",
+      "width": 1920,
+      "height": 1080,
+      "thumbnailUrl": "https://i.vimeocdn.com/video/1780622392-175de223ce6ea90ff01ea9b72c8449b3823ae0352c8361f9dc8a42e8fad76642-d_1280",
+      "type": "video",
+      "group": null,
+      "note": "lightbox thumbnail is on the video provider CDN; not downloaded"
+    },
+    "gallery": [
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/666388bd6a3ebe7108307656_wind-01.jpg",
+        "width": 3842,
+        "webflowAssetId": "666388bd6a3ebe7108307656",
+        "originalFilename": "wind-01.jpg",
+        "localPath": "/cms/projects/north-windsurfing/gallery-01_wind-01.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 1,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/666388c0632d9c721040655a_wind-02.jpg",
+        "width": 3496,
+        "webflowAssetId": "666388c0632d9c721040655a",
+        "originalFilename": "wind-02.jpg",
+        "localPath": "/cms/projects/north-windsurfing/gallery-02_wind-02.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 2,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/666388ba6a3ebe7108307298_wind-03.jpg",
+        "width": 3738,
+        "webflowAssetId": "666388ba6a3ebe7108307298",
+        "originalFilename": "wind-03.jpg",
+        "localPath": "/cms/projects/north-windsurfing/gallery-03_wind-03.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 3,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/666388c67de231c5cf2aad57_wind-04.jpg",
+        "width": 3830,
+        "webflowAssetId": "666388c67de231c5cf2aad57",
+        "originalFilename": "wind-04.jpg",
+        "localPath": "/cms/projects/north-windsurfing/gallery-04_wind-04.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 4,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/666388c96a3ebe7108308379_wind-05.jpg",
+        "width": 3832,
+        "webflowAssetId": "666388c96a3ebe7108308379",
+        "originalFilename": "wind-05.jpg",
+        "localPath": "/cms/projects/north-windsurfing/gallery-05_wind-05.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 5,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/666388cca5d9e0fa5522dceb_wind-06.jpg",
+        "width": 3816,
+        "webflowAssetId": "666388cca5d9e0fa5522dceb",
+        "originalFilename": "wind-06.jpg",
+        "localPath": "/cms/projects/north-windsurfing/gallery-06_wind-06.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 6,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/666388cfdf56277e82f8e81a_wind-07.jpg",
+        "width": 3800,
+        "webflowAssetId": "666388cfdf56277e82f8e81a",
+        "originalFilename": "wind-07.jpg",
+        "localPath": "/cms/projects/north-windsurfing/gallery-07_wind-07.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 7,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/666388d89b12e96132ff7368_wind-08.jpg",
+        "width": 3824,
+        "webflowAssetId": "666388d89b12e96132ff7368",
+        "originalFilename": "wind-08.jpg",
+        "localPath": "/cms/projects/north-windsurfing/gallery-08_wind-08.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 8,
+        "side": "right"
+      }
+    ],
+    "thumbnail": {
+      "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/666388d89b12e96132ff7368_wind-08.jpg",
+      "width": 3824,
+      "localPath": "/cms/projects/north-windsurfing/gallery-08_wind-08.jpg",
+      "localSource": "downloaded",
+      "alt": "",
+      "sameAsGallerySlot": 8
+    },
+    "homeOrder": 7,
+    "homeCardCta": "case study",
+    "nextProject": {
+      "slug": "nacra17-record",
+      "displayedName": "Nacra17 Record",
+      "displayedSubtitle": "Promotional Content"
+    }
+  },
+  {
+    "slug": "nacra17-record",
+    "url": "/projects/nacra17-record",
+    "webflowCollectionId": "607db901ef157b37d2e8d2fd",
+    "seo": {
+      "title": "Oliflows |  Nacra17 Record | Cinematographer, Photographer, Editor",
+      "metaDescription": "Promotional Content",
+      "note": "title template = 'Oliflows | {name} | {role}', description = {about}"
+    },
+    "name": "Nacra17 Record",
+    "where": "Punta del este & Montevideo, Uruguay",
+    "about": "Promotional Content",
+    "_rawWhitespace": {
+      "about": "Promotional Content "
+    },
+    "role": "Cinematographer, Photographer, Editor",
+    "heroVideo": {
+      "url": "https://www.dropbox.com/scl/fi/3fd9iv7hlla96mzzt0zqg/Nacra17.mp4?rlkey=2zz01o2rsmflwvc30vo7yiq5r&st=7joe106n&raw=1",
+      "filename": "Nacra17.mp4",
+      "host": "www.dropbox.com",
+      "format": "mp4",
+      "localPath": null,
+      "note": "Dropbox raw link inside a custom-code embed; not a Webflow CDN asset, not downloaded",
+      "possibleExportMatch": "/videos/Nacra17.mp4"
+    },
+    "mainVideo": {
+      "url": "https://youtu.be/-MYCvLdejAo",
+      "originalUrl": "https://youtu.be/-MYCvLdejAo",
+      "provider": "youtube",
+      "videoId": "-MYCvLdejAo",
+      "width": 854,
+      "height": 480,
+      "thumbnailUrl": "http://i.ytimg.com/vi/-MYCvLdejAo/hqdefault.jpg",
+      "type": "video",
+      "group": null,
+      "note": "lightbox thumbnail is on the video provider CDN; not downloaded"
+    },
+    "gallery": [
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/608569f1d656c8a219deb668_nacra-1.jpg",
+        "width": 2048,
+        "webflowAssetId": "608569f1d656c8a219deb668",
+        "originalFilename": "nacra-1.jpg",
+        "localPath": "/cms/projects/nacra17-record/gallery-01_nacra-1.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 1,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/60856a01e3a2bf40a3a413ef_nacra-2.jpg",
+        "width": 1365,
+        "webflowAssetId": "60856a01e3a2bf40a3a413ef",
+        "originalFilename": "nacra-2.jpg",
+        "localPath": "/cms/projects/nacra17-record/gallery-02_nacra-2.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 2,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/60856a0401634fa27a9d82ae_nacra-3.jpg",
+        "width": 1365,
+        "webflowAssetId": "60856a0401634fa27a9d82ae",
+        "originalFilename": "nacra-3.jpg",
+        "localPath": "/cms/projects/nacra17-record/gallery-03_nacra-3.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 3,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/60856a0771f01d33d3ef5022_nacra-4.jpg",
+        "width": 2048,
+        "webflowAssetId": "60856a0771f01d33d3ef5022",
+        "originalFilename": "nacra-4.jpg",
+        "localPath": "/cms/projects/nacra17-record/gallery-04_nacra-4.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 4,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/60856a0b948bd60b7f0442f6_nacra-5.jpg",
+        "width": 2048,
+        "webflowAssetId": "60856a0b948bd60b7f0442f6",
+        "originalFilename": "nacra-5.jpg",
+        "localPath": "/cms/projects/nacra17-record/gallery-05_nacra-5.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 5,
+        "side": "left"
+      }
+    ],
+    "thumbnail": {
+      "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/608569f1d656c8a219deb668_nacra-1.jpg",
+      "width": 2048,
+      "localPath": "/cms/projects/nacra17-record/gallery-01_nacra-1.jpg",
+      "localSource": "downloaded",
+      "alt": "",
+      "sameAsGallerySlot": 1
+    },
+    "homeOrder": 8,
+    "homeCardCta": "case study",
+    "nextProject": {
+      "slug": "north-mystic-livestream",
+      "displayedName": "North&Mystic Livestream",
+      "displayedSubtitle": "Online Sales meeting"
+    }
+  },
+  {
+    "slug": "sofi-tukker-musicvideo",
+    "url": "/projects/sofi-tukker-musicvideo",
+    "webflowCollectionId": "607db901ef157b37d2e8d2fd",
+    "seo": {
+      "title": "Oliflows |  Sofi Tukker MusicVideo | Oliflows: Camera Op. & P.A / Cameron Uranick: Director / Danny Roy: Camera Op / Fotos by Vanessa Vlandis",
+      "metaDescription": "Music Video - Sun Came Up by Sofi Tukker",
+      "note": "title template = 'Oliflows | {name} | {role}', description = {about}"
+    },
+    "name": "Sofi Tukker MusicVideo",
+    "where": "Miami, Florida, USA",
+    "about": "Music Video - Sun Came Up by Sofi Tukker",
+    "role": "Oliflows: Camera Op. & P.A / Cameron Uranick: Director / Danny Roy: Camera Op / Fotos by Vanessa Vlandis",
+    "heroVideo": {
+      "url": "https://www.dropbox.com/scl/fi/09oioclp70g2qia490ndf/Sofi-tukker.mp4?rlkey=hrv5z4l0sd2onxx62oylljexl&st=35etzcp5&raw=1",
+      "filename": "Sofi-tukker.mp4",
+      "host": "www.dropbox.com",
+      "format": "mp4",
+      "localPath": null,
+      "note": "Dropbox raw link inside a custom-code embed; not a Webflow CDN asset, not downloaded"
+    },
+    "mainVideo": {
+      "url": "https://youtu.be/N9RrlA69WvU",
+      "originalUrl": "https://youtu.be/N9RrlA69WvU",
+      "provider": "youtube",
+      "videoId": "N9RrlA69WvU",
+      "width": 854,
+      "height": 480,
+      "thumbnailUrl": "https://i.ytimg.com/vi/N9RrlA69WvU/hqdefault.jpg",
+      "type": "video",
+      "group": null,
+      "note": "lightbox thumbnail is on the video provider CDN; not downloaded"
+    },
+    "gallery": [
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6206db5e7c495384c163e3a0_sofi%20tukker-7.jpg",
+        "width": 1314,
+        "webflowAssetId": "6206db5e7c495384c163e3a0",
+        "originalFilename": "sofi tukker-7.jpg",
+        "localPath": "/cms/projects/sofi-tukker-musicvideo/gallery-01_sofi-tukker-7.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 1,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6206db6664bb92d06185032e_sofi%20tukker-5.jpg",
+        "width": 1200,
+        "webflowAssetId": "6206db6664bb92d06185032e",
+        "originalFilename": "sofi tukker-5.jpg",
+        "localPath": "/cms/projects/sofi-tukker-musicvideo/gallery-02_sofi-tukker-5.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 2,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6206db81ebf1accd3ca982aa_sofi%20tukker-2.jpg",
+        "width": 2268,
+        "webflowAssetId": "6206db81ebf1accd3ca982aa",
+        "originalFilename": "sofi tukker-2.jpg",
+        "localPath": "/cms/projects/sofi-tukker-musicvideo/gallery-03_sofi-tukker-2.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 3,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6206db7a7274ee80aa144b7a_sofi%20tukker-3.jpg",
+        "width": 2268,
+        "webflowAssetId": "6206db7a7274ee80aa144b7a",
+        "originalFilename": "sofi tukker-3.jpg",
+        "localPath": "/cms/projects/sofi-tukker-musicvideo/gallery-04_sofi-tukker-3.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 4,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6206de007274eec64815f7cf_sofi%20tukker-4.jpg",
+        "width": 3986,
+        "webflowAssetId": "6206de007274eec64815f7cf",
+        "originalFilename": "sofi tukker-4.jpg",
+        "localPath": "/cms/projects/sofi-tukker-musicvideo/gallery-05_sofi-tukker-4.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 5,
+        "side": "left"
+      }
+    ],
+    "thumbnail": {
+      "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6206db577c49532c3363df31_sofi%20tukker-8.jpg",
+      "width": 1590,
+      "webflowAssetId": "6206db577c49532c3363df31",
+      "originalFilename": "sofi tukker-8.jpg",
+      "localPath": "/cms/projects/sofi-tukker-musicvideo/thumbnail_sofi-tukker-8.jpg",
+      "localSource": "downloaded",
+      "alt": ""
+    },
+    "homeOrder": 9,
+    "homeCardCta": "case study",
+    "nextProject": {
+      "slug": "maravilla-box-worldchamp",
+      "displayedName": "\"Maravilla\" Box WorldChamp",
+      "displayedSubtitle": "Documentary"
+    }
+  },
+  {
+    "slug": "north-mystic-livestream",
+    "url": "/projects/north-mystic-livestream",
+    "webflowCollectionId": "607db901ef157b37d2e8d2fd",
+    "seo": {
+      "title": "Oliflows |  North&Mystic Livestream | Director & Producer",
+      "metaDescription": "Online Sales meeting",
+      "note": "title template = 'Oliflows | {name} | {role}', description = {about}"
+    },
+    "name": "North&Mystic Livestream",
+    "where": "Katwijk, Netherlands & Auckland, New Zealand",
+    "about": "Online Sales meeting",
+    "role": "Director & Producer",
+    "_rawWhitespace": {
+      "role": "Director & Producer "
+    },
+    "heroVideo": {
+      "url": "https://www.dropbox.com/scl/fi/vq6eigpoketoa0vky2ubn/LiveStream-Short.mp4?rlkey=vsdqnvwmr3cnlber61cnbtvkf&st=26kq0onm&raw=1",
+      "filename": "LiveStream-Short.mp4",
+      "host": "www.dropbox.com",
+      "format": "mp4",
+      "localPath": null,
+      "note": "Dropbox raw link inside a custom-code embed; not a Webflow CDN asset, not downloaded",
+      "possibleExportMatch": "/videos/LiveStream-Short.mp4"
+    },
+    "mainVideo": {
+      "url": "https://vimeo.com/905607069?share=copy&fl=sv&fe=ci",
+      "originalUrl": "https://vimeo.com/905607069?share=copy&fl=sv&fe=ci",
+      "provider": "vimeo",
+      "videoId": "905607069",
+      "width": 1920,
+      "height": 1080,
+      "thumbnailUrl": "https://i.vimeocdn.com/video/1786978285-b9d8cee293f91c0cdb1923b16a3bc77565877e59694e97d38b579412b8347fbc-d_1280?region=us",
+      "type": "video",
+      "group": null,
+      "note": "lightbox thumbnail is on the video provider CDN; not downloaded"
+    },
+    "gallery": [
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/609438594738173a82a53028_Livestream1.jpg",
+        "width": 3360,
+        "webflowAssetId": "609438594738173a82a53028",
+        "originalFilename": "Livestream1.jpg",
+        "localPath": "/cms/projects/north-mystic-livestream/gallery-01_Livestream1.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 1,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6094385ece259310a2ce38dc_Livestream2.jpg",
+        "width": 3360,
+        "webflowAssetId": "6094385ece259310a2ce38dc",
+        "originalFilename": "Livestream2.jpg",
+        "localPath": "/cms/projects/north-mystic-livestream/gallery-02_Livestream2.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 2,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/60943871487b1381123a679e_Livestream3.jpg",
+        "width": 3360,
+        "webflowAssetId": "60943871487b1381123a679e",
+        "originalFilename": "Livestream3.jpg",
+        "localPath": "/cms/projects/north-mystic-livestream/gallery-03_Livestream3.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 3,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/60943873856a81142885a4a2_Livestream4.jpg",
+        "width": 3360,
+        "webflowAssetId": "60943873856a81142885a4a2",
+        "originalFilename": "Livestream4.jpg",
+        "localPath": "/cms/projects/north-mystic-livestream/gallery-04_Livestream4.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 4,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/60943876c4346a84bc2870b9_Livestream5.jpg",
+        "width": 3360,
+        "webflowAssetId": "60943876c4346a84bc2870b9",
+        "originalFilename": "Livestream5.jpg",
+        "localPath": "/cms/projects/north-mystic-livestream/gallery-05_Livestream5.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 5,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6094387a9880176779aca309_Livestream6.jpg",
+        "width": 3360,
+        "webflowAssetId": "6094387a9880176779aca309",
+        "originalFilename": "Livestream6.jpg",
+        "localPath": "/cms/projects/north-mystic-livestream/gallery-06_Livestream6.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 6,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6094387db02410b661745f2f_Livestream7.jpg",
+        "width": 3360,
+        "webflowAssetId": "6094387db02410b661745f2f",
+        "originalFilename": "Livestream7.jpg",
+        "localPath": "/cms/projects/north-mystic-livestream/gallery-07_Livestream7.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 7,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/60943880dd3b275616f1683f_Livestream8.jpg",
+        "width": 3360,
+        "webflowAssetId": "60943880dd3b275616f1683f",
+        "originalFilename": "Livestream8.jpg",
+        "localPath": "/cms/projects/north-mystic-livestream/gallery-08_Livestream8.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 8,
+        "side": "right"
+      }
+    ],
+    "thumbnail": {
+      "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/609438594738173a82a53028_Livestream1.jpg",
+      "width": 3360,
+      "localPath": "/cms/projects/north-mystic-livestream/gallery-01_Livestream1.jpg",
+      "localSource": "downloaded",
+      "alt": "",
+      "sameAsGallerySlot": 1
+    },
+    "homeOrder": 10,
+    "homeCardCta": "case study",
+    "nextProject": {
+      "slug": "american-business-forum",
+      "displayedName": "American Business Forum",
+      "displayedSubtitle": "Event Media"
+    }
+  },
+  {
+    "slug": "redbull-king-of-the-air",
+    "url": "/projects/redbull-king-of-the-air",
+    "webflowCollectionId": "607db901ef157b37d2e8d2fd",
+    "seo": {
+      "title": "Oliflows |  RedBull King of the Air  | Filmmaker",
+      "metaDescription": "Event Media Production",
+      "note": "title template = 'Oliflows | {name} | {role}', description = {about}"
+    },
+    "name": "RedBull King of the Air",
+    "nameRaw": "RedBull King of the Air ",
+    "where": "Cape Town, South Africa",
+    "about": "Event Media Production",
+    "_rawWhitespace": {
+      "about": "Event Media Production "
+    },
+    "role": "Filmmaker",
+    "heroVideo": {
+      "url": "https://www.dropbox.com/scl/fi/kiaf1l6u811l9gk2sgn5q/King-of-the-Air.mp4?rlkey=4ctlzx15ynox1kst6jaqdymum&st=c94k1h3o&raw=1",
+      "filename": "King-of-the-Air.mp4",
+      "host": "www.dropbox.com",
+      "format": "mp4",
+      "localPath": null,
+      "note": "Dropbox raw link inside a custom-code embed; not a Webflow CDN asset, not downloaded"
+    },
+    "mainVideo": {
+      "url": "https://youtu.be/a7EgsXmgrc0",
+      "originalUrl": "https://youtu.be/a7EgsXmgrc0",
+      "provider": "youtube",
+      "videoId": "a7EgsXmgrc0",
+      "width": 854,
+      "height": 480,
+      "thumbnailUrl": "https://i.ytimg.com/vi/a7EgsXmgrc0/hqdefault.jpg",
+      "type": "video",
+      "group": null,
+      "note": "lightbox thumbnail is on the video provider CDN; not downloaded"
+    },
+    "gallery": [
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/61f2a90964d7c34fdcd41df1_Porsche%26KOTA-07.jpg",
+        "width": 5040,
+        "webflowAssetId": "61f2a90964d7c34fdcd41df1",
+        "originalFilename": "Porsche&KOTA-07.jpg",
+        "localPath": "/cms/projects/redbull-king-of-the-air/gallery-01_Porsche-KOTA-07.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 1,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/61f2a92a61db01d27ad9a226_Porsche%26KOTA-43.jpg",
+        "width": 3360,
+        "webflowAssetId": "61f2a92a61db01d27ad9a226",
+        "originalFilename": "Porsche&KOTA-43.jpg",
+        "localPath": "/cms/projects/redbull-king-of-the-air/gallery-02_Porsche-KOTA-43.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 2,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/61f2a941e204b3a1aa0cd46f_Porsche%26KOTA-50.jpg",
+        "width": 5040,
+        "webflowAssetId": "61f2a941e204b3a1aa0cd46f",
+        "originalFilename": "Porsche&KOTA-50.jpg",
+        "localPath": "/cms/projects/redbull-king-of-the-air/gallery-03_Porsche-KOTA-50.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 3,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/61f2a9dab63d4829d0a69d70_877A9509.JPG",
+        "width": 1225,
+        "webflowAssetId": "61f2a9dab63d4829d0a69d70",
+        "originalFilename": "877A9509.JPG",
+        "localPath": "/cms/projects/redbull-king-of-the-air/gallery-04_877A9509.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 4,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/61f2a9dde204b3629f0d351f_877A9541%203.JPG",
+        "width": 1183,
+        "webflowAssetId": "61f2a9dde204b3629f0d351f",
+        "originalFilename": "877A9541 3.JPG",
+        "localPath": "/cms/projects/redbull-king-of-the-air/gallery-05_877A9541-3.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 5,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/61f2aa3a3209d5eecacd257b_IMG_4944.jpg",
+        "width": 3024,
+        "webflowAssetId": "61f2aa3a3209d5eecacd257b",
+        "originalFilename": "IMG_4944.jpg",
+        "localPath": "/cms/projects/redbull-king-of-the-air/gallery-06_IMG_4944.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 6,
+        "side": "right"
+      }
+    ],
+    "thumbnail": {
+      "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/61f98993164e43fee18420a2_Kopta%20web.jpg",
+      "width": 1920,
+      "webflowAssetId": "61f98993164e43fee18420a2",
+      "originalFilename": "Kopta web.jpg",
+      "localPath": "/cms/projects/redbull-king-of-the-air/thumbnail_Kopta-web.jpg",
+      "localSource": "downloaded",
+      "alt": ""
+    },
+    "homeOrder": 11,
+    "homeCardCta": "case study",
+    "nextProject": {
+      "slug": "electricamericas",
+      "displayedName": "ElectricAmericas",
+      "displayedSubtitle": "Docu-Series / Eco-Adventure-Challenge www.ElectricAmericas.org"
+    }
+  },
+  {
+    "slug": "redbull-athlete-performance-center",
+    "url": "/projects/redbull-athlete-performance-center",
+    "webflowCollectionId": "607db901ef157b37d2e8d2fd",
+    "seo": {
+      "title": "Oliflows |  RedBull Athlete Performance Center | Cinematographer, Photographer, Editor",
+      "metaDescription": "Bruna Kajiya Media",
+      "note": "title template = 'Oliflows | {name} | {role}', description = {about}"
+    },
+    "name": "RedBull Athlete Performance Center",
+    "where": "Salzburg, Austria",
+    "about": "Bruna Kajiya Media",
+    "role": "Cinematographer, Photographer, Editor",
+    "heroVideo": {
+      "url": "https://www.dropbox.com/scl/fi/ynn2myr47f8uyfkgryc4q/Redbull-Loop.mp4?rlkey=zjnag7gi2w9fq2pwow1ghb7yu&st=1njvg225&raw=1",
+      "filename": "Redbull-Loop.mp4",
+      "host": "www.dropbox.com",
+      "format": "mp4",
+      "localPath": null,
+      "note": "Dropbox raw link inside a custom-code embed; not a Webflow CDN asset, not downloaded"
+    },
+    "mainVideo": {
+      "url": "https://www.youtube.com/watch?v=lN4QbbZ2xfA",
+      "originalUrl": "https://www.youtube.com/watch?v=lN4QbbZ2xfA",
+      "provider": "youtube",
+      "videoId": "lN4QbbZ2xfA",
+      "width": 854,
+      "height": 480,
+      "thumbnailUrl": "https://i.ytimg.com/vi/lN4QbbZ2xfA/hqdefault.jpg",
+      "type": "video",
+      "group": null,
+      "note": "lightbox thumbnail is on the video provider CDN; not downloaded"
+    },
+    "gallery": [
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6094394a2ec05b04ea1ab369_Redbull5.jpg",
+        "width": 1365,
+        "webflowAssetId": "6094394a2ec05b04ea1ab369",
+        "originalFilename": "Redbull5.jpg",
+        "localPath": "/cms/projects/redbull-athlete-performance-center/gallery-01_Redbull5.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 1,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6094394c7715ac916b4578c8_Redbull6.jpg",
+        "width": 1365,
+        "webflowAssetId": "6094394c7715ac916b4578c8",
+        "originalFilename": "Redbull6.jpg",
+        "localPath": "/cms/projects/redbull-athlete-performance-center/gallery-02_Redbull6.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 2,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6094393cb539357b39302b4d_Redbull7.jpg",
+        "width": 2048,
+        "webflowAssetId": "6094393cb539357b39302b4d",
+        "originalFilename": "Redbull7.jpg",
+        "localPath": "/cms/projects/redbull-athlete-performance-center/gallery-03_Redbull7.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 3,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/609439522ffccd4e03bc9f68_Redbull8.jpg",
+        "width": 1365,
+        "webflowAssetId": "609439522ffccd4e03bc9f68",
+        "originalFilename": "Redbull8.jpg",
+        "localPath": "/cms/projects/redbull-athlete-performance-center/gallery-04_Redbull8.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 4,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/60943955c4346ab1b1287405_Redbull9.jpg",
+        "width": 1365,
+        "webflowAssetId": "60943955c4346ab1b1287405",
+        "originalFilename": "Redbull9.jpg",
+        "localPath": "/cms/projects/redbull-athlete-performance-center/gallery-05_Redbull9.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 5,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/60943958b539350519302ce6_Redbull10.jpg",
+        "width": 1365,
+        "webflowAssetId": "60943958b539350519302ce6",
+        "originalFilename": "Redbull10.jpg",
+        "localPath": "/cms/projects/redbull-athlete-performance-center/gallery-06_Redbull10.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 6,
+        "side": "right"
+      }
+    ],
+    "thumbnail": {
+      "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6094393cb539357b39302b4d_Redbull7.jpg",
+      "width": 2048,
+      "localPath": "/cms/projects/redbull-athlete-performance-center/gallery-03_Redbull7.jpg",
+      "localSource": "downloaded",
+      "alt": "",
+      "sameAsGallerySlot": 3
+    },
+    "homeOrder": 12,
+    "homeCardCta": "case study",
+    "nextProject": {
+      "slug": "united-nations",
+      "displayedName": "United Nations",
+      "displayedSubtitle": "Video Report GEO for Youth, UN environment"
+    }
+  },
+  {
+    "slug": "united-nations",
+    "url": "/projects/united-nations",
+    "webflowCollectionId": "607db901ef157b37d2e8d2fd",
+    "seo": {
+      "title": "Oliflows |  United Nations | Filmmaker and Photographer",
+      "metaDescription": "Video Report GEO for Youth, UN environment",
+      "note": "title template = 'Oliflows | {name} | {role}', description = {about}"
+    },
+    "name": "United Nations",
+    "where": "Vienna, Austria",
+    "about": "Video Report GEO for Youth, UN environment",
+    "role": "Filmmaker and Photographer",
+    "heroVideo": {
+      "url": "https://www.dropbox.com/scl/fi/4ieb4xzqznoc7lqe1lftj/Onu.mp4?rlkey=zwe5w2z984kt4inrehyt36voz&st=anlyqrxr&raw=1",
+      "filename": "Onu.mp4",
+      "host": "www.dropbox.com",
+      "format": "mp4",
+      "localPath": null,
+      "note": "Dropbox raw link inside a custom-code embed; not a Webflow CDN asset, not downloaded",
+      "possibleExportMatch": "/videos/Onu.mp4"
+    },
+    "mainVideo": {
+      "url": "https://vimeo.com/337654893",
+      "originalUrl": "https://vimeo.com/337654893",
+      "provider": "vimeo",
+      "videoId": "337654893",
+      "width": 1920,
+      "height": 1080,
+      "thumbnailUrl": "https://i.vimeocdn.com/video/833160103_1280",
+      "type": "video",
+      "group": null,
+      "note": "lightbox thumbnail is on the video provider CDN; not downloaded"
+    },
+    "gallery": [
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/609e85a7ce2f6143af25d5d6_UN-3.jpg",
+        "width": 3000,
+        "webflowAssetId": "609e85a7ce2f6143af25d5d6",
+        "originalFilename": "UN-3.jpg",
+        "localPath": "/cms/projects/united-nations/gallery-01_UN-3.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 1,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/609e85acaec86ae50318f6bb_UN-4.jpg",
+        "width": 5218,
+        "webflowAssetId": "609e85acaec86ae50318f6bb",
+        "originalFilename": "UN-4.jpg",
+        "localPath": "/cms/projects/united-nations/gallery-02_UN-4.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 2,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/609e85aff261cf02a02075f6_UN-5.jpg",
+        "width": 3648,
+        "webflowAssetId": "609e85aff261cf02a02075f6",
+        "originalFilename": "UN-5.jpg",
+        "localPath": "/cms/projects/united-nations/gallery-03_UN-5.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 3,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/609e85b33a39581a9375199d_UN-6.jpg",
+        "width": 3740,
+        "webflowAssetId": "609e85b33a39581a9375199d",
+        "originalFilename": "UN-6.jpg",
+        "localPath": "/cms/projects/united-nations/gallery-04_UN-6.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 4,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/609e85b624267b531ba08caa_UN-7.jpg",
+        "width": 5116,
+        "webflowAssetId": "609e85b624267b531ba08caa",
+        "originalFilename": "UN-7.jpg",
+        "localPath": "/cms/projects/united-nations/gallery-05_UN-7.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 5,
+        "side": "left"
+      }
+    ],
+    "thumbnail": {
+      "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/609e85a33ccba5b59e588972_Un-1.jpg",
+      "width": 5472,
+      "webflowAssetId": "609e85a33ccba5b59e588972",
+      "originalFilename": "Un-1.jpg",
+      "localPath": "/cms/projects/united-nations/thumbnail_Un-1.jpg",
+      "localSource": "downloaded",
+      "alt": ""
+    },
+    "homeOrder": 13,
+    "homeCardCta": "case study",
+    "nextProject": {
+      "slug": "nacra17-record",
+      "displayedName": "Nacra17 Record",
+      "displayedSubtitle": "Promotional Content"
+    }
+  },
+  {
+    "slug": "jeep-at-chacras",
+    "url": "/projects/jeep-at-chacras",
+    "webflowCollectionId": "607db901ef157b37d2e8d2fd",
+    "seo": {
+      "title": "Oliflows |  Jeep at Chacras | Cinematographer, Photographer and Editor.",
+      "metaDescription": "Commercial Video&photo",
+      "note": "title template = 'Oliflows | {name} | {role}', description = {about}"
+    },
+    "name": "Jeep at Chacras",
+    "where": "Minas, Uruguay",
+    "about": "Commercial Video&photo",
+    "role": "Cinematographer, Photographer and Editor.",
+    "heroVideo": {
+      "url": "https://www.dropbox.com/scl/fi/a5audy1xhhuwedag2cl56/JEEP-video.mp4?rlkey=ca2z17hwgidr2cunwbf4phupr&st=zf4jmaeh&raw=1",
+      "filename": "JEEP-video.mp4",
+      "host": "www.dropbox.com",
+      "format": "mp4",
+      "localPath": null,
+      "note": "Dropbox raw link inside a custom-code embed; not a Webflow CDN asset, not downloaded"
+    },
+    "mainVideo": {
+      "url": "https://youtu.be/2_t_bFScFp0",
+      "originalUrl": "https://youtu.be/2_t_bFScFp0",
+      "provider": "youtube",
+      "videoId": "2_t_bFScFp0",
+      "width": 854,
+      "height": 480,
+      "thumbnailUrl": "http://i.ytimg.com/vi/2_t_bFScFp0/hqdefault.jpg",
+      "type": "video",
+      "group": null,
+      "note": "lightbox thumbnail is on the video provider CDN; not downloaded"
+    },
+    "gallery": [
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/608568cc9c0f326b88247ec9_Jeep-1.jpg",
+        "width": 2048,
+        "webflowAssetId": "608568cc9c0f326b88247ec9",
+        "originalFilename": "Jeep-1.jpg",
+        "localPath": "/cms/projects/jeep-at-chacras/gallery-01_Jeep-1.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 1,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/608568c07650bc029409c65a_Jeep-2.jpg",
+        "width": 1365,
+        "webflowAssetId": "608568c07650bc029409c65a",
+        "originalFilename": "Jeep-2.jpg",
+        "localPath": "/cms/projects/jeep-at-chacras/gallery-02_Jeep-2.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 2,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/608568d22f8b8e826209c5ee_Jeep-3.jpg",
+        "width": 2048,
+        "webflowAssetId": "608568d22f8b8e826209c5ee",
+        "originalFilename": "Jeep-3.jpg",
+        "localPath": "/cms/projects/jeep-at-chacras/gallery-03_Jeep-3.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 3,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/608568d6b321cab5b882682f_Jeep-4.jpg",
+        "width": 1365,
+        "webflowAssetId": "608568d6b321cab5b882682f",
+        "originalFilename": "Jeep-4.jpg",
+        "localPath": "/cms/projects/jeep-at-chacras/gallery-04_Jeep-4.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 4,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/608568da8a710f388afa2329_Jeep-5.jpg",
+        "width": 2048,
+        "webflowAssetId": "608568da8a710f388afa2329",
+        "originalFilename": "Jeep-5.jpg",
+        "localPath": "/cms/projects/jeep-at-chacras/gallery-05_Jeep-5.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 5,
+        "side": "left"
+      }
+    ],
+    "thumbnail": {
+      "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/608568cc9c0f326b88247ec9_Jeep-1.jpg",
+      "width": 2048,
+      "localPath": "/cms/projects/jeep-at-chacras/gallery-01_Jeep-1.jpg",
+      "localSource": "downloaded",
+      "alt": "",
+      "sameAsGallerySlot": 1
+    },
+    "homeOrder": 14,
+    "homeCardCta": "case study",
+    "nextProject": {
+      "slug": "maravilla-box-worldchamp",
+      "displayedName": "\"Maravilla\" Box WorldChamp",
+      "displayedSubtitle": "Documentary"
+    }
+  },
+  {
+    "slug": "casa-stefanov",
+    "url": "/projects/casa-stefanov",
+    "webflowCollectionId": "607db901ef157b37d2e8d2fd",
+    "seo": {
+      "title": "Oliflows |  Casa Stefanov | Director & Producer",
+      "metaDescription": "Developing Show",
+      "note": "title template = 'Oliflows | {name} | {role}', description = {about}"
+    },
+    "name": "Casa Stefanov",
+    "where": "Miami, Florida",
+    "about": "Developing Show",
+    "role": "Director & Producer",
+    "heroVideo": {
+      "url": "https://www.dropbox.com/scl/fi/r17sy9yyy0spb7luv5ybq/casa_stefanov_-_trailer_-short-_v1-1080p.mp4?rlkey=10wkyv5vll0re1wx8ktmlav1m&st=lhn1rbn6&raw=1",
+      "filename": "casa_stefanov_-_trailer_-short-_v1-1080p.mp4",
+      "host": "www.dropbox.com",
+      "format": "mp4",
+      "localPath": null,
+      "note": "Dropbox raw link inside a custom-code embed; not a Webflow CDN asset, not downloaded"
+    },
+    "mainVideo": {
+      "url": "https://vimeo.com/863781824?share=copy",
+      "originalUrl": "https://vimeo.com/863781824?share=copy",
+      "provider": "vimeo",
+      "videoId": "863781824",
+      "width": 1920,
+      "height": 1080,
+      "thumbnailUrl": "https://i.vimeocdn.com/video/1723089934-de50adaa09de2d67baf09e4c5835b57bc0aa3cbf070797e8df22ed3239009ef0-d_1280",
+      "type": "video",
+      "group": null,
+      "note": "lightbox thumbnail is on the video provider CDN; not downloaded"
+    },
+    "gallery": [
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6663928d020f239df0ba53e4_CASA%20ST-04.jpg",
+        "width": 3376,
+        "webflowAssetId": "6663928d020f239df0ba53e4",
+        "originalFilename": "CASA ST-04.jpg",
+        "localPath": "/cms/projects/casa-stefanov/gallery-01_CASA-ST-04.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 1,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6663929a98963fea4d77bb85_CASA%20ST-09.jpg",
+        "width": 4480,
+        "webflowAssetId": "6663929a98963fea4d77bb85",
+        "originalFilename": "CASA ST-09.jpg",
+        "localPath": "/cms/projects/casa-stefanov/gallery-02_CASA-ST-09.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 2,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6663929301299e41ebf98dab_CASA%20ST-03.jpg",
+        "width": 6000,
+        "webflowAssetId": "6663929301299e41ebf98dab",
+        "originalFilename": "CASA ST-03.jpg",
+        "localPath": "/cms/projects/casa-stefanov/gallery-03_CASA-ST-03.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 3,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/666392c6f2aa1e3bcef1765c_CASA%20ST-08.jpg",
+        "width": 6720,
+        "webflowAssetId": "666392c6f2aa1e3bcef1765c",
+        "originalFilename": "CASA ST-08.jpg",
+        "localPath": "/cms/projects/casa-stefanov/gallery-04_CASA-ST-08.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 4,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/666392a53041041f92e70dc9_CASA%20ST-10.jpg",
+        "width": 6666,
+        "webflowAssetId": "666392a53041041f92e70dc9",
+        "originalFilename": "CASA ST-10.jpg",
+        "localPath": "/cms/projects/casa-stefanov/gallery-05_CASA-ST-10.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 5,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/666392a259918ff89057d3b3_CASA%20ST-11.jpg",
+        "width": 6543,
+        "webflowAssetId": "666392a259918ff89057d3b3",
+        "originalFilename": "CASA ST-11.jpg",
+        "localPath": "/cms/projects/casa-stefanov/gallery-06_CASA-ST-11.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 6,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/666392dd98963fea4d77f2a9_CASA%20ST-01.jpg",
+        "width": 5272,
+        "webflowAssetId": "666392dd98963fea4d77f2a9",
+        "originalFilename": "CASA ST-01.jpg",
+        "localPath": "/cms/projects/casa-stefanov/gallery-07_CASA-ST-01.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 7,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/666392e5b4e1a04758a9f270_CASA%20ST-12.jpg",
+        "width": 6286,
+        "webflowAssetId": "666392e5b4e1a04758a9f270",
+        "originalFilename": "CASA ST-12.jpg",
+        "localPath": "/cms/projects/casa-stefanov/gallery-08_CASA-ST-12.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 8,
+        "side": "right"
+      }
+    ],
+    "thumbnail": {
+      "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/666392857fc63e1e046cea4e_CASA%20ST-07.jpg",
+      "width": 6720,
+      "webflowAssetId": "666392857fc63e1e046cea4e",
+      "originalFilename": "CASA ST-07.jpg",
+      "localPath": "/cms/projects/casa-stefanov/thumbnail_CASA-ST-07.jpg",
+      "localSource": "downloaded",
+      "alt": ""
+    },
+    "homeOrder": 15,
+    "homeCardCta": "case study",
+    "nextProject": {
+      "slug": "vitor-belfort-mma-fighter",
+      "displayedName": "Vitor Belfort MMA Fighter",
+      "displayedSubtitle": "Promotional content of his training sessions before an important fight."
+    }
+  },
+  {
+    "slug": "american-business-forum",
+    "url": "/projects/american-business-forum",
+    "webflowCollectionId": "607db901ef157b37d2e8d2fd",
+    "seo": {
+      "title": "Oliflows |  American Business Forum | Cinematographer, Photographer, Editor",
+      "metaDescription": "Event Media",
+      "note": "title template = 'Oliflows | {name} | {role}', description = {about}"
+    },
+    "name": "American Business Forum",
+    "where": "Punta del Este, Uruguay",
+    "about": "Event Media",
+    "_rawWhitespace": {
+      "about": "Event Media "
+    },
+    "role": "Cinematographer, Photographer, Editor",
+    "heroVideo": {
+      "url": "https://www.dropbox.com/scl/fi/dpnluxauync526kh0lvra/abf-short.mp4?rlkey=pdxay303kkjimg5dyblmh4lqb&st=wxqxms50&raw=1",
+      "filename": "abf-short.mp4",
+      "host": "www.dropbox.com",
+      "format": "mp4",
+      "localPath": null,
+      "note": "Dropbox raw link inside a custom-code embed; not a Webflow CDN asset, not downloaded",
+      "possibleExportMatch": "/videos/abf-short.mp4"
+    },
+    "mainVideo": {
+      "url": "https://www.youtube.com/watch?v=5F6rEcbKBNM",
+      "originalUrl": "https://www.youtube.com/watch?v=5F6rEcbKBNM",
+      "provider": "youtube",
+      "videoId": "5F6rEcbKBNM",
+      "width": 854,
+      "height": 480,
+      "thumbnailUrl": "https://i.ytimg.com/vi/5F6rEcbKBNM/hqdefault.jpg",
+      "type": "video",
+      "group": null,
+      "note": "lightbox thumbnail is on the video provider CDN; not downloaded"
+    },
+    "gallery": [
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/60943759856a819764859de3_2.jpg",
+        "width": 5040,
+        "webflowAssetId": "60943759856a819764859de3",
+        "originalFilename": "2.jpg",
+        "localPath": "/cms/projects/american-business-forum/gallery-01_2.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 1,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6094375c339c2d1b9fb68ad8_3.jpg",
+        "width": 3618,
+        "webflowAssetId": "6094375c339c2d1b9fb68ad8",
+        "originalFilename": "3.jpg",
+        "localPath": "/cms/projects/american-business-forum/gallery-02_3.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 2,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/60943763722a6d0d259a7b0e_4..jpg",
+        "width": 5631,
+        "webflowAssetId": "60943763722a6d0d259a7b0e",
+        "originalFilename": "4..jpg",
+        "localPath": "/cms/projects/american-business-forum/gallery-03_4.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 3,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6094376f15437856a64ef259_4.jpg",
+        "width": 3553,
+        "webflowAssetId": "6094376f15437856a64ef259",
+        "originalFilename": "4.jpg",
+        "localPath": "/cms/projects/american-business-forum/gallery-04_4.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 4,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/60943772d8522495e90c02b8_5.jpg",
+        "width": 5464,
+        "webflowAssetId": "60943772d8522495e90c02b8",
+        "originalFilename": "5.jpg",
+        "localPath": "/cms/projects/american-business-forum/gallery-05_5.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 5,
+        "side": "left"
+      }
+    ],
+    "thumbnail": {
+      "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/60943733154378fc394ef0f9_1%20ABF.jpg",
+      "width": 6720,
+      "webflowAssetId": "60943733154378fc394ef0f9",
+      "originalFilename": "1 ABF.jpg",
+      "localPath": "/cms/projects/american-business-forum/thumbnail_1-ABF.jpg",
+      "localSource": "downloaded",
+      "alt": ""
+    },
+    "homeOrder": 16,
+    "homeCardCta": "case study",
+    "nextProject": {
+      "slug": "redbull-athlete-performance-center",
+      "displayedName": "RedBull Athlete Performance Center",
+      "displayedSubtitle": "Bruna Kajiya Media"
+    }
+  },
+  {
+    "slug": "vitor-belfort-mma-fighter",
+    "url": "/projects/vitor-belfort-mma-fighter",
+    "webflowCollectionId": "607db901ef157b37d2e8d2fd",
+    "seo": {
+      "title": "Oliflows |  Vitor Belfort MMA Fighter | Filmmaker & Photographer",
+      "metaDescription": "Promotional content of his training sessions before an important fight.",
+      "note": "title template = 'Oliflows | {name} | {role}', description = {about}"
+    },
+    "name": "Vitor Belfort MMA Fighter",
+    "where": "Miami, Florida",
+    "about": "Promotional content of his training sessions before an important fight.",
+    "role": "Filmmaker & Photographer",
+    "heroVideo": {
+      "url": "https://www.dropbox.com/scl/fi/0pvqztl8yn8kdum3p214j/Vitor-Belfort-Training-Session.mp4?rlkey=lgu363vk7snlvzw1gr3cj3l2y&st=n0k1dsuu&raw=1",
+      "filename": "Vitor-Belfort-Training-Session.mp4",
+      "host": "www.dropbox.com",
+      "format": "mp4",
+      "localPath": null,
+      "note": "Dropbox raw link inside a custom-code embed; not a Webflow CDN asset, not downloaded"
+    },
+    "mainVideo": {
+      "url": "https://www.youtube.com/watch?v=ob5u6KYGHnQ",
+      "originalUrl": "https://www.youtube.com/watch?v=ob5u6KYGHnQ",
+      "provider": "youtube",
+      "videoId": "ob5u6KYGHnQ",
+      "width": 854,
+      "height": 480,
+      "thumbnailUrl": "https://i.ytimg.com/vi/ob5u6KYGHnQ/hqdefault.jpg",
+      "type": "video",
+      "group": null,
+      "note": "lightbox thumbnail is on the video provider CDN; not downloaded"
+    },
+    "gallery": [
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6650fdf756ce162e6c64149c_IMG_4842.jpg",
+        "width": 4150,
+        "webflowAssetId": "6650fdf756ce162e6c64149c",
+        "originalFilename": "IMG_4842.jpg",
+        "localPath": "/cms/projects/vitor-belfort-mma-fighter/gallery-01_IMG_4842.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 1,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6650fdfaaf17a9c0ef46e498_IMG_4855.jpg",
+        "width": 3709,
+        "webflowAssetId": "6650fdfaaf17a9c0ef46e498",
+        "originalFilename": "IMG_4855.jpg",
+        "localPath": "/cms/projects/vitor-belfort-mma-fighter/gallery-02_IMG_4855.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 2,
+        "side": "right"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6650fdfd528d9223a5eaa9fa_IMG_4856.jpg",
+        "width": 4480,
+        "webflowAssetId": "6650fdfd528d9223a5eaa9fa",
+        "originalFilename": "IMG_4856.jpg",
+        "localPath": "/cms/projects/vitor-belfort-mma-fighter/gallery-03_IMG_4856.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 3,
+        "side": "left"
+      },
+      {
+        "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6650fdf4528d9223a5eaa539_IMG_4833.jpg",
+        "width": 4480,
+        "webflowAssetId": "6650fdf4528d9223a5eaa539",
+        "originalFilename": "IMG_4833.jpg",
+        "localPath": "/cms/projects/vitor-belfort-mma-fighter/gallery-04_IMG_4833.jpg",
+        "localSource": "downloaded",
+        "alt": "",
+        "slot": 4,
+        "side": "right"
+      }
+    ],
+    "thumbnail": {
+      "url": "https://cdn.prod.website-files.com/607db901771a443626ced4d0/6650fdf4528d9223a5eaa539_IMG_4833.jpg",
+      "width": 4480,
+      "localPath": "/cms/projects/vitor-belfort-mma-fighter/gallery-04_IMG_4833.jpg",
+      "localSource": "downloaded",
+      "alt": "",
+      "sameAsGallerySlot": 4
+    },
+    "homeOrder": 17,
+    "homeCardCta": "case study",
+    "nextProject": {
+      "slug": "maravilla-box-worldchamp",
+      "displayedName": "\"Maravilla\" Box WorldChamp",
+      "displayedSubtitle": "Documentary"
+    }
+  }
+]

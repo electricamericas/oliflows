@@ -1,0 +1,126 @@
+/* CSS que el Webflow original metía en embeds <style> dentro de la página
+ * (no está en oliflows.webflow.css). Sin esto el nav captura clics que no
+ * debe y la máscara ondulada no se aplica. Origen: import/head-embed.css */
+
+/* El contenedor del nav es transparente al ratón; solo logo y menú reciben clics */
+.nav-2,
+.quote-wrapper,
+.wave {
+  pointer-events: none;
+}
+.nav-menu-2,
+.nav-bar-logo,
+.logo-wrapper,
+.nav-bar-menu {
+  pointer-events: auto;
+}
+.nav-menu-photo-image {
+  width: calc(100% + 50px);
+  max-width: calc(100% + 50px);
+  height: calc(100% + 50px);
+}
+
+/* Máscara ondulada (clipPath #mask definido en OliLayout) */
+.clipping-mask {
+  cursor: grab;
+  clip-path: url(#mask);
+  object-fit: cover;
+  width: 100%;
+}
+.overlay,
+.Collection-List-Wrapper,
+.projects-col-works,
+.flow-totheright-wrapper {
+  pointer-events: none;
+}
+
+.textcircle {
+  position: relative;
+  display: block;
+  width: 200px;
+}
+.textcircle text {
+  text-transform: uppercase;
+  fill: white;
+}
+
+/* --------------------------------------------------------------------------
+ * Glue de la migración (no existía en Webflow)
+ * ------------------------------------------------------------------------ */
+
+/* El original bloqueaba el scroll (body overflow:hidden) y lo liberaba por JS
+ * a los 2 s con un auto-scroll forzado. Se elimina: se puede hacer scroll desde
+ * el primer momento y se evita el desbordamiento lateral con clip. */
+html {
+  overflow-x: clip;
+}
+.body {
+  overflow: visible;
+  overflow-x: clip;
+}
+
+/* Vídeo de fondo: lo que hacía webflow.js con data-object-fit="cover" */
+.w-background-video > video {
+  object-fit: cover;
+}
+
+/* Lightbox de vídeo (sustituye al w-lightbox de Webflow) */
+.oli-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 4vh 4vw;
+  background: rgba(0, 0, 0, 0.9);
+}
+.oli-lightbox.is-open {
+  display: flex;
+}
+.oli-lightbox__frame {
+  position: relative;
+  width: min(100%, calc(92vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+}
+.oli-lightbox__frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.oli-lightbox__close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.8;
+}
+.oli-lightbox__close:hover {
+  opacity: 1;
+}
+
+/* Slider de clientes / about: el JS propio pone el track en transform */
+.w-slider-mask {
+  touch-action: pan-y;
+}
+
+/* 404 (no existía en el original): mismas piezas que la sección
+   "Challenges spark my energy" de la Home, centradas en pantalla. */
+.section.page-404 {
+  min-height: 80vh;
+  padding-top: 160px;
+  text-align: center;
+}
+.page-404__actions {
+  justify-content: center;
+  margin-top: 40px;
+}

@@ -1,0 +1,94 @@
+/* Estados iniciales de las animaciones (antes: estilos inline de Webflow IX2).
+ * Solo se aplican con JS activo (`html.js`, lo pone OliLayout en el <head>),
+ * así que sin JS el contenido se ve igualmente. GSAP las anima desde aquí:
+ * ver src/scripts/oliflows.ts. */
+
+html.js [data-ix="hero-media"],
+html.js [data-ix="project-media"] {
+  transform: translate3d(0, -100%, 0);
+}
+html.js [data-ix="hero-text"],
+html.js [data-ix="hero-play"],
+html.js [data-ix="project-details"] {
+  opacity: 0;
+  transform: translate3d(0, 145px, 0);
+}
+html.js [data-ix="service"] {
+  opacity: 0;
+}
+html.js [data-ix="reveal"] {
+  opacity: 0;
+  transform: translate3d(0, 110px, 0);
+}
+html.js [data-ix="project-overlay"] {
+  opacity: 0;
+}
+html.js [data-ix="project-play"] {
+  transform: scale(0);
+}
+html.js [data-ix="about-image"] {
+  transform: translate3d(100%, 0, 0);
+}
+html.js [data-ix="about-title"],
+html.js [data-ix="about-text"] {
+  opacity: 0;
+  transform: translate3d(-140px, 0, 0);
+}
+html.js [data-ix="contact-mask"] {
+  transform: translate3d(-100%, 0, 0);
+}
+html.js [data-ix="contact-img"] {
+  opacity: 0;
+}
+html.js [data-ix="contact-title"],
+html.js [data-ix="contact-detail"] {
+  opacity: 0;
+  transform: translate3d(0, 70px, 0);
+}
+html.js .img-parrallax-project {
+  opacity: 0;
+}
+html.js .collection-item-next-project .h3.dark,
+html.js [data-ix="next-label"],
+html.js .next-project-arrow {
+  opacity: 0;
+  transform: translate3d(-10vw, 0, 0);
+}
+html.js .side-bar-link .social-bar.absolute {
+  opacity: 0;
+}
+/* El brillo del logo al hover solo existía en desktop (breakpoint "main" de
+   Webflow); en tablet/móvil se ve la versión de color tal cual. */
+@media (min-width: 992px) {
+  html.js .logo-wrapper .logo.absolute {
+    filter: blur(100px);
+  }
+}
+/* El menú a pantalla completa empieza cerrado */
+.nav-menu-2 {
+  display: none;
+}
+html.js .nav-menu-background {
+  transform: scale(0);
+}
+html.js .nav-menu-link-text {
+  transform: translate3d(0, 101%, 0);
+}
+
+/* Transición de salida entre páginas (antes: 1,5 s; ahora 0,5 s) */
+.main {
+  transition: opacity 0.5s cubic-bezier(0.64, 0, 0.78, 0);
+}
+html.is-leaving .main {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-ix],
+  html.js .img-parrallax-project,
+  html.js .collection-item-next-project .h3.dark,
+  html.js .next-project-arrow {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

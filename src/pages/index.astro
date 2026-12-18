@@ -1,0 +1,146 @@
+---
+// Home — migrada 1:1 de index.html del export de Webflow.
+// Secciones: hero (vídeo + reel en lightbox) · services (texto rotatorio) ·
+// works (colección de proyectos) · "Challenges spark my energy" · clients (slider).
+import OliLayout from "../layouts/OliLayout.astro";
+import { PROJECTS, SITE } from "../data/site";
+import { responsive } from "../lib/responsive";
+---
+
+<OliLayout title={SITE.defaultTitle} page="page-home" ogImage="/images/Captura-de-Pantalla-2020-09-11-a-las-14.02.17.png">
+    <div class="section hero">
+      <div data-ix="hero-media" class="hero-imgvideo-wrapper"><img src="/images/Captura-de-Pantalla-2020-09-11-a-las-14.02.17.png" sizes="100vw" srcset="/images/Captura-de-Pantalla-2020-09-11-a-las-14.02.17-p-500.png 500w, /images/Captura-de-Pantalla-2020-09-11-a-las-14.02.17-p-800.png 800w, /images/Captura-de-Pantalla-2020-09-11-a-las-14.02.17-p-1080.png 1080w, /images/Captura-de-Pantalla-2020-09-11-a-las-14.02.17-p-1600.png 1600w, /images/Captura-de-Pantalla-2020-09-11-a-las-14.02.17.png 1920w" alt="" class="background-reel">
+        <div class="background-reel w-background-video w-background-video-atom"><video autoplay loop muted playsinline preload="auto" poster="/videos/Web-Principal-A2-poster-00001.jpg">
+            <source src="/videos/Web-Principal-A2-transcode.mp4" type="video/mp4">
+            <source src="/videos/Web-Principal-A2-transcode.webm" type="video/webm">
+          </video></div>
+        <div class="overlay reel"></div>
+      </div>
+      <a href="https://www.youtube.com/watch?v=-yqBiN3ie9Q" data-video="https://www.youtube.com/watch?v=-yqBiN3ie9Q" class="reel-lightbox w-inline-block w-lightbox">
+        <div data-ix="hero-text" class="text-wrapper">
+          <h1 class="h1">Documentary Films</h1>
+          <div class="paragraph subtitle">Oli.flows - Filmmaker &amp; Creative Producer<br></div>
+        </div>
+        <div data-ix="hero-play" class="play-wrapper">
+          <div class="play-button mb-1 w-embed"><svg width="12" height="16" viewBox="0 0 12 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 7.93671L0.75 15.6761L0.75 0.197291L12 7.93671Z" fill="currentcolor"></path>
+            </svg></div>
+        </div>
+      </a>
+    </div>
+    <div class="section">
+      <div class="container services">
+        <h3 class="h3 mb-3">Services</h3>
+        <div class="row">
+          <div class="col col-lg-12 vertical-center-center">
+            <h2 data-ix="service" class="h1 services director">Filmmaking<br></h2>
+            <h2 data-ix="service" class="h1 services producer">Photography</h2>
+            <h2 data-ix="service" class="h1 services commercials">LiveStreams</h2>
+            <h2 data-ix="service" class="h1 services adventure-cinematographer"><br></h2>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="container">
+        <div class="row">
+          <div data-ix="reveal" class="col col-lg-12 vertical-center-center">
+            <h2 class="h1 max-500 mb-2 spark">Works</h2>
+          </div>
+        </div>
+        <div class="collection-list-wrapper-2 w-dyn-list">
+          <div role="list" class="collection-list w-dyn-items">
+            {PROJECTS.map((p) => (
+              <div role="listitem" class="w-dyn-item">
+                <a href={`/projects/${p.slug}`} class="link-block w-inline-block" data-transition>
+                  <div><img {...(p.thumbnail?.localPath ? responsive(p.thumbnail.localPath) : { src: p.thumbnail?.url })} sizes="(max-width: 479px) 90vw, 45vw" alt={p.name} class="image" loading="lazy" /></div>
+                  <div>
+                    <h2 class="h2 x-project-link">{p.name}</h2>
+                    <div class="cta-wrapper">
+                      <div>case study</div>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="container no-pb">
+        <div class="row">
+          <div data-ix="reveal" class="col col-lg-12 vertical-center-center">
+            <h2 class="h1 max-500 mb-2 spark">Challenges spark my energy<span class="text-span"></span></h2>
+          </div>
+        </div>
+        <div class="row oli">
+          <div class="sparkimg"></div>
+          <a data-ix="about-link" href="/about" class="btn btn-primary oli click-tran w-inline-block" data-transition>
+            <div>More about oli</div>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="section clients">
+      <div class="container">
+        <h3 data-ix="reveal" class="h3 mb-3">Clients</h3>
+        <div data-delay="4000" data-animation="slide" class="clients-slider w-slider" data-autoplay="false" data-easing="ease" data-hide-arrows="false" data-disable-swipe="false" data-autoplay-limit="0" data-nav-spacing="3" data-duration="500" data-infinite="true">
+          <div class="clients-mask w-slider-mask">
+            <div class="clients-slide w-slide">
+              <a href="https://vimeo.com/457943563" data-video="https://vimeo.com/457943563" class="lightbox-clients w-inline-block w-lightbox">
+                <div class="clients-slider-content-wrapper"><img src="/images/Mystic.png" sizes="100vw" srcset="/images/Mystic-p-500.png 500w, /images/Mystic-p-800.png 800w, /images/Mystic.png 1200w" alt="" class="client-logo"></div>
+              </a>
+            </div>
+            <div class="clients-slide w-slide">
+              <a href="https://vimeo.com/337654893" data-video="https://vimeo.com/337654893" class="lightbox-clients w-inline-block w-lightbox">
+                <div class="clients-slider-content-wrapper"><img src="/images/UN.png" alt="" class="client-logo"></div>
+              </a>
+            </div>
+            <div class="clients-slide w-slide">
+              <a href="https://youtube.com/watch?v=lN4QbbZ2xfA" data-video="https://youtube.com/watch?v=lN4QbbZ2xfA" class="lightbox-clients w-inline-block w-lightbox">
+                <div class="clients-slider-content-wrapper"><img src="/images/red-bull.png" sizes="100vw" srcset="/images/red-bull-p-500.png 500w, /images/red-bull-p-800.png 800w, /images/red-bull.png 900w" alt="" class="client-logo"></div>
+              </a>
+            </div>
+            <div class="clients-slide w-slide">
+              <a href="https://youtube.com/watch?v=2_t_bFScFp0" data-video="https://youtube.com/watch?v=2_t_bFScFp0" class="lightbox-clients w-inline-block w-lightbox">
+                <div class="clients-slider-content-wrapper"><img src="/images/NorthSails.png" alt="" class="client-logo"></div>
+              </a>
+            </div>
+            <div class="clients-slide w-slide">
+              <a href="https://youtube.com/watch?v=5tJFnAw-MuQ" data-video="https://youtube.com/watch?v=5tJFnAw-MuQ" class="lightbox-clients w-inline-block w-lightbox">
+                <div class="clients-slider-content-wrapper"><img src="/images/GKA.png" alt="" class="client-logo"></div>
+              </a>
+            </div>
+            <div class="clients-slide w-slide">
+              <a href="https://vimeo.com/208583586" data-video="https://vimeo.com/208583586" class="lightbox-clients w-inline-block w-lightbox">
+                <div class="clients-slider-content-wrapper"><img src="/images/Mercedes-Benz-Logo.png" sizes="100vw" srcset="/images/Mercedes-Benz-Logo-p-500.png 500w, /images/Mercedes-Benz-Logo-p-800.png 800w, /images/Mercedes-Benz-Logo.png 900w" alt="" class="client-logo"></div>
+              </a>
+            </div>
+            <div class="clients-slide w-slide">
+              <a href="https://vimeo.com/436540777" data-video="https://vimeo.com/436540777" class="lightbox-clients w-inline-block w-lightbox">
+                <div class="clients-slider-content-wrapper"><img src="/images/North_.png" alt="" class="client-logo"></div>
+              </a>
+            </div>
+            <div class="clients-slide w-slide">
+              <a href="#" data-video="" class="lightbox-clients w-inline-block w-lightbox">
+                <div class="clients-slider-content-wrapper"><img src="/images/Mafia.png" alt="" class="client-logo"></div>
+              </a>
+            </div>
+            <div class="clients-slide w-slide">
+              <a href="https://vimeo.com/525106147" data-video="https://vimeo.com/525106147" class="lightbox-clients w-inline-block w-lightbox">
+                <div class="clients-slider-content-wrapper"><img src="/images/Latin.png" alt="" class="client-logo"></div>
+              </a>
+            </div>
+          </div>
+          <div class="left-arrow w-slider-arrow-left">
+            <div class="client-slider-icon w-icon-slider-left"></div>
+          </div>
+          <div class="right-arrow w-slider-arrow-right">
+            <div class="client-slider-icon w-icon-slider-right"></div>
+          </div>
+          <div class="w-slider-nav w-slider-nav-invert w-round"></div>
+        </div>
+      </div>
+    </div>
+</OliLayout>
